@@ -91,6 +91,7 @@ function extractSummary(post) {
       <% if (beginnerPosts.length) { %>
         <ul class="row row-gap-5 list-unstyled mb-0" data-load-more-list data-initial-count="<%= initialVisibleCount %>" data-load-count="<%= loadMoreCount %>">
           <% beginnerPosts.forEach(function(post, index) { %>
+            <% const isLegacyZeabur = post.slug === 'how-to-deploy-n8n-on-zeabur'; %>
             <% const summary = extractSummary(post); %>
             <li class="col-12 col-md-6 col-xl-4 d-flex<%= index >= initialVisibleCount ? ' d-none' : '' %>" data-load-more-item>
               <article class="card works-card border-0 rounded-4 w-100 overflow-hidden">
@@ -107,7 +108,11 @@ function extractSummary(post) {
                     <div class="works-card__copy">
                       <p class="mb-0 text-primary-600 fs-6"><%= formatDate(post.date) %></p>
                       <h3 class="card-title works-card__title text-primary-800"><%= post.title %></h3>
-                      <p class="text-primary-600 works-card__summary works-card__clamp works-card__clamp--2"><%= summary %></p>
+                      <% if (isLegacyZeabur) { %>
+                        <p class="text-primary-600 works-card__summary">Zeabur 舊版部署步驟僅供查閱。要新部署 n8n，請改看 Railway／Coolify 教學。</p>
+                      <% } else { %>
+                        <p class="text-primary-600 works-card__summary works-card__clamp works-card__clamp--2"><%= summary %></p>
+                      <% } %>
                     </div>
                   </div>
                   <% if (post.tags && post.tags.length) { %>
@@ -121,7 +126,12 @@ function extractSummary(post) {
                     </div>
                   <% } %>
                   <div class="works-card__actions d-flex flex-wrap gap-3 mt-auto">
-                    <a class="btn btn-dark px-4 works-card__action-btn" href="<%= url_for(post.path) %>">閱讀文章</a>
+                    <% if (isLegacyZeabur) { %>
+                      <a class="btn btn-dark px-4 works-card__action-btn" href="<%= url_for('posts/zeabur-n8n-railway-coolify-migration/') %>">看 Railway／Coolify 教學</a>
+                      <a class="btn btn-outline-dark px-4 works-card__action-btn" href="<%= url_for(post.path) %>">查閱舊版 EP.2</a>
+                    <% } else { %>
+                      <a class="btn btn-dark px-4 works-card__action-btn" href="<%= url_for(post.path) %>">閱讀文章</a>
+                    <% } %>
                   </div>
                 </div>
               </article>

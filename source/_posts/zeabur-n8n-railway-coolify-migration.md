@@ -26,13 +26,14 @@ Zeabur 在 2026 年 10 月 17 日公告將逐步結束平台營運。官方也�
 | 時程 | 官方公告的安排 |
 | --- | --- |
 | 2026 年 10 月 17 日起 | 停止新購專用伺服器與網域，開始受理帳戶餘額退款等申請 |
-| 2026 年 12 月 1 日起 | 共享叢集服務暫停；專用伺服器停止續費 |
-| 2026 年 12 月 1 日至 31 日 | 專用伺服器依個別到期日陸續關閉 |
-| 2026 年 12 月 31 日 | 所有專用伺服器和共享叢集停止服務 |
+| 2026 年 11 月 30 日前 | 官方建議完成備份與遷移，預留時間驗證新環境 |
+| 2026 年 12 月 1 日起 | 共享叢集暫停運行中的服務，仍可手動恢復以備份資料；專用伺服器與付費方案不再續訂 |
+| 專用伺服器個別到期日 | 關機並刪除該伺服器的資料，可能早於 12 月 31 日 |
+| 2026 年 12 月 31 日 | 所有服務停止，服務資料刪除 |
 
-**12 月 31 日是全部服務停止的最後日期，不代表每一個服務都能運作到那一天。**共享叢集自 12 月 1 日起會暫停運作，但公告表示使用者仍可手動恢復服務以備份資料；專用伺服器則要依自己的到期日安排。資料刪除日期、最晚匯出期限和 Support 停止服務日期仍待另行公告。建議先確認自己使用的服務類型與到期日，盡早做一份獨立備份。
+**有專用伺服器的讀者，請以自己的到期日為準，不要等到 12 月 31 日。**先確認使用的是共享叢集還是專用伺服器，備份一份到 Zeabur 之外，再到新環境試還原。
 
-完整時程以 [Zeabur 停止營運公告](https://zeabur.com/zh-TW/blogs/zeabur-is-shutting-down) 為準。
+停用與資料刪除時程依 [Zeabur 2026/10/22 後續公告](https://zeabur.com/zh-TW/blogs/migration-refunds-and-security-claims) 更新。
 
 ## Railway 和 Coolify，哪一種比較適合搬 n8n？
 
@@ -229,6 +230,7 @@ US$5 是 Railway Hobby 的最低月費，並包含 US$5 的資源用量額度。
 ## 官方參考資料
 
 - [Zeabur 停止營運公告](https://zeabur.com/zh-TW/blogs/zeabur-is-shutting-down)
+- [Zeabur 服務遷移、資料刪除與退款時程](https://zeabur.com/zh-TW/blogs/migration-refunds-and-security-claims)
 - [Zeabur 備份文件](https://zeabur.com/docs/zh-TW/data-management/backup)
 - [Railway 方案與價格](https://docs.railway.com/pricing/plans)
 - [Railway n8n 部署指南](https://docs.railway.com/guides/n8n)

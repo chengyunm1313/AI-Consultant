@@ -14,6 +14,8 @@ subtitle:
 description: Zeabur 於 2026 年全面取消共享叢集免費方案，部署 n8n 必須自行租用伺服器。本文將為您實戰解析如何挑選高 CP 值的雲端主機（如 Hetzner、Linode），並一步步帶您在 Zeabur 完成 n8n 部署與社群版免費授權開通。
 ---
 
+> **更新（2026/11/29）：** Zeabur 已停止新租專用伺服器。下方保留原本的部署步驟供查閱，不建議再照舊步驟租主機。要新部署 n8n，請改看 [Railway／Coolify 教學](/posts/zeabur-n8n-railway-coolify-migration/)。如果還有服務在 Zeabur，請先確認到期日並備份。
+
 <div class="iframe-wrapper">
   <iframe 
     src="https://www.youtube.com/embed/1s6AQoXdRfE?si=EMenNevLC1fCed8z" 
