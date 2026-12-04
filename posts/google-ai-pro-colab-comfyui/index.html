@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+
+<html lang="zh-TW">
+<head>
+  <meta charset="utf-8">
+  
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KD5W9RGBR5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-KD5W9RGBR5');
+</script>
+<!-- End Google Analytics -->
+
+
+
+  
+  <title>Google AI Pro 每月 200 個 Colab 運算單元怎麼用？用 ComfyUI × AI Agent 打造一人影音工廠 | 徐享 | AI應用規劃師</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  
+    <meta name="author" content="hsu hsiang">
+  
+  
+  <link rel="canonical" href="https://blog.es2idea.com/posts/google-ai-pro-colab-comfyui/">
+  <link rel="llms-txt" href="https://blog.es2idea.com/llms.txt">
+  <meta name="description" content="訂了 Google AI Pro，卻還沒用過每月的 200 個 Colab 運算單元？從 T4、L4、A100 到 G4 的成本試算，到用 Colab CLI 與 ComfyUI 建立 AI Agent 批次生圖流程，帶你把算力變成能續跑、能移植的影音工作流。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Google AI Pro 每月 200 個 Colab 運算單元怎麼用？用 ComfyUI × AI Agent 打造一人影音工廠">
+<meta property="og:url" content="https://blog.es2idea.com/posts/google-ai-pro-colab-comfyui/">
+<meta property="og:site_name" content="徐享 | AI應用規劃師">
+<meta property="og:description" content="訂了 Google AI Pro，卻還沒用過每月的 200 個 Colab 運算單元？從 T4、L4、A100 到 G4 的成本試算，到用 Colab CLI 與 ComfyUI 建立 AI Agent 批次生圖流程，帶你把算力變成能續跑、能移植的影音工作流。">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://blog.es2idea.com/images/cover265.webp">
+<meta property="article:published_time" content="2026-12-04T11:13:29.000Z">
+<meta property="article:modified_time" content="2026-12-04T03:51:53.872Z">
+<meta property="article:author" content="hsu hsiang">
+<meta property="article:tag" content="AI自動化">
+<meta property="article:tag" content="Google Colab">
+<meta property="article:tag" content="影音行銷">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://blog.es2idea.com/images/cover265.webp">
+  
+  
+    <link rel="shortcut icon" href="/images/site-v1/brand-mark-v2-inverse.svg">
+  
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css"
+    integrity="sha256-dMpqrlRo28kkeQw7TSGaCJuQo0utU6D3yjpz5ztvWrg="
+    crossorigin="anonymous"
+  />
+  
+<link rel="stylesheet" href="/css/all.min.css">
+
+  
+<link rel="stylesheet" href="/css/custom.css">
+
+  <link rel="stylesheet" href="/css/site-v1.css?v=20260920-nav-ux">
+  
+  <script src="/js/copy-code.js"></script>
+  
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://blog.es2idea.com/#website","@type":"WebSite","name":"徐享 | AI應用規劃師","url":"https://blog.es2idea.com/","description":"享哥，10年數位行銷與電商廣告經驗，專精 AI 應用規劃、AI Agent 與 Codex 工作流、n8n 自動化及中小企業數位轉型顧問。","inLanguage":"zh-TW","publisher":{"@id":"https://blog.es2idea.com/#organization"}},{"@id":"https://blog.es2idea.com/#organization","@type":"Organization","name":"徐享 | AI 應用規劃師","url":"https://blog.es2idea.com/","description":"享哥，10年數位行銷與電商廣告經驗，專精 AI 應用規劃、AI Agent 與 Codex 工作流、n8n 自動化及中小企業數位轉型顧問。","logo":{"@type":"ImageObject","url":"https://blog.es2idea.com/images/site-v1/brand-mark-v2-inverse.svg","@id":"https://blog.es2idea.com/#organization-logo"},"image":{"@type":"ImageObject","url":"https://blog.es2idea.com/images/site-v1/assets/workbench-hero.webp","@id":"https://blog.es2idea.com/#organization-image"},"email":"seanhsu1313@gmail.com","sameAs":["https://www.instagram.com/skypassion2013/","https://www.facebook.com/HsiangPMKT?locale=zh_TW","https://www.youtube.com/channel/UC8f4hKwj7P4ca_lcaDFoxiQ","https://lin.ee/epeTR8o"],"founder":{"@id":"https://blog.es2idea.com/#person"},"knowsAbout":["AI Agent 與 Codex 工作流","AI 應用規劃","n8n 自動化工作","電商社群行銷","AI 轉型顧問諮詢","生成式 AI 應用","AI 自媒體與影音策略","中小企業數位轉型"]},{"@id":"https://blog.es2idea.com/#person","@type":"Person","name":"徐享（享哥）","alternateName":"享哥","jobTitle":"AI 應用規劃師","description":"具備 10 年數位行銷與電商廣告實戰經驗，專精 AI 應用規劃、AI Agent 與 Codex 工作流、n8n 自動化及中小企業數位轉型顧問。","url":"https://blog.es2idea.com/","sameAs":["https://www.instagram.com/skypassion2013/","https://www.facebook.com/HsiangPMKT?locale=zh_TW","https://www.youtube.com/channel/UC8f4hKwj7P4ca_lcaDFoxiQ","https://lin.ee/epeTR8o"]},{"@id":"https://blog.es2idea.com/#professional-service","@type":["ProfessionalService","LocalBusiness"],"name":"徐享 | AI 應用規劃師","url":"https://blog.es2idea.com/","description":"享哥，10年數位行銷與電商廣告經驗，專精 AI 應用規劃、AI Agent 與 Codex 工作流、n8n 自動化及中小企業數位轉型顧問。","image":{"@type":"ImageObject","url":"https://blog.es2idea.com/images/site-v1/assets/workbench-hero.webp","@id":"https://blog.es2idea.com/#service-image"},"logo":{"@type":"ImageObject","url":"https://blog.es2idea.com/images/site-v1/brand-mark-v2-inverse.svg","@id":"https://blog.es2idea.com/#logo"},"email":"seanhsu1313@gmail.com","sameAs":["https://www.instagram.com/skypassion2013/","https://www.facebook.com/HsiangPMKT?locale=zh_TW","https://www.youtube.com/channel/UC8f4hKwj7P4ca_lcaDFoxiQ","https://lin.ee/epeTR8o"],"areaServed":{"@type":"Country","name":"Taiwan"},"availableLanguage":[{"@type":"Language","name":"zh-TW"},{"@type":"Language","name":"zh-Hant"}],"knowsAbout":["AI Agent 與 Codex 工作流","AI 應用規劃","n8n 自動化工作","電商社群行銷","AI 轉型顧問諮詢","生成式 AI 應用","AI 自媒體與影音策略","中小企業數位轉型"],"serviceType":["AI 應用規劃","n8n 自動化工作","電商社群行銷","AI 轉型顧問諮詢"],"founder":{"@id":"https://blog.es2idea.com/#person"},"parentOrganization":{"@id":"https://blog.es2idea.com/#organization"},"contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"seanhsu1313@gmail.com","url":"https://blog.es2idea.com/contact/","availableLanguage":[{"@type":"Language","name":"zh-TW"},{"@type":"Language","name":"zh-Hant"}],"areaServed":"Taiwan"}],"address":{"@type":"PostalAddress","addressLocality":"新北市中和區","addressRegion":"新北市","addressCountry":"TW"},"hasOfferCatalog":{"@type":"OfferCatalog","name":"AI 顧問與自動化服務","itemListElement":[{"@type":"Offer","name":"AI 應用規劃","description":"協助企業盤點目標、流程與資源，規劃可落地的 AI 導入策略與執行藍圖。","url":"https://blog.es2idea.com/service/","itemOffered":{"@type":"Service","name":"AI 應用規劃","description":"協助企業盤點目標、流程與資源，規劃可落地的 AI 導入策略與執行藍圖。","serviceType":"AI 應用規劃","url":"https://blog.es2idea.com/service/"}},{"@type":"Offer","name":"n8n 自動化工作","description":"透過 n8n 串接表單、LINE、Email、CRM 與內容排程，降低重複作業與人力成本。","url":"https://blog.es2idea.com/service/","itemOffered":{"@type":"Service","name":"n8n 自動化工作","description":"透過 n8n 串接表單、LINE、Email、CRM 與內容排程，降低重複作業與人力成本。","serviceType":"n8n 自動化工作","url":"https://blog.es2idea.com/service/"}},{"@type":"Offer","name":"電商社群行銷","description":"結合內容策略、廣告優化與轉換設計，提升品牌聲量與電商營運效益。","url":"https://blog.es2idea.com/service/","itemOffered":{"@type":"Service","name":"電商社群行銷","description":"結合內容策略、廣告優化與轉換設計，提升品牌聲量與電商營運效益。","serviceType":"電商社群行銷","url":"https://blog.es2idea.com/service/"}},{"@type":"Offer","name":"AI 轉型顧問諮詢","description":"提供顧問診斷、企業內訓與專案陪跑，協助團隊建立 AI 與數位轉型能力。","url":"https://blog.es2idea.com/service/","itemOffered":{"@type":"Service","name":"AI 轉型顧問諮詢","description":"提供顧問診斷、企業內訓與專案陪跑，協助團隊建立 AI 與數位轉型能力。","serviceType":"AI 轉型顧問諮詢","url":"https://blog.es2idea.com/service/"}}]}},{"@id":"https://blog.es2idea.com/posts/google-ai-pro-colab-comfyui/#webpage","@type":"WebPage","name":"Google AI Pro 每月 200 個 Colab 運算單元怎麼用？用 ComfyUI × AI Agent 打造一人影音工廠","url":"https://blog.es2idea.com/posts/google-ai-pro-colab-comfyui/","description":"訂了 Google AI Pro，卻還沒用過每月的 200 個 Colab 運算單元？從 T4、L4、A100 到 G4 的成本試算，到用 Colab CLI 與 ComfyUI 建立 AI Agent 批次生圖流程，帶你把算力變成能續跑、能移植的影音工作流。","inLanguage":"zh-TW","isPartOf":{"@id":"https://blog.es2idea.com/#website"},"about":{"@id":"https://blog.es2idea.com/#professional-service"},"breadcrumb":{"@id":"https://blog.es2idea.com/posts/google-ai-pro-colab-comfyui/#breadcrumb"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://blog.es2idea.com/images/cover265.webp","@id":"https://blog.es2idea.com/posts/google-ai-pro-colab-comfyui/#primaryimage","width":1200,"height":800}},{"@id":"https://blog.es2idea.com/posts/google-ai-pro-colab-comfyui/#blogposting","@type":"BlogPosting","headline":"Google AI Pro 每月 200 個 Colab 運算單元怎麼用？用 ComfyUI × AI Agent 打造一人影音工廠","name":"Google AI Pro 每月 200 個 Colab 運算單元怎麼用？用 ComfyUI × AI Agent 打造一人影音工廠","description":"訂了 Google AI Pro，卻還沒用過每月的 200 個 Colab 運算單元？從 T4、L4、A100 到 G4 的成本試算，到用 Colab CLI 與 ComfyUI 建立 AI Agent 批次生圖流程，帶你把算力變成能續跑、能移植的影音工作流。","url":"https://blog.es2idea.com/posts/google-ai-pro-colab-comfyui/","mainEntityOfPage":{"@id":"https://blog.es2idea.com/posts/google-ai-pro-colab-comfyui/#webpage"},"inLanguage":"zh-TW","datePublished":"2026-12-04T11:13:29.000Z","dateModified":"2026-12-04T03:51:53.872Z","image":{"@type":"ImageObject","url":"https://blog.es2idea.com/images/cover265.webp","@id":"https://blog.es2idea.com/posts/google-ai-pro-colab-comfyui/#primaryimage","width":1200,"height":800},"articleSection":"AI自動化","keywords":["AI自動化","影音行銷","Google Colab"],"author":{"@id":"https://blog.es2idea.com/#person"},"publisher":{"@id":"https://blog.es2idea.com/#organization"},"about":["AI自動化","AI自動化","影音行銷","Google Colab"],"isPartOf":{"@id":"https://blog.es2idea.com/#website"}},{"@id":"https://blog.es2idea.com/posts/google-ai-pro-colab-comfyui/#breadcrumb","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://blog.es2idea.com/"},{"@type":"ListItem","position":2,"name":"部落格","item":"https://blog.es2idea.com/blog/"},{"@type":"ListItem","position":3,"name":"Google AI Pro 每月 200 個 Colab 運算單元怎麼用？用 ComfyUI × AI Agent 打造一人影音工廠","item":"https://blog.es2idea.com/posts/google-ai-pro-colab-comfyui/"}]},{"@id":"https://blog.es2idea.com/posts/google-ai-pro-colab-comfyui/#faqpage","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"已經訂了 Google AI Pro，還要買 Colab Pro 才能用 200 CU 嗎？","acceptedAnswer":{"@type":"Answer","text":"符合資格的 Google AI Pro 付費訂閱者，每月的 200 個運算單元會自動加入同一個 Google 帳戶的 Colab 餘額。登入 Colab 後，可以在「設定」的「訂閱」頁面確認。目前 Google One 免費試用期間不含這項權益。"}},{"@type":"Question","name":"用 Colab 跑 ComfyUI 批次生圖，應該選哪一種 GPU？","acceptedAnswer":{"@type":"Answer","text":"通常可以從 L4 的 24 GB VRAM 開始，用小批次量測峰值記憶體、單張時間和 CU 消耗。輕量模型與環境測試可用 T4，超出 L4 容量的影片或多模型工作流可評估 A100 或 G4。Colab 可取得的機型取決於方案和資源供應。"}},{"@type":"Question","name":"Colab 執行中斷後，怎麼從上次的進度重跑？","acceptedAnswer":{"@type":"Answer","text":"為每個任務配置固定 ID，分批保存原始成果、工作流 JSON 和進度到 Google Drive 等持久化儲存空間。新主機部署同版本環境後，讀取上次已確認同步的狀態，只重跑缺失或失敗的任務。訓練任務也要保存可恢復的 Checkpoint。"}}]}]}</script>
+
+
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+<body class="site-v1">
+  <a class="site-skip-link" href="#main-content">跳到主要內容</a>
+  
+<header class="site-header" data-site-header>
+  <nav class="site-nav" aria-label="主要導覽">
+    <div class="container">
+      <div class="site-nav__bar">
+        <a class="site-brand" href="/" aria-label="回到徐享 AI 工作流顧問首頁">
+          <img class="site-brand__logo" src="/images/site-v1/brand-lockup-v2-inverse.svg" width="420" height="80" alt="徐享 AI WORKFLOW STUDIO">
+        </a>
+        <button class="site-nav__toggle navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#siteNavMenu" aria-controls="siteNavMenu" aria-expanded="false" aria-label="開啟導覽選單">
+          <span class="site-nav__toggle-label">選單</span>
+          <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <div class="collapse navbar-collapse" id="siteNavMenu">
+        <div class="site-nav__groups">
+          
+            <div class="site-nav__group">
+              <span class="site-nav__group-label">服務</span>
+              <div class="site-nav__group-links">
+                
+                  <a
+                    class="site-nav__link"
+                    href="/service"
+                    
+                    
+                  >
+                    <span>完整服務</span>
+                    
+                  </a>
+                
+                  <a
+                    class="site-nav__link site-nav__link--cta"
+                    href="/contact"
+                    
+                    data-track-event="contact_page_click" data-track-placement="navigation"
+                  >
+                    <span>合作洽詢</span>
+                    <span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span>
+                  </a>
+                
+              </div>
+            </div>
+          
+            <div class="site-nav__group">
+              <span class="site-nav__group-label">案例</span>
+              <div class="site-nav__group-links">
+                
+                  <a
+                    class="site-nav__link"
+                    href="/works"
+                    
+                    
+                  >
+                    <span>作品集</span>
+                    
+                  </a>
+                
+                  <a
+                    class="site-nav__link"
+                    href="/ai-agent"
+                    
+                    
+                  >
+                    <span>AI Agent</span>
+                    
+                  </a>
+                
+                  <a
+                    class="site-nav__link"
+                    href="/n8n-automation"
+                    
+                    
+                  >
+                    <span>n8n 自動化</span>
+                    
+                  </a>
+                
+              </div>
+            </div>
+          
+            <div class="site-nav__group">
+              <span class="site-nav__group-label">知識</span>
+              <div class="site-nav__group-links">
+                
+                  <a
+                    class="site-nav__link"
+                    href="/blog"
+                    
+                    
+                  >
+                    <span>部落格</span>
+                    
+                  </a>
+                
+              </div>
+            </div>
+          
+            <div class="site-nav__group">
+              <span class="site-nav__group-label">創作</span>
+              <div class="site-nav__group-links">
+                
+                  <a
+                    class="site-nav__link"
+                    href="/sean-verse"
+                    
+                    
+                  >
+                    <span>享哥宇宙</span>
+                    
+                  </a>
+                
+              </div>
+            </div>
+          
+            <div class="site-nav__group">
+              <span class="site-nav__group-label">關於</span>
+              <div class="site-nav__group-links">
+                
+                  <a
+                    class="site-nav__link"
+                    href="/collection"
+                    
+                    
+                  >
+                    <span>關於享哥</span>
+                    
+                  </a>
+                
+              </div>
+            </div>
+          
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+
+  <main id="main-content" class="post-page">
+  <section class="container pb-7 pt-lg-9 pb-lg-7 mt-lg-9">
+    <div class="row flex-lg-row-reverse justify-content-lg-between pb-md-7">
+      <div class="col-12 col-lg-3">
+        <div class="d-none d-lg-block">
+
+  <div class="mb-7 p-7 bg-white border rounded-4 text-center">
+    <img src="/images/hsu-hsiang02.webp" alt="Frank Chiu" class="rounded-circle mb-4" style="width: 120px; height: 120px; object-fit: cover;">
+    <h3 class="mb-2 fs-5 fw-bold">徐享／享哥</h3>
+    <p class="text-primary fw-semibold mb-2">AI應用規劃師</p>
+    <p class="mb-3 text-secondary">
+      具有 10 年經驗在數位行銷與電商廣告領域，專精生成式AI應用與個人資料保護，致力於以獨特商業洞察與實戰案例研討，助力品牌突破成長瓶頸。
+    </p>
+    <div class="d-flex justify-content-center align-items-center gap-2">
+      <a class="icon-link link-primary-600 px-2 fs-4" target="_blank" rel="noopener" href="https://www.instagram.com/skypassion2013/">
+        <i class="bi bi-instagram"></i>
+      </a>
+      <a class="icon-link link-primary-600 px-2 fs-4" target="_blank" rel="noopener" href="https://www.facebook.com/aihsaing/">
+        <i class="bi bi-facebook"></i>
+      </a>
+      <a class="icon-link link-primary-600 px-2 fs-4" target="_blank" rel="noopener" href="https://www.youtube.com/channel/UC8f4hKwj7P4ca_lcaDFoxiQ">
+        <i class="bi bi-youtube"></i>
+      </a>
+    </div>
+  </div>
+
+  <!-- portaly.cc E-mail 搜集 -->
+  <iframe src="https://portaly.cc/embed/block/skypassion5000/c2GvD4Clmr5wffdiYeqJ" width="306" height="450" style="border:0;" frameborder="0" loading="lazy"></iframe>
+
+  
+  <div class="mb-7 p-7 bg-primary-100 rounded-4">
+    <h3 class="mb-4 text-primary-700">文章目錄</h3>
+    <div class="d-flex flex-wrap gap-2">
+      <div id="toc" class="toc-article">
+        <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#Google-Colab-%E6%98%AF%E4%BB%80%E9%BA%BC%EF%BC%9F%E5%BD%B1%E9%9F%B3%E5%89%B5%E4%BD%9C%E8%80%85%E5%8F%AF%E4%BB%A5%E6%8B%BF%E5%AE%83%E5%81%9A%E4%BB%80%E9%BA%BC%EF%BC%9F"><span class="toc-number">1.</span> <span class="toc-text">Google Colab 是什麼？影音創作者可以拿它做什麼？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%A6%82%E4%BD%95%E9%A0%98%E7%94%A8-Google-AI-Pro-%E6%AF%8F%E6%9C%88-200-%E5%80%8B-Colab-%E9%81%8B%E7%AE%97%E5%96%AE%E5%85%83%EF%BC%9F"><span class="toc-number">2.</span> <span class="toc-text">如何領用 Google AI Pro 每月 200 個 Colab 運算單元？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#200-CU-%E5%8F%AF%E4%BB%A5%E8%B7%91%E5%B9%BE%E5%B0%8F%E6%99%82%E3%80%81%E7%94%9F%E6%88%90%E5%B9%BE%E5%BC%B5%E5%9C%96%EF%BC%9F"><span class="toc-number">3.</span> <span class="toc-text">200 CU 可以跑幾小時、生成幾張圖？</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#6-000-%E5%BC%B5%E5%9C%96%E7%89%87%E7%9A%84%E8%A9%A6%E7%AE%97%E6%80%8E%E9%BA%BC%E4%BE%86%EF%BC%9F"><span class="toc-number">3.1.</span> <span class="toc-text">6,000 張圖片的試算怎麼來？</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#T4%E3%80%81L4%E3%80%81A100-%E5%92%8C-G4-%E6%80%8E%E9%BA%BC%E9%81%B8%EF%BC%9F"><span class="toc-number">4.</span> <span class="toc-text">T4、L4、A100 和 G4 怎麼選？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%A6%82%E4%BD%95%E5%9C%A8-Google-Colab-%E5%AE%89%E8%A3%9D-ComfyUI%EF%BC%9F"><span class="toc-number">5.</span> <span class="toc-text">如何在 Google Colab 安裝 ComfyUI？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%A6%82%E4%BD%95%E7%94%A8-Google-Colab-CLI-%E7%94%B3%E8%AB%8B-L4-%E4%B8%A6%E4%B8%8B%E8%BC%89%E6%88%90%E6%9E%9C%EF%BC%9F"><span class="toc-number">6.</span> <span class="toc-text">如何用 Google Colab CLI 申請 L4 並下載成果？</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Antigravity%E3%80%81Gemini-%E5%92%8C-Colab-%E7%9A%84%E9%A1%8D%E5%BA%A6%E6%80%8E%E9%BA%BC%E7%9C%8B%EF%BC%9F"><span class="toc-number">6.1.</span> <span class="toc-text">Antigravity、Gemini 和 Colab 的額度怎麼看？</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%A6%82%E4%BD%95%E8%AE%93-AI-Agent-%E6%89%B9%E6%AC%A1%E7%94%9F%E6%88%90-100-%E5%BC%B5%E5%9C%96%E7%89%87%EF%BC%9F"><span class="toc-number">7.</span> <span class="toc-text">如何讓 AI Agent 批次生成 100 張圖片？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Colab-%E4%B8%BB%E6%A9%9F%E8%A2%AB%E5%9B%9E%E6%94%B6%EF%BC%8C%E6%80%8E%E9%BA%BC%E4%BF%9D%E4%BD%8F%E9%80%B2%E5%BA%A6%EF%BC%9F"><span class="toc-number">8.</span> <span class="toc-text">Colab 主機被回收，怎麼保住進度？</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Google-Drive-%E5%8F%AF%E4%BB%A5%E6%80%8E%E9%BA%BC%E6%95%B4%E7%90%86%EF%BC%9F"><span class="toc-number">8.1.</span> <span class="toc-text">Google Drive 可以怎麼整理？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%82%BA%E4%BB%80%E9%BA%BC-ComfyUI-%E8%A6%81%E4%BF%9D%E7%95%99%E5%8E%9F%E5%A7%8B-PNG-%E5%92%8C-JSON%EF%BC%9F"><span class="toc-number">8.2.</span> <span class="toc-text">為什麼 ComfyUI 要保留原始 PNG 和 JSON？</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%A6%82%E6%9E%9C%E6%AF%8F%E6%9C%88%E6%9C%89-200-CU%EF%BC%8C%E6%88%91%E6%9C%83%E6%80%8E%E9%BA%BC%E5%88%86%E9%85%8D%EF%BC%9F"><span class="toc-number">9.</span> <span class="toc-text">如果每月有 200 CU，我會怎麼分配？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Colab%E3%80%81RunningHub%E3%80%81RunPod-%E5%92%8C%E6%9C%AC%E6%A9%9F-GPU-%E6%80%8E%E9%BA%BC%E6%90%AD%E9%85%8D%EF%BC%9F"><span class="toc-number">10.</span> <span class="toc-text">Colab、RunningHub、RunPod 和本機 GPU 怎麼搭配？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AE%98%E6%96%B9%E6%96%87%E4%BB%B6%E8%88%87%E5%BB%B6%E4%BC%B8%E9%96%B1%E8%AE%80"><span class="toc-number">11.</span> <span class="toc-text">官方文件與延伸閱讀</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B8%B8%E8%A6%8B%E5%95%8F%E7%AD%94-FAQ"><span class="toc-number">12.</span> <span class="toc-text">常見問答 (FAQ)</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Q1%EF%BC%9A%E5%B7%B2%E7%B6%93%E8%A8%82%E4%BA%86-Google-AI-Pro%EF%BC%8C%E9%82%84%E8%A6%81%E8%B2%B7-Colab-Pro-%E6%89%8D%E8%83%BD%E7%94%A8-200-CU-%E5%97%8E%EF%BC%9F"><span class="toc-number">12.1.</span> <span class="toc-text">Q1：已經訂了 Google AI Pro，還要買 Colab Pro 才能用 200 CU 嗎？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Q2%EF%BC%9A%E7%94%A8-Colab-%E8%B7%91-ComfyUI-%E6%89%B9%E6%AC%A1%E7%94%9F%E5%9C%96%EF%BC%8C%E6%87%89%E8%A9%B2%E9%81%B8%E5%93%AA%E4%B8%80%E7%A8%AE-GPU%EF%BC%9F"><span class="toc-number">12.2.</span> <span class="toc-text">Q2：用 Colab 跑 ComfyUI 批次生圖，應該選哪一種 GPU？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Q3%EF%BC%9AColab-%E5%9F%B7%E8%A1%8C%E4%B8%AD%E6%96%B7%E5%BE%8C%EF%BC%8C%E6%80%8E%E9%BA%BC%E5%BE%9E%E4%B8%8A%E6%AC%A1%E7%9A%84%E9%80%B2%E5%BA%A6%E9%87%8D%E8%B7%91%EF%BC%9F"><span class="toc-number">12.3.</span> <span class="toc-text">Q3：Colab 執行中斷後，怎麼從上次的進度重跑？</span></a></li></ol></li></ol>
+      </div>
+    </div>
+  </div>
+  
+
+  <div class="mb-7 p-7 bg-primary-100 rounded-4">
+    <h3 class="mb-4 text-primary-700">分類</h3>
+    <ul class="list-unstyled mb-0">
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/%E7%94%9F%E6%88%90%E5%BC%8FAI%E6%87%89%E7%94%A8/">
+            生成式AI應用 (53)
+          </a>
+        </li>
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/%E7%B6%B2%E8%B7%AF%E8%A1%8C%E9%8A%B7/">
+            網路行銷 (26)
+          </a>
+        </li>
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/AI%E8%87%AA%E5%8B%95%E5%8C%96/">
+            AI自動化 (84)
+          </a>
+        </li>
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/AEO/">
+            AEO (8)
+          </a>
+        </li>
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/AI%E5%B7%A5%E5%85%B7/">
+            AI工具 (24)
+          </a>
+        </li>
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/%E5%95%86%E6%A5%AD%E7%AD%96%E7%95%A5/">
+            商業策略 (23)
+          </a>
+        </li>
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/Vibe-Coding/">
+            Vibe Coding (2)
+          </a>
+        </li>
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/%E8%BB%9F%E9%AB%94%E9%96%8B%E7%99%BC/">
+            軟體開發 (20)
+          </a>
+        </li>
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/%E5%80%8B%E4%BA%BA%E8%B3%87%E6%96%99%E4%BF%9D%E8%AD%B7/">
+            個人資料保護 (3)
+          </a>
+        </li>
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/SEO/">
+            SEO (3)
+          </a>
+        </li>
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/%E5%89%B5%E6%A5%AD%E6%80%9D%E7%B6%AD/">
+            創業思維 (2)
+          </a>
+        </li>
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/%E6%95%B8%E4%BD%8D%E8%BD%89%E5%9E%8B/">
+            數位轉型 (1)
+          </a>
+        </li>
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/%E5%B0%8F%E8%AA%AA/">
+            小說 (10)
+          </a>
+        </li>
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/%E8%81%B7%E5%A0%B4%E6%BA%9D%E9%80%9A/">
+            職場溝通 (2)
+          </a>
+        </li>
+      
+    </ul>
+  </div>
+  
+  <div class="mb-7 p-7 bg-primary-100 rounded-4">
+    <h3 class="mb-4 text-primary-700">標籤</h3>
+    <div class="d-flex flex-wrap gap-2">
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/AI%E5%B7%A5%E5%85%B7/">
+          AI工具 (104)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/ChatGPT/">
+          ChatGPT (22)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E5%95%86%E6%A5%AD%E7%AD%96%E7%95%A5/">
+          商業策略 (41)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/AI%E8%87%AA%E5%8B%95%E5%8C%96/">
+          AI自動化 (107)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/AI-Agent/">
+          AI Agent (54)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/SEO/">
+          SEO (13)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/AEO/">
+          AEO (8)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E5%85%A7%E5%AE%B9%E8%A1%8C%E9%8A%B7/">
+          內容行銷 (34)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Cursor/">
+          Cursor (2)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Vibe-Coding/">
+          Vibe Coding (48)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Codex/">
+          Codex (18)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/MCP/">
+          MCP (3)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E8%81%B7%E5%A0%B4%E6%BA%9D%E9%80%9A/">
+          職場溝通 (4)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E5%BD%B1%E9%9F%B3%E8%A1%8C%E9%8A%B7/">
+          影音行銷 (67)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Gemini/">
+          Gemini (12)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/AI-Coding/">
+          AI Coding (2)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Meta-Ads/">
+          Meta Ads (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Higgsfield/">
+          Higgsfield (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/AI%E9%A2%A8%E9%9A%AA%E6%8E%A7%E7%AE%A1/">
+          AI風險控管 (5)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/NotebookLM/">
+          NotebookLM (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/GEO/">
+          GEO (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/AI%E7%B9%AA%E5%9C%96/">
+          AI繪圖 (9)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/n8n/">
+          n8n (29)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/API%E4%B8%B2%E6%8E%A5/">
+          API串接 (13)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E7%A4%BE%E7%BE%A4%E8%A1%8C%E9%8A%B7/">
+          社群行銷 (4)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E8%87%AA%E5%8B%95%E5%8C%96%E8%AC%9B%E5%B8%AB%E6%87%89%E7%94%A8/">
+          自動化講師應用 (6)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E7%A4%BE%E7%BE%A4%E8%87%AA%E5%8B%95%E5%8C%96/">
+          社群自動化 (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Facebook%E6%A9%9F%E5%99%A8%E4%BA%BA/">
+          Facebook機器人 (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/RAG/">
+          RAG (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/VLM/">
+          VLM (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E5%90%91%E9%87%8F%E8%B3%87%E6%96%99%E5%BA%AB/">
+          向量資料庫 (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Cloudflare/">
+          Cloudflare (6)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Claude/">
+          Claude (6)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Claude-API/">
+          Claude API (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/AI%E5%89%B5%E6%A5%AD/">
+          AI創業 (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E5%B7%A5%E4%BD%9C%E6%B5%81/">
+          工作流 (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E4%BA%AB%E5%93%A5%E5%AE%87%E5%AE%99/">
+          享哥宇宙 (10)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E7%A7%91%E5%B9%BB%E5%96%9C%E5%8A%87/">
+          科幻喜劇 (8)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/AI%E6%95%85%E4%BA%8B/">
+          AI故事 (8)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Seedance/">
+          Seedance (2)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E6%8A%80%E8%A1%93%E9%81%B8%E5%9E%8B/">
+          技術選型 (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Electron/">
+          Electron (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Tauri/">
+          Tauri (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Git/">
+          Git (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E5%A5%87%E5%B9%BB%E5%96%9C%E5%8A%87/">
+          奇幻喜劇 (2)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E5%8F%B0%E7%81%A3%E6%B0%91%E9%96%93%E4%BF%A1%E4%BB%B0/">
+          台灣民間信仰 (2)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E7%9F%A5%E8%AD%98%E8%AE%8A%E7%8F%BE/">
+          知識變現 (4)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Google-Colab/">
+          Google Colab (2)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Google/">
+          Google (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Google-Vids/">
+          Google Vids (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/GSAP/">
+          GSAP (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/n8n%E6%96%B0%E6%89%8B%E6%95%99%E5%AD%B8/">
+          n8n新手教學 (11)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Zeabur/">
+          Zeabur (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Remotion/">
+          Remotion (2)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Antigravity/">
+          Antigravity (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E5%89%8D%E7%AB%AF%E6%9E%B6%E6%A7%8B/">
+          前端架構 (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/PWA/">
+          PWA (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E8%B3%87%E6%96%99%E8%99%95%E7%90%86/">
+          資料處理 (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E5%80%8B%E4%BA%BA%E5%93%81%E7%89%8C/">
+          個人品牌 (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Power-Automate/">
+          Power Automate (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E7%94%9F%E6%88%90%E5%BC%8FAI/">
+          生成式AI (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Playwright/">
+          Playwright (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/LINE/">
+          LINE (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E9%9B%B2%E7%AB%AF%E9%83%A8%E7%BD%B2/">
+          雲端部署 (1)
+        </a>
+      
+    </div>
+  </div>
+
+</div>
+      </div>
+      <article class="article-container col-12 col-lg-8 mt-9 mt-lg-0 mb-0 pt-9 pt-lg-0 text-primary-700" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+        <nav class="mb-3 mb-lg-7" aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            
+              <li class="breadcrumb-item text-primary-500">
+                <a class="text-primary-500 text-decoration-none" href="/tags/AI%E8%87%AA%E5%8B%95%E5%8C%96/" rel="tag">AI自動化</a>
+
+              </li>
+            
+            <li class="breadcrumb-item text-primary-500 active" aria-current="page">2026/12/04 發佈</li>
+          </ol>
+        </nav>
+        <h1 class="mb-3 mb-lg-4 fs-2 text-center">Google AI Pro 每月 200 個 Colab 運算單元怎麼用？用 ComfyUI × AI Agent 打造一人影音工廠</h1>
+        
+        <p>有訂閱 Google AI Pro，卻還沒用過每月提供的 200 個 Colab 運算單元嗎？很多人為了 Gemini、NotebookLM、Google Flow 或 Antigravity 訂閱 Google AI Pro。如果你也在做 AI 網紅、AI 短影音、漫劇、商品圖、LoRA 訓練或影片升頻，這筆雲端 GPU 額度可以當成第一筆算力預算。</p>
+<p>假設一張圖平均跑 60 秒，200 CU 有機會做到約 6,200 張。這是依特定費率和運算效率做的試算，後面會把假設拆開。真正值得追蹤的是最後有多少張能放進正片、商品頁或角色素材庫，以及下次能不能用同一套流程接著做。</p>
+<h2 id="Google-Colab-是什麼？影音創作者可以拿它做什麼？"><a href="#Google-Colab-是什麼？影音創作者可以拿它做什麼？" class="headerlink" title="Google Colab 是什麼？影音創作者可以拿它做什麼？"></a>Google Colab 是什麼？影音創作者可以拿它做什麼？</h2><p>Google Colab 是代管的 Jupyter 筆記本環境，可以在瀏覽器裡執行 Python 並使用雲端 GPU。即使手邊只有 MacBook 或沒有獨立顯示卡的筆電，也可以拿它當 ComfyUI 工作站，跑批次生圖、影片生成、升頻或符合機型需求的 LoRA 訓練。</p>
+<p>Google 在 2026 年 6 月 5 日宣布 Colab CLI。Antigravity、Codex、Claude Code 等能操作終端機的 AI Agent，可以透過這套工具申請執行階段、執行本機的 Python 腳本、下載成果，再釋放主機。Google 官方用 Antigravity 微調模型示範了這種做法。 <a target="_blank" rel="noopener" href="https://developers.googleblog.com/introducing-the-google-colab-cli/">Google Colab CLI 發布公告</a></p>
+<h2 id="如何領用-Google-AI-Pro-每月-200-個-Colab-運算單元？"><a href="#如何領用-Google-AI-Pro-每月-200-個-Colab-運算單元？" class="headerlink" title="如何領用 Google AI Pro 每月 200 個 Colab 運算單元？"></a>如何領用 Google AI Pro 每月 200 個 Colab 運算單元？</h2><p>符合資格的 Google AI Pro 付費訂閱者每月可取得 200 個 Colab 運算單元（Compute Units，以下簡稱 CU）。權益會套用到同一個 Google 帳戶，已有資格的訂閱者可以直接使用。Google 的適用資格包含年滿 18 歲、位於支援地區（含台灣），家庭方案由符合資格的管理員使用。Google One 免費試用期間不含這項權益。 <a target="_blank" rel="noopener" href="https://one.google.com/about/google-ai-plans/">Google One 方案比較</a> · <a target="_blank" rel="noopener" href="https://support.google.com/googleone/answer/14534406?hl=zh-Hant">Google AI Pro 福利與適用資格</a></p>
+<ol>
+<li>開啟 <a target="_blank" rel="noopener" href="https://colab.research.google.com/">Google Colab</a>，登入訂閱 Google AI Pro 的帳戶。</li>
+<li>在「設定」的「訂閱」頁面查看方案與剩餘額度。</li>
+<li>建立一份 Notebook，查看「變更執行階段類型」中可選的 GPU。</li>
+</ol>
+<p>Google AI 方案附帶的 CU 會依權益生效日按月發放。如果你也有 Colab Pro 或 Pro+，兩筆額度會進入同一餘額，發放日可能不同。看到 600 CU 時，先確認自己的訂閱與帳戶餘額。每期未用額度可累積多久，以帳戶顯示和適用條款為準。 <a target="_blank" rel="noopener" href="https://research.google.com/colaboratory/intl/zh-TW/faq.html">Colab 官方常見問題</a> · <a target="_blank" rel="noopener" href="https://research.google.com/colaboratory/intl/en-GB/faq.html">Colab 官方常見問題英文版</a></p>
+<h2 id="200-CU-可以跑幾小時、生成幾張圖？"><a href="#200-CU-可以跑幾小時、生成幾張圖？" class="headerlink" title="200 CU 可以跑幾小時、生成幾張圖？"></a>200 CU 可以跑幾小時、生成幾張圖？</h2><p>每小時花多少 CU 取決於 GPU、主機配置與當下計費。下表採用 AgenticColab 公開的第三方量測結果試算。開始跑之前，可用 <code>colab usage</code> 查看目前帳戶的餘額與消耗速率。 <a target="_blank" rel="noopener" href="https://github.com/jouyang4/AgenticColab">AgenticColab 機型與 CU 量測</a></p>
+<table>
+<thead>
+<tr>
+<th>GPU／主機配置</th>
+<th align="right">GPU 標稱記憶體</th>
+<th align="right">參考 CU／小時</th>
+<th align="right">200 CU 理論時數</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>T4</td>
+<td align="right">16 GB</td>
+<td align="right">1.07</td>
+<td align="right">約 187 小時</td>
+</tr>
+<tr>
+<td>L4</td>
+<td align="right">24 GB</td>
+<td align="right">1.54</td>
+<td align="right">約 130 小時</td>
+</tr>
+<tr>
+<td>A100 40 GB</td>
+<td align="right">40 GB</td>
+<td align="right">5.30</td>
+<td align="right">約 38 小時</td>
+</tr>
+<tr>
+<td>A100 80 GB</td>
+<td align="right">80 GB</td>
+<td align="right">6.77</td>
+<td align="right">約 30 小時</td>
+</tr>
+<tr>
+<td>G4（完整 GPU）</td>
+<td align="right">96 GB</td>
+<td align="right">8.90</td>
+<td align="right">約 22 小時</td>
+</tr>
+</tbody></table>
+<p>這些時數是假設整筆額度以相同費率消耗的加總，單次執行階段另有時間限制。G4 是 Google 的主機系列，完整 GPU 配置搭配 96 GB 的 NVIDIA RTX PRO 6000 Blackwell Server Edition。實際租到的配置與 VRAM 請以執行階段回報為準。 <a target="_blank" rel="noopener" href="https://docs.cloud.google.com/compute/docs/gpus/">Google Cloud GPU 規格</a> · <a target="_blank" rel="noopener" href="https://research.google.com/colaboratory/intl/zh-TW/faq.html">Colab 資源限制</a></p>
+<h3 id="6-000-張圖片的試算怎麼來？"><a href="#6-000-張圖片的試算怎麼來？" class="headerlink" title="6,000 張圖片的試算怎麼來？"></a>6,000 張圖片的試算怎麼來？</h3><p>假設 L4 每小時消耗 1.54 CU，80% 的執行時間用於生圖，其餘時間用於安裝套件、載入模型、儲存成果等工作。用 200 ÷ 1.54 × 0.8 × 3,600，再除以單張平均秒數，就能估算產量。</p>
+<table>
+<thead>
+<tr>
+<th>平均生圖速度</th>
+<th align="right">理論每月產量</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>15 秒／張</td>
+<td align="right">約 24,935 張</td>
+</tr>
+<tr>
+<td>30 秒／張</td>
+<td align="right">約 12,468 張</td>
+</tr>
+<tr>
+<td>60 秒／張</td>
+<td align="right">約 6,234 張</td>
+</tr>
+<tr>
+<td>120 秒／張</td>
+<td align="right">約 3,117 張</td>
+</tr>
+<tr>
+<td>300 秒／張</td>
+<td align="right">約 1,247 張</td>
+</tr>
+</tbody></table>
+<p>模型、量化方式、解析度、採樣步數、LoRA、ControlNet、升頻和重試都會影響時間。我會先跑 10 張，把啟動與存檔時間算進去，再記錄「通過品檢的圖片數 ÷ 消耗的 CU」。生成 6,000 張最後只用到 60 張，和生成 1,000 張能交付 800 張，會導向很不一樣的工作流選擇。</p>
+<h2 id="T4、L4、A100-和-G4-怎麼選？"><a href="#T4、L4、A100-和-G4-怎麼選？" class="headerlink" title="T4、L4、A100 和 G4 怎麼選？"></a>T4、L4、A100 和 G4 怎麼選？</h2><table>
+<thead>
+<tr>
+<th>工作需求</th>
+<th>優先測試</th>
+<th>判斷方式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>程式測試、去背、Stable Diffusion 1.5</td>
+<td>T4</td>
+<td>先確認輕量流程能跑通</td>
+</tr>
+<tr>
+<td>AI 網紅定裝照、商品圖、漫劇分鏡、圖片升頻</td>
+<td>L4</td>
+<td>先看 24 GB VRAM 能否容納模型與節點</td>
+</tr>
+<tr>
+<td>部分輕量影片生成、小型 LoRA 訓練</td>
+<td>L4</td>
+<td>小批測試峰值 VRAM、耗時與成品品質</td>
+</tr>
+<tr>
+<td>大型影片生成、高解析度升頻、多模型串接</td>
+<td>A100 或 G4</td>
+<td>依模型相容性、實際 VRAM、費率與供應選擇</td>
+</tr>
+</tbody></table>
+<p>大量生圖可以從 L4 試起，例如跑 Z-Image Turbo 或量化的圖像模型。若工作流需要更大的 VRAM，再往 A100 或 G4 試。GPU 可用性會變動，即使付費，也可能暫時拿不到指定機型。可以讓 Agent 記錄每次申請的機型、等待時間、成功率與 CU 消耗，累積自己的時段紀錄。交期緊的工作要事先準備可執行同一套流程的備援機型或平台。 <a target="_blank" rel="noopener" href="https://research.google.com/colaboratory/intl/zh-TW/faq.html">Colab 官方常見問題</a></p>
+<h2 id="如何在-Google-Colab-安裝-ComfyUI？"><a href="#如何在-Google-Colab-安裝-ComfyUI？" class="headerlink" title="如何在 Google Colab 安裝 ComfyUI？"></a>如何在 Google Colab 安裝 ComfyUI？</h2><p>在 Notebook 選用 GPU 執行階段，再執行以下程式碼確認機型與 VRAM。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">!nvidia-smi</span><br></pre></td></tr></table></figure>
+
+<p>基礎安裝可以從 ComfyUI 官方儲存庫開始。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">%cd /content</span><br><span class="line">!git clone https://github.com/Comfy-Org/ComfyUI.git</span><br><span class="line">%cd /content/ComfyUI</span><br><span class="line">!pip install -r requirements.txt</span><br></pre></td></tr></table></figure>
+
+<p>逐一裝好工作流需要的模型權重、LoRA、VAE 和自訂節點後，先匯入工作流測試一張圖。要在執行階段內由程式呼叫 ComfyUI，可把服務綁在 <code>127.0.0.1</code>，讓同一台主機上的腳本向本機 API 提交工作。若想看別人整理好的環境，可參考下方範例。使用前先檢視 Notebook 會安裝的套件、下載來源與 Google Drive 讀寫範圍。免費 Colab 的代管執行階段對以 Web UI 為主的操作通常有限制，使用前先確認帳戶權益與服務規範。 <a target="_blank" rel="noopener" href="https://github.com/Comfy-Org/ComfyUI">ComfyUI 官方專案</a> · <a target="_blank" rel="noopener" href="https://github.com/ChadChenYu/ComfyUI-ZIT-V7-Colab">ComfyUI-ZIT-V7-Colab 原始碼</a> · <a target="_blank" rel="noopener" href="https://colab.research.google.com/github/ChadChenYu/ComfyUI-ZIT-V7-Colab/blob/main/ComfyUI_ZIT_V7_Colab.ipynb">開啟範例 Notebook</a> · <a target="_blank" rel="noopener" href="https://research.google.com/colaboratory/intl/zh-TW/faq.html">Colab 使用規範</a></p>
+<h2 id="如何用-Google-Colab-CLI-申請-L4-並下載成果？"><a href="#如何用-Google-Colab-CLI-申請-L4-並下載成果？" class="headerlink" title="如何用 Google Colab CLI 申請 L4 並下載成果？"></a>如何用 Google Colab CLI 申請 L4 並下載成果？</h2><p>先在本機終端機安裝 Colab CLI。下面兩種安裝方式選一個即可。 <a target="_blank" rel="noopener" href="https://github.com/googlecolab/google-colab-cli">Colab CLI 官方文件</a></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">uv tool install google-colab-cli</span><br><span class="line"><span class="comment"># 或使用 pip</span></span><br><span class="line">pip install google-colab-cli</span><br></pre></td></tr></table></figure>
+
+<p>第一次使用時，依 CLI 提示完成 Google 帳戶授權。先查額度，再為本次專案建立具名的 <code>media</code> 執行階段。如果同時有其他工作，<code>-s media</code> 可以避免操作到另一台主機。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">colab usage</span><br><span class="line">colab new -s media --gpu L4</span><br><span class="line">colab status -s media</span><br><span class="line"><span class="built_in">printf</span> <span class="string">&#x27;%s\n&#x27;</span> <span class="string">&#x27;!nvidia-smi&#x27;</span> | colab <span class="built_in">exec</span> -s media</span><br></pre></td></tr></table></figure>
+
+<p>當工作流需要從 Drive 讀取模型或保存成果，再執行 <code>colab drivemount</code>。以下以已備妥的本機 <code>generate.py</code> 為例。腳本應在遠端配置或使用已配置好的 ComfyUI，並把結果寫到指定位置。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">colab drivemount -s media</span><br><span class="line">colab <span class="built_in">exec</span> -s media -f generate.py</span><br><span class="line">colab download -s media /content/result.png ./result.png</span><br></pre></td></tr></table></figure>
+
+<p>確認要保留的成果已下載或同步後，釋放這次使用的執行階段，再用 <code>colab sessions</code> 確認已結束。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">colab stop -s media</span><br><span class="line">colab sessions</span><br></pre></td></tr></table></figure>
+
+<h3 id="Antigravity、Gemini-和-Colab-的額度怎麼看？"><a href="#Antigravity、Gemini-和-Colab-的額度怎麼看？" class="headerlink" title="Antigravity、Gemini 和 Colab 的額度怎麼看？"></a>Antigravity、Gemini 和 Colab 的額度怎麼看？</h3><p>一次批次生成可能同時用掉 Antigravity 的 Agent 用量、Colab 的運算單元和 Google Drive 的儲存空間。Gemini、Flow 與 Antigravity 各有產品用量限制，也可能支援以 Google AI 點數取得額外用量。Colab 則在自己的帳戶餘額中記錄 CU。 <a target="_blank" rel="noopener" href="https://support.google.com/googleone/answer/14534406?hl=zh-Hant">Google One 各產品用量說明</a></p>
+<p>我會把 GPU 查詢、任務佇列、ComfyUI API 呼叫及檔案同步交給 Python、Shell 或 SQLite。Agent 負責挑選機型、處理例外、檢查角色一致性，讓例行工作可以用固定程式碼重跑。</p>
+<h2 id="如何讓-AI-Agent-批次生成-100-張圖片？"><a href="#如何讓-AI-Agent-批次生成-100-張圖片？" class="headerlink" title="如何讓 AI Agent 批次生成 100 張圖片？"></a>如何讓 AI Agent 批次生成 100 張圖片？</h2><p>假設要做一個 AI 網紅 IP，可以把 100 張拆成生活照、穿搭、商品展示、表情動作、短影音關鍵影格，每類 20 張。先定義通過標準，例如角色臉部、服裝與產品外觀的辨識度，再挑 10 張做試跑。試跑確認後才批次送出其餘任務，每完成一批就保存原始輸出和進度。</p>
+<p>下面這段可以直接貼給 Antigravity、Codex 或 Claude Code，再填入你的模型、工作流、參考素材及 CU 上限。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br></pre></td><td class="code"><pre><span class="line">請用 Google 官方 Colab CLI 與 ComfyUI 建立一套可續跑的批次生成流程。</span><br><span class="line">官方 CLI 文件為 https://github.com/googlecolab/google-colab-cli</span><br><span class="line"></span><br><span class="line">1. 環境檢查</span><br><span class="line">   - 檢查作業系統、Python、uv、Git、Colab CLI 與 Google 授權狀態。</span><br><span class="line">   - 讀取官方文件，列出要安裝的套件、模型來源及版本。</span><br><span class="line">   - 查詢剩餘 CU，在啟動付費算力前確認本次預算。</span><br><span class="line"></span><br><span class="line">2. 算力與部署</span><br><span class="line">   - 依工作流檢查 GPU、VRAM、RAM 和磁碟需求。</span><br><span class="line">   - 批次生圖先評估 L4，資源不足時依需求提出 T4、A100 或 G4。</span><br><span class="line">   - 以具名執行階段部署 ComfyUI、必要自訂節點、模型與 LoRA。</span><br><span class="line">   - 建立可重複執行的部署程式，確認同一台主機能呼叫 ComfyUI API。</span><br><span class="line"></span><br><span class="line">3. 資產與任務</span><br><span class="line">   - 輸入採 CSV 或 JSON，包含任務 ID、提示詞、Seed、解析度及模型設定。</span><br><span class="line">   - 先生成 10 張圖片做驗收，確認品質與實際 CU 消耗後再加入大量任務。</span><br><span class="line">   - 將原始 PNG、工作流 JSON、版本、輸出路徑與進度同步到指定資料夾。</span><br><span class="line">   - 暫存檔留在執行階段磁碟。保留使用者既有檔案。</span><br><span class="line"></span><br><span class="line">4. 成本與續跑</span><br><span class="line">   - 記錄耗時、CU、通過品檢的成果與失敗原因。</span><br><span class="line">   - 設定任務重試上限、單次與每日 CU 預算。達到上限時停止派單。</span><br><span class="line">   - 以任務 ID 比對已驗證的輸出與最後一次成功同步的狀態，避免重複生成。</span><br><span class="line">   - 遵守 Colab 資源限制。加購 CU 或切換付費平台前，先取得我的同意。</span><br><span class="line"></span><br><span class="line">5. 交付</span><br><span class="line">   - 提供原始成果、工作流、執行紀錄及任務完成率、有效產量、總耗時與 CU 報告。</span><br><span class="line">   - 確認成果已下載或同步後釋放本次執行階段，回報釋放結果。</span><br></pre></td></tr></table></figure>
+
+<p>等 10 張的流程跑通，再把影片生成、升頻或 LoRA 訓練加進來。每種任務要各自測試成本與保存方式。</p>
+<h2 id="Colab-主機被回收，怎麼保住進度？"><a href="#Colab-主機被回收，怎麼保住進度？" class="headerlink" title="Colab 主機被回收，怎麼保住進度？"></a>Colab 主機被回收，怎麼保住進度？</h2><p>Colab 的執行階段是暫時的。以 1,000 張生圖任務為例，假設第 376 張完成且已同步，主機接著被回收，下一台主機就可以從第 377 張開始。要做到這點，可以給每張圖固定的任務 ID 和輸出路徑，在檔案寫入並確認同步後，才把狀態標記為完成。訓練模型也可以定期保存 Checkpoint、權重和訓練狀態，恢復時從最近的完整版本載入。</p>
+<p>我會把大量暫存影格和中繼檔放在 Colab 磁碟，分批把成果、任務狀態與必要的檢查點同步到 Drive。網路通道只能影響連線方式，執行階段的存續仍由 Colab 管理。 <a target="_blank" rel="noopener" href="https://research.google.com/colaboratory/intl/zh-TW/faq.html">Colab 執行階段與 Drive 說明</a></p>
+<h3 id="Google-Drive-可以怎麼整理？"><a href="#Google-Drive-可以怎麼整理？" class="headerlink" title="Google Drive 可以怎麼整理？"></a>Google Drive 可以怎麼整理？</h3><p>使用 Notebook 時，可以在需要的情況下掛載 Google Drive。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> google.colab <span class="keyword">import</span> drive</span><br><span class="line">drive.mount(<span class="string">&#x27;/content/drive&#x27;</span>)</span><br></pre></td></tr></table></figure>
+
+<p>專案的資料夾可以照下面的方式整理。把模型名稱、版本、下載來源放入 <code>manifests/</code>，讓另一台主機可以重建相同環境。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line">AI-Studio/</span><br><span class="line">├── bootstrap/</span><br><span class="line">├── workflows/</span><br><span class="line">├── models/</span><br><span class="line">├── manifests/</span><br><span class="line">├── assets/</span><br><span class="line">├── jobs/</span><br><span class="line">├── checkpoints/</span><br><span class="line">├── output/</span><br><span class="line">│   ├── images/</span><br><span class="line">│   ├── videos/</span><br><span class="line">│   └── audio/</span><br><span class="line">├── reports/</span><br><span class="line">└── logs/</span><br></pre></td></tr></table></figure>
+
+<h3 id="為什麼-ComfyUI-要保留原始-PNG-和-JSON？"><a href="#為什麼-ComfyUI-要保留原始-PNG-和-JSON？" class="headerlink" title="為什麼 ComfyUI 要保留原始 PNG 和 JSON？"></a>為什麼 ComfyUI 要保留原始 PNG 和 JSON？</h3><p>含有工作流中繼資料的原始 PNG，可以拖回 ComfyUI 重新開啟工作流。中繼資料可能包含提示詞、Seed、採樣步數、模型名稱、LoRA 設定及節點連線。社群平台重新壓縮圖片後可能移除中繼資料，因此我會把原始 PNG 和工作流 JSON 一起留存。</p>
+<p>要把它搬到本機、Colab、RunningHub 或 RunPod，還需要環境中有相容的模型、自訂節點與參考素材。模型版本與安裝來源要另外記錄，才能在幾個月後重建當時的工作流。 <a target="_blank" rel="noopener" href="https://docs.comfy.org/">ComfyUI 官方文件</a></p>
+<h2 id="如果每月有-200-CU，我會怎麼分配？"><a href="#如果每月有-200-CU，我會怎麼分配？" class="headerlink" title="如果每月有 200 CU，我會怎麼分配？"></a>如果每月有 200 CU，我會怎麼分配？</h2><table>
+<thead>
+<tr>
+<th>工作內容</th>
+<th align="right">CU</th>
+<th align="right">比例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>AI 網紅、角色與商品批次生圖</td>
+<td align="right">100</td>
+<td align="right">50%</td>
+</tr>
+<tr>
+<td>AI 影片生成與升頻</td>
+<td align="right">50</td>
+<td align="right">25%</td>
+</tr>
+<tr>
+<td>LoRA 訓練與模型研究</td>
+<td align="right">30</td>
+<td align="right">15%</td>
+</tr>
+<tr>
+<td>工作流測試與預備額度</td>
+<td align="right">20</td>
+<td align="right">10%</td>
+</tr>
+<tr>
+<td>合計</td>
+<td align="right">200</td>
+<td align="right">100%</td>
+</tr>
+</tbody></table>
+<p>主力在經營 AI 網紅的月份，可以把更多 CU 撥給角色模型和批次生圖。做 AI 短劇時，則把算力挪給影片生成和升頻。每月回看「有效素材數、消耗的 CU、重跑次數」這三項，就知道下次該先改模型、流程還是機型。</p>
+<h2 id="Colab、RunningHub、RunPod-和本機-GPU-怎麼搭配？"><a href="#Colab、RunningHub、RunPod-和本機-GPU-怎麼搭配？" class="headerlink" title="Colab、RunningHub、RunPod 和本機 GPU 怎麼搭配？"></a>Colab、RunningHub、RunPod 和本機 GPU 怎麼搭配？</h2><table>
+<thead>
+<tr>
+<th>平台</th>
+<th>我會優先拿來做什麼</th>
+<th>使用前確認</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Google Colab</td>
+<td>使用手上額度處理非急件的批次工作</td>
+<td>機型供應、CU、備份與續跑</td>
+</tr>
+<tr>
+<td>本機 GPU</td>
+<td>測試程式、跑輕量模型、剪輯、圖片處理</td>
+<td>VRAM 與處理時間</td>
+</tr>
+<tr>
+<td>RunningHub</td>
+<td>試用已配置的 ComfyUI 工作流或平台功能</td>
+<td>節點相容性、API 與輸出方式</td>
+</tr>
+<tr>
+<td>RunPod 等 GPU 租賃平台</td>
+<td>需要更大 GPU、較長時間或完整主機控制的工作</td>
+<td>機型、儲存與計費方式</td>
+</tr>
+</tbody></table>
+<p>可以先用 Colab 和 ComfyUI 把一條流程跑通，再讓 AI Agent 依成本、交期與模型相容性調度其他環境。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">AI Agent 接收任務，確認品質與預算</span><br><span class="line">              ↓</span><br><span class="line">從 Colab、本機、RunningHub、RunPod 選擇運算環境</span><br><span class="line">              ↓</span><br><span class="line">執行相容的 ComfyUI 工作流，分批保存成果</span><br><span class="line">              ↓</span><br><span class="line">品檢、補跑失敗任務、歸檔原檔與工作流</span><br><span class="line">              ↓</span><br><span class="line">剪輯、合成與輸出</span><br></pre></td></tr></table></figure>
+
+<p>第一個目標可以很小：用 Colab 和 L4 跑 10 張角色圖，留下能重現的工作流，再確認移到下一台主機能接著跑。每次留下的角色設定、模型版本、工作流和可交付素材，會成為下一個專案能直接使用的資產。</p>
+<h2 id="官方文件與延伸閱讀"><a href="#官方文件與延伸閱讀" class="headerlink" title="官方文件與延伸閱讀"></a>官方文件與延伸閱讀</h2><ul>
+<li><a target="_blank" rel="noopener" href="https://support.google.com/googleone/answer/14534406?hl=zh-Hant">Google AI Pro 福利</a> · <a target="_blank" rel="noopener" href="https://colab.research.google.com/">Google Colab</a> · <a target="_blank" rel="noopener" href="https://research.google.com/colaboratory/intl/zh-TW/faq.html">Colab 常見問題</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/googlecolab/google-colab-cli">Google Colab CLI</a> · <a target="_blank" rel="noopener" href="https://developers.googleblog.com/introducing-the-google-colab-cli/">CLI 發布公告</a> · <a target="_blank" rel="noopener" href="https://antigravity.google/">Google Antigravity</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/Comfy-Org/ComfyUI">ComfyUI 官方專案</a> · <a target="_blank" rel="noopener" href="https://docs.comfy.org/">ComfyUI 技術文件</a> · <a target="_blank" rel="noopener" href="https://github.com/jouyang4/AgenticColab">AgenticColab 第三方量測</a></li>
+<li><a href="/posts/google-colab-codex-ai-video/">延伸實作：Google Colab × Codex AI 影片入門</a></li>
+</ul>
+<p>方案與 CLI 文件核對日期為 2026 年 12 月 4 日。本文的 GPU 費率採第三方量測，時數和圖片產量由文中公式計算。</p>
+<h2 id="常見問答-FAQ"><a href="#常見問答-FAQ" class="headerlink" title="常見問答 (FAQ)"></a>常見問答 (FAQ)</h2><h3 id="Q1：已經訂了-Google-AI-Pro，還要買-Colab-Pro-才能用-200-CU-嗎？"><a href="#Q1：已經訂了-Google-AI-Pro，還要買-Colab-Pro-才能用-200-CU-嗎？" class="headerlink" title="Q1：已經訂了 Google AI Pro，還要買 Colab Pro 才能用 200 CU 嗎？"></a>Q1：已經訂了 Google AI Pro，還要買 Colab Pro 才能用 200 CU 嗎？</h3><p>符合資格的 Google AI Pro 付費訂閱者，每月的 200 個運算單元會自動加入同一個 Google 帳戶的 Colab 餘額。登入 Colab 後，可以在「設定」的「訂閱」頁面確認。目前 Google One 免費試用期間不含這項權益。</p>
+<h3 id="Q2：用-Colab-跑-ComfyUI-批次生圖，應該選哪一種-GPU？"><a href="#Q2：用-Colab-跑-ComfyUI-批次生圖，應該選哪一種-GPU？" class="headerlink" title="Q2：用 Colab 跑 ComfyUI 批次生圖，應該選哪一種 GPU？"></a>Q2：用 Colab 跑 ComfyUI 批次生圖，應該選哪一種 GPU？</h3><p>通常可以從 L4 的 24 GB VRAM 開始，用小批次量測峰值記憶體、單張時間和 CU 消耗。輕量模型與環境測試可用 T4，超出 L4 容量的影片或多模型工作流可評估 A100 或 G4。Colab 可取得的機型取決於方案和資源供應。</p>
+<h3 id="Q3：Colab-執行中斷後，怎麼從上次的進度重跑？"><a href="#Q3：Colab-執行中斷後，怎麼從上次的進度重跑？" class="headerlink" title="Q3：Colab 執行中斷後，怎麼從上次的進度重跑？"></a>Q3：Colab 執行中斷後，怎麼從上次的進度重跑？</h3><p>為每個任務配置固定 ID，分批保存原始成果、工作流 JSON 和進度到 Google Drive 等持久化儲存空間。新主機部署同版本環境後，讀取上次已確認同步的狀態，只重跑缺失或失敗的任務。訓練任務也要保存可恢復的 Checkpoint。</p>
+
+
+        
+      </article>
+    </div>
+  </section>
+
+  <section class="container px-6 px-lg-0 pt-7 pb-7 pb-lg-9 mt-lg-7 mb-7 mb-lg-9 border-top border-primary-400">
+    <h3 class="mb-7 text-center text-lg-start text-primary-700">相關文章</h3>
+    <div class="row row-gap-5">
+      
+
+      
+        
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card border-0">
+              <img src="/images/cover264.webp" class="img-fluid card-img-top rounded-3" alt="AI 短劇大洗牌：當人人都能量產影片，原創 IP 為什麼更值錢？">
+              <div class="card-body">
+                <h5 class="card-title mb-3 text-primary-700">AI 短劇大洗牌：當人人都能量產影片，原創 IP 為什麼更值錢？</h5>
+                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">商業策略</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">AI自動化</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">影音行銷</span>
+                  
+                  <p class="card-text fs-6 text-primary-600"><small class="text-body-secondary">2026/12/04</small></p>
+                </div>
+                <a class="stretched-link" href="/posts/ai-short-drama-original-ip/"></a>
+              </div>
+            </div>
+          </div>
+        
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card border-0">
+              <img src="/images/cover262.webp" class="img-fluid card-img-top rounded-3" alt="Tidal 將下架約 2,900 萬首 AI 歌曲！內容生產成本趨近於零，AI 內容創業還有未來嗎？">
+              <div class="card-body">
+                <h5 class="card-title mb-3 text-primary-700">Tidal 將下架約 2,900 萬首 AI 歌曲！內容生產成本趨近於零，AI 內容創業還有未來嗎？</h5>
+                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">商業策略</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">AI自動化</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">內容行銷</span>
+                  
+                  <p class="card-text fs-6 text-primary-600"><small class="text-body-secondary">2026/11/30</small></p>
+                </div>
+                <a class="stretched-link" href="/posts/tidal-ai-music-ban/"></a>
+              </div>
+            </div>
+          </div>
+        
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card border-0">
+              <img src="/images/cover261.webp" class="img-fluid card-img-top rounded-3" alt="九成 AI 短劇公司在虧錢？比起拍短劇，我更看好 AI 自媒體劇與虛擬 IP 經營">
+              <div class="card-body">
+                <h5 class="card-title mb-3 text-primary-700">九成 AI 短劇公司在虧錢？比起拍短劇，我更看好 AI 自媒體劇與虛擬 IP 經營</h5>
+                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">商業策略</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">內容行銷</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">影音行銷</span>
+                  
+                  <p class="card-text fs-6 text-primary-600"><small class="text-body-secondary">2026/11/27</small></p>
+                </div>
+                <a class="stretched-link" href="/posts/ai-social-drama-virtual-ip/"></a>
+              </div>
+            </div>
+          </div>
+        
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card border-0">
+              <img src="/images/cover260.webp" class="img-fluid card-img-top rounded-3" alt="關掉電腦也能生成 AI 影片！Google Antigravity × Colab × MiniMax H3 雲端工作流">
+              <div class="card-body">
+                <h5 class="card-title mb-3 text-primary-700">關掉電腦也能生成 AI 影片！Google Antigravity × Colab × MiniMax H3 雲端工作流</h5>
+                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">AI工具</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">AI自動化</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">影音行銷</span>
+                  
+                  <p class="card-text fs-6 text-primary-600"><small class="text-body-secondary">2026/11/24</small></p>
+                </div>
+                <a class="stretched-link" href="/posts/antigravity-colab-h3-video/"></a>
+              </div>
+            </div>
+          </div>
+        
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card border-0">
+              <img src="/images/cover258.webp" class="img-fluid card-img-top rounded-3" alt="Kling 4.0 提示詞教學：Edit 與 Reference 怎麼選？換人、換場景與動作參考">
+              <div class="card-body">
+                <h5 class="card-title mb-3 text-primary-700">Kling 4.0 提示詞教學：Edit 與 Reference 怎麼選？換人、換場景與動作參考</h5>
+                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">AI工具</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">影音行銷</span>
+                  
+                  <p class="card-text fs-6 text-primary-600"><small class="text-body-secondary">2026/11/22</small></p>
+                </div>
+                <a class="stretched-link" href="/posts/kling-4-edit-vs-reference/"></a>
+              </div>
+            </div>
+          </div>
+        
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card border-0">
+              <img src="/images/cover256.webp" class="img-fluid card-img-top rounded-3" alt="唐吉訶德聘請 AI 員工！從近藤愛看企業如何打造 AI 網紅與虛擬 IP">
+              <div class="card-body">
+                <h5 class="card-title mb-3 text-primary-700">唐吉訶德聘請 AI 員工！從近藤愛看企業如何打造 AI 網紅與虛擬 IP</h5>
+                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">商業策略</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">內容行銷</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">影音行銷</span>
+                  
+                  <p class="card-text fs-6 text-primary-600"><small class="text-body-secondary">2026/11/22</small></p>
+                </div>
+                <a class="stretched-link" href="/posts/don-quijote-ai-brand-ambassador/"></a>
+              </div>
+            </div>
+          </div>
+        
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card border-0">
+              <img src="/images/cover255.webp" class="img-fluid card-img-top rounded-3" alt="AI 影片白模、灰模、藍模有什麼差別？用 Blender、Seedance 與 Kling 控制人物動作">
+              <div class="card-body">
+                <h5 class="card-title mb-3 text-primary-700">AI 影片白模、灰模、藍模有什麼差別？用 Blender、Seedance 與 Kling 控制人物動作</h5>
+                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">AI工具</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">影音行銷</span>
+                  
+                  <p class="card-text fs-6 text-primary-600"><small class="text-body-secondary">2026/11/21</small></p>
+                </div>
+                <a class="stretched-link" href="/posts/ai-video-motion-reference/"></a>
+              </div>
+            </div>
+          </div>
+        
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card border-0">
+              <img src="/images/cover254.webp" class="img-fluid card-img-top rounded-3" alt="一台舊電腦能養 300 個 AI 機器人？Rakazo 自架與 AI 軍團實戰指南">
+              <div class="card-body">
+                <h5 class="card-title mb-3 text-primary-700">一台舊電腦能養 300 個 AI 機器人？Rakazo 自架與 AI 軍團實戰指南</h5>
+                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">AI工具</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">AI自動化</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">AI Agent</span>
+                  
+                  <p class="card-text fs-6 text-primary-600"><small class="text-body-secondary">2026/11/21</small></p>
+                </div>
+                <a class="stretched-link" href="/posts/rakazo-ai-agents-guide/"></a>
+              </div>
+            </div>
+          </div>
+        
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card border-0">
+              <img src="/images/cover253.webp" class="img-fluid card-img-top rounded-3" alt="2027 年 AI 會消滅短影音操盤手？內容產業重新定價後，真正值錢的是什麼？">
+              <div class="card-body">
+                <h5 class="card-title mb-3 text-primary-700">2027 年 AI 會消滅短影音操盤手？內容產業重新定價後，真正值錢的是什麼？</h5>
+                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">商業策略</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">AI自動化</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">影音行銷</span>
+                  
+                  <p class="card-text fs-6 text-primary-600"><small class="text-body-secondary">2026/11/21</small></p>
+                </div>
+                <a class="stretched-link" href="/posts/ai-short-video-outlook-2027/"></a>
+              </div>
+            </div>
+          </div>
+        
+      
+    </div>
+
+  </section>
+</main>
+
+
+  
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div class="site-footer__identity">
+        <a class="site-brand site-brand--inverse mb-4" href="/" aria-label="回到徐享 AI 工作流顧問首頁">
+          <img class="site-brand__logo" src="/images/site-v1/brand-lockup-v2.svg" width="420" height="80" alt="徐享 AI WORKFLOW STUDIO">
+        </a>
+        <p class="mb-0">把目前卡住的流程帶來，從問題盤點開始，一起整理成能執行的下一步。</p>
+      </div>
+      <div class="site-footer__action">
+        <p class="site-footer__kicker mb-3">START WITH THE PROBLEM</p>
+        <h2 class="mb-4">準備好把流程整理好了嗎？</h2>
+        <a class="site-button site-button--signal" href="https://lin.ee/epeTR8o" target="_blank" rel="noopener noreferrer" data-track-event="contact_cta_click" data-track-method="line" data-track-placement="footer">
+          LINE 先聊聊
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span>
+        </a>
+      </div>
+    </div>
+    <div class="site-footer__meta">
+      <address>
+        <strong>徐享 | AI 應用規劃師</strong>
+        <span>Email：<a href="mailto:seanhsu1313@gmail.com" data-track-event="contact_cta_click" data-track-method="email" data-track-placement="footer">seanhsu1313@gmail.com</a></span>
+        <span>新北市中和捷運站步行五分鐘</span>
+      </address>
+      <div class="site-footer__socials" aria-label="社群連結">
+        <a href="https://www.instagram.com/skypassion2013/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.facebook.com/HsiangPMKT?locale=zh_TW" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a href="https://www.youtube.com/channel/UC8f4hKwj7P4ca_lcaDFoxiQ" target="_blank" rel="noopener noreferrer">YouTube</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+  
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.js" integrity="sha256-mF8SJMDu7JnTZ6nbNeWORLIefrnORYMbFbTBCOQf2X8=" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  
+<script src="/js/swiper.js"></script>
+
+  
+<script src="/js/site-v1.js"></script>
+
+  
+<script src="/js/conversion-tracking.js"></script>
+
+  <script
+    src="/avatar/embed.js"
+    data-widget="/avatar/widget.html"
+    data-open="false">
+  </script>
+</body>
+</html>
