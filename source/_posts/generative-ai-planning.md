@@ -9,6 +9,7 @@ tags:
   - AI繪圖
   - 影音行銷
 date: 2025-05-05 03:47:08
+updated: 2026-12-04
 subtitle:
 description:
 ---
@@ -100,7 +101,7 @@ description:
 ### 提示工程 Prompt Engineering
 
 - 請參考 [台大李弘毅博士【生成式AI導論 2024】](https://speech.ee.ntu.edu.tw/~hylee/genai/2024-spring.php) 的第三到第五堂課。
-- 或參考這篇文章 [打造高效提示詞的黑客式心法：CRAFTS 六步法全攻略](/posts/打造高效提示詞的黑客式心法：CRAFTS-六步法全攻略/) 
+- 或參考這篇文章 [打造高效提示詞的黑客式心法：CRAFTS 六步法全攻略](/posts/crafts-framework-for-effective-prompts/)
 
 > 請多嘗試 你是誰（角色扮演）、我是誰(背景、概念和相關參考範例)、具體的任務目的和輸出格式，不要想一步到位，一個提示描述清楚完成後再到下一個提示，循序漸進，確認原則 Garbage in, garbage out ，輸出的效果應該就不會差。
 
@@ -1043,7 +1044,7 @@ AI 影片製作可分為三個主要環節：
 
 | 工具名稱                                                                 | 功能簡介 |
 |--------------------------------------------------------------------------|----------|
-| [**Suno**](https://suno.com/invite/@syntheticrecordcollection778)       | AI 作曲與演唱平台，可生成完整的歌曲（旋律、歌詞、歌聲）。<br>📌 延伸閱讀：[SUNO 著作權指南](https://blog.es2idea.com/posts/%E4%BD%BF%E7%94%A8-Suno-%E5%89%B5%E4%BD%9C%E9%9F%B3%E6%A8%82%E7%9A%84%E8%91%97%E4%BD%9C%E6%AC%8A%E9%A0%88%E7%9F%A5/) |
+| [**Suno**](https://suno.com/invite/@syntheticrecordcollection778)       | AI 作曲與演唱平台，可生成完整的歌曲（旋律、歌詞、歌聲）。<br>📌 延伸閱讀：[SUNO 著作權指南](/posts/suno-ai-music-copyright-guide/) |
 | [**ElevenLabs AI**](https://try.elevenlabs.io/wld79yirbo6j)             | 擬人化語音朗讀工具，支援多語言、自然語調與情感表達。 |
 | [**MINIMAX**](https://www.minimax.io/audio/voices)                      | 可上傳樣本聲音進行 AI 聲音模型訓練，克隆個人聲音。 |
 | [**Chosic**](https://www.chosic.com/)                                   | 免費音樂搜尋平台，支援依風格、情緒與用途篩選 CC 授權音樂，適合配樂用。 |

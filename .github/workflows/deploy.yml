@@ -43,6 +43,9 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: 驗證 Sitemap 和站內連結
+        run: python3 tools/validate-site-index.py
+
       - name: Upload public artifact
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:

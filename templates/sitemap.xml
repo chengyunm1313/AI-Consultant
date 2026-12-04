@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>{{ (config.url + '/') | uriencode | escape }}</loc>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>{{ (config.url + '/blog/') | uriencode | escape }}</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  {% for post in posts %}
+  <url>
+    <loc>{{ post.permalink | uriencode | escape }}</loc>
+    {% if post.published and post.updated %}
+    <lastmod>{{ post.updated.format('YYYY-MM-DD') }}</lastmod>
+    {% elif post.published and post.date %}
+    <lastmod>{{ post.date.format('YYYY-MM-DD') }}</lastmod>
+    {% endif %}
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  {% endfor %}
+  {% for tag in tags %}
+  <url>
+    <loc>{{ tag.permalink | uriencode | escape }}</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  {% endfor %}
+  {% for category in categories %}
+  <url>
+    <loc>{{ category.permalink | uriencode | escape }}</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  {% endfor %}
+</urlset>

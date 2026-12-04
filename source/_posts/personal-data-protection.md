@@ -7,6 +7,7 @@ categories:
 tags:
   - AI風險控管
 date: 2025-05-07 22:18:30
+updated: 2026-12-04
 subtitle:
 description:
 ---
@@ -176,7 +177,7 @@ description:
    這種自帶證照的行銷力，往往比「模型參數最高」更能說服採購。
 
 延伸參考文章
-[國內外 AI 應用準則深度探討：從「四級殺法」到「三守原則」的生存指南](/posts/國內外-AI-應用準則深度探討/)
+[國內外 AI 應用準則深度探討：從「四級殺法」到「三守原則」的生存指南](/posts/ai-regulations-global-vs-taiwan/)
 
 ---
 

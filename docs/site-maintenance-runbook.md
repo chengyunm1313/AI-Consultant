@@ -202,6 +202,13 @@ curl -sS -L -H 'Cache-Control: no-cache' \
 npm run verify:jsonld -- --base=https://blog.es2idea.com --paths=/posts/<slug>/
 ```
 
+### 網頁索引驗收
+
+- 在文章有實質更新時設定 front matter 的 `updated`。Hexo 在缺少此欄位時以刊登日作為文章的 `lastmod`。調整日期設定後，用乾淨建置重算既有文章的日期。
+- 執行 `python3 tools/validate-site-index.py`，確認 sitemap 網址、canonical、已修正連結、頁內錨點及轉址目的地均通過。GitHub Actions 會在上傳建置產物前執行同一項檢查。
+- `docs/cloudflare-redirects.csv` 採 Cloudflare Bulk Redirects 匯入格式，只列出有確認對應頁面的舊網址。正式啟用後逐筆驗收 HTTP 301 → 200，並確認查詢參數保留。
+- 發布後以 Search Console 的 `/sitemap.xml` 篩選追蹤正式頁面。第 7 天和第 28 天記錄必須收錄的文章及已修正舊網址的狀態。
+
 ## 6. 狀態標籤與回報格式
 
 | 狀態 | 必要證據 | 可以說什麼 | 不能說什麼 |
