@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+
+<html lang="zh-TW">
+<head>
+  <meta charset="utf-8">
+  
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KD5W9RGBR5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-KD5W9RGBR5');
+</script>
+<!-- End Google Analytics -->
+
+
+
+  
+  <title>HappyWan 一次能生成 45 秒？從 Wan 3.0 看 AI 短影音如何走向導演工程 | 徐享 | AI應用規劃師</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  
+    <meta name="author" content="hsu hsiang">
+  
+  
+  <link rel="canonical" href="https://blog.es2idea.com/posts/happywan-ai-video/">
+  <link rel="llms-txt" href="https://blog.es2idea.com/llms.txt">
+  <meta name="description" content="Wan 3.0 已能單次生成最長 30 秒，HappyWan 的第三方預覽則把上限推到 45 秒。從 Black Falcon 盲測消息出發，聊聊 AI 網紅、電商短影音與短劇的製作流程，為什麼角色一致性、局部修改和重做成本，比生成秒數更值得關心。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="HappyWan 一次能生成 45 秒？從 Wan 3.0 看 AI 短影音如何走向導演工程">
+<meta property="og:url" content="https://blog.es2idea.com/posts/happywan-ai-video/">
+<meta property="og:site_name" content="徐享 | AI應用規劃師">
+<meta property="og:description" content="Wan 3.0 已能單次生成最長 30 秒，HappyWan 的第三方預覽則把上限推到 45 秒。從 Black Falcon 盲測消息出發，聊聊 AI 網紅、電商短影音與短劇的製作流程，為什麼角色一致性、局部修改和重做成本，比生成秒數更值得關心。">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://blog.es2idea.com/images/cover267.webp">
+<meta property="article:published_time" content="2026-12-07T20:00:59.000Z">
+<meta property="article:modified_time" content="2026-12-07T20:00:59.000Z">
+<meta property="article:author" content="hsu hsiang">
+<meta property="article:tag" content="AI工具">
+<meta property="article:tag" content="AI自動化">
+<meta property="article:tag" content="影音行銷">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://blog.es2idea.com/images/cover267.webp">
+  
+  
+    <link rel="shortcut icon" href="/images/site-v1/brand-mark-v2-inverse.svg">
+  
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css"
+    integrity="sha256-dMpqrlRo28kkeQw7TSGaCJuQo0utU6D3yjpz5ztvWrg="
+    crossorigin="anonymous"
+  />
+  
+<link rel="stylesheet" href="/css/all.min.css">
+
+  
+<link rel="stylesheet" href="/css/custom.css">
+
+  <link rel="stylesheet" href="/css/site-v1.css?v=20260920-nav-ux">
+  
+  <script src="/js/copy-code.js"></script>
+  
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://blog.es2idea.com/#website","@type":"WebSite","name":"徐享 | AI應用規劃師","url":"https://blog.es2idea.com/","description":"享哥，10年數位行銷與電商廣告經驗，專精 AI 應用規劃、AI Agent 與 Codex 工作流、n8n 自動化及中小企業數位轉型顧問。","inLanguage":"zh-TW","publisher":{"@id":"https://blog.es2idea.com/#organization"}},{"@id":"https://blog.es2idea.com/#organization","@type":"Organization","name":"徐享 | AI 應用規劃師","url":"https://blog.es2idea.com/","description":"享哥，10年數位行銷與電商廣告經驗，專精 AI 應用規劃、AI Agent 與 Codex 工作流、n8n 自動化及中小企業數位轉型顧問。","logo":{"@type":"ImageObject","url":"https://blog.es2idea.com/images/site-v1/brand-mark-v2-inverse.svg","@id":"https://blog.es2idea.com/#organization-logo"},"image":{"@type":"ImageObject","url":"https://blog.es2idea.com/images/site-v1/assets/workbench-hero.webp","@id":"https://blog.es2idea.com/#organization-image"},"email":"seanhsu1313@gmail.com","sameAs":["https://www.instagram.com/skypassion2013/","https://www.facebook.com/HsiangPMKT?locale=zh_TW","https://www.youtube.com/channel/UC8f4hKwj7P4ca_lcaDFoxiQ","https://lin.ee/epeTR8o"],"founder":{"@id":"https://blog.es2idea.com/#person"},"knowsAbout":["AI Agent 與 Codex 工作流","AI 應用規劃","n8n 自動化工作","電商社群行銷","AI 轉型顧問諮詢","生成式 AI 應用","AI 自媒體與影音策略","中小企業數位轉型"]},{"@id":"https://blog.es2idea.com/#person","@type":"Person","name":"徐享（享哥）","alternateName":"享哥","jobTitle":"AI 應用規劃師","description":"具備 10 年數位行銷與電商廣告實戰經驗，專精 AI 應用規劃、AI Agent 與 Codex 工作流、n8n 自動化及中小企業數位轉型顧問。","url":"https://blog.es2idea.com/","sameAs":["https://www.instagram.com/skypassion2013/","https://www.facebook.com/HsiangPMKT?locale=zh_TW","https://www.youtube.com/channel/UC8f4hKwj7P4ca_lcaDFoxiQ","https://lin.ee/epeTR8o"]},{"@id":"https://blog.es2idea.com/#professional-service","@type":["ProfessionalService","LocalBusiness"],"name":"徐享 | AI 應用規劃師","url":"https://blog.es2idea.com/","description":"享哥，10年數位行銷與電商廣告經驗，專精 AI 應用規劃、AI Agent 與 Codex 工作流、n8n 自動化及中小企業數位轉型顧問。","image":{"@type":"ImageObject","url":"https://blog.es2idea.com/images/site-v1/assets/workbench-hero.webp","@id":"https://blog.es2idea.com/#service-image"},"logo":{"@type":"ImageObject","url":"https://blog.es2idea.com/images/site-v1/brand-mark-v2-inverse.svg","@id":"https://blog.es2idea.com/#logo"},"email":"seanhsu1313@gmail.com","sameAs":["https://www.instagram.com/skypassion2013/","https://www.facebook.com/HsiangPMKT?locale=zh_TW","https://www.youtube.com/channel/UC8f4hKwj7P4ca_lcaDFoxiQ","https://lin.ee/epeTR8o"],"areaServed":{"@type":"Country","name":"Taiwan"},"availableLanguage":[{"@type":"Language","name":"zh-TW"},{"@type":"Language","name":"zh-Hant"}],"knowsAbout":["AI Agent 與 Codex 工作流","AI 應用規劃","n8n 自動化工作","電商社群行銷","AI 轉型顧問諮詢","生成式 AI 應用","AI 自媒體與影音策略","中小企業數位轉型"],"serviceType":["AI 應用規劃","n8n 自動化工作","電商社群行銷","AI 轉型顧問諮詢"],"founder":{"@id":"https://blog.es2idea.com/#person"},"parentOrganization":{"@id":"https://blog.es2idea.com/#organization"},"contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"seanhsu1313@gmail.com","url":"https://blog.es2idea.com/contact/","availableLanguage":[{"@type":"Language","name":"zh-TW"},{"@type":"Language","name":"zh-Hant"}],"areaServed":"Taiwan"}],"address":{"@type":"PostalAddress","addressLocality":"新北市中和區","addressRegion":"新北市","addressCountry":"TW"},"hasOfferCatalog":{"@type":"OfferCatalog","name":"AI 顧問與自動化服務","itemListElement":[{"@type":"Offer","name":"AI 應用規劃","description":"協助企業盤點目標、流程與資源，規劃可落地的 AI 導入策略與執行藍圖。","url":"https://blog.es2idea.com/service/","itemOffered":{"@type":"Service","name":"AI 應用規劃","description":"協助企業盤點目標、流程與資源，規劃可落地的 AI 導入策略與執行藍圖。","serviceType":"AI 應用規劃","url":"https://blog.es2idea.com/service/"}},{"@type":"Offer","name":"n8n 自動化工作","description":"透過 n8n 串接表單、LINE、Email、CRM 與內容排程，降低重複作業與人力成本。","url":"https://blog.es2idea.com/service/","itemOffered":{"@type":"Service","name":"n8n 自動化工作","description":"透過 n8n 串接表單、LINE、Email、CRM 與內容排程，降低重複作業與人力成本。","serviceType":"n8n 自動化工作","url":"https://blog.es2idea.com/service/"}},{"@type":"Offer","name":"電商社群行銷","description":"結合內容策略、廣告優化與轉換設計，提升品牌聲量與電商營運效益。","url":"https://blog.es2idea.com/service/","itemOffered":{"@type":"Service","name":"電商社群行銷","description":"結合內容策略、廣告優化與轉換設計，提升品牌聲量與電商營運效益。","serviceType":"電商社群行銷","url":"https://blog.es2idea.com/service/"}},{"@type":"Offer","name":"AI 轉型顧問諮詢","description":"提供顧問診斷、企業內訓與專案陪跑，協助團隊建立 AI 與數位轉型能力。","url":"https://blog.es2idea.com/service/","itemOffered":{"@type":"Service","name":"AI 轉型顧問諮詢","description":"提供顧問診斷、企業內訓與專案陪跑，協助團隊建立 AI 與數位轉型能力。","serviceType":"AI 轉型顧問諮詢","url":"https://blog.es2idea.com/service/"}}]}},{"@id":"https://blog.es2idea.com/posts/happywan-ai-video/#webpage","@type":"WebPage","name":"HappyWan 一次能生成 45 秒？從 Wan 3.0 看 AI 短影音如何走向導演工程","url":"https://blog.es2idea.com/posts/happywan-ai-video/","description":"Wan 3.0 已能單次生成最長 30 秒，HappyWan 的第三方預覽則把上限推到 45 秒。從 Black Falcon 盲測消息出發，聊聊 AI 網紅、電商短影音與短劇的製作流程，為什麼角色一致性、局部修改和重做成本，比生成秒數更值得關心。","inLanguage":"zh-TW","isPartOf":{"@id":"https://blog.es2idea.com/#website"},"about":{"@id":"https://blog.es2idea.com/#professional-service"},"breadcrumb":{"@id":"https://blog.es2idea.com/posts/happywan-ai-video/#breadcrumb"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://blog.es2idea.com/images/cover267.webp","@id":"https://blog.es2idea.com/posts/happywan-ai-video/#primaryimage","width":1200,"height":800}},{"@id":"https://blog.es2idea.com/posts/happywan-ai-video/#blogposting","@type":"BlogPosting","headline":"HappyWan 一次能生成 45 秒？從 Wan 3.0 看 AI 短影音如何走向導演工程","name":"HappyWan 一次能生成 45 秒？從 Wan 3.0 看 AI 短影音如何走向導演工程","description":"Wan 3.0 已能單次生成最長 30 秒，HappyWan 的第三方預覽則把上限推到 45 秒。從 Black Falcon 盲測消息出發，聊聊 AI 網紅、電商短影音與短劇的製作流程，為什麼角色一致性、局部修改和重做成本，比生成秒數更值得關心。","url":"https://blog.es2idea.com/posts/happywan-ai-video/","mainEntityOfPage":{"@id":"https://blog.es2idea.com/posts/happywan-ai-video/#webpage"},"inLanguage":"zh-TW","datePublished":"2026-12-07T20:00:59.000Z","dateModified":"2026-12-07T20:00:59.000Z","image":{"@type":"ImageObject","url":"https://blog.es2idea.com/images/cover267.webp","@id":"https://blog.es2idea.com/posts/happywan-ai-video/#primaryimage","width":1200,"height":800},"articleSection":"生成式AI應用","keywords":["AI工具","AI自動化","影音行銷"],"author":{"@id":"https://blog.es2idea.com/#person"},"publisher":{"@id":"https://blog.es2idea.com/#organization"},"about":["生成式AI應用","AI工具","AI自動化","影音行銷"],"isPartOf":{"@id":"https://blog.es2idea.com/#website"}},{"@id":"https://blog.es2idea.com/posts/happywan-ai-video/#breadcrumb","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://blog.es2idea.com/"},{"@type":"ListItem","position":2,"name":"部落格","item":"https://blog.es2idea.com/blog/"},{"@type":"ListItem","position":3,"name":"HappyWan 一次能生成 45 秒？從 Wan 3.0 看 AI 短影音如何走向導演工程","item":"https://blog.es2idea.com/posts/happywan-ai-video/"}]},{"@id":"https://blog.es2idea.com/posts/happywan-ai-video/#faqpage","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"HappyWan 真的可以一次生成 45 秒影片嗎？","acceptedAnswer":{"@type":"Answer","text":"Topview 和 WaveSpeedAI 都列出單次最長 45 秒，WaveSpeedAI 也列出最高 1080p。這是截至 2026 年 12 月 7 日的第三方資訊，實際可用片長、解析度組合及輸入限制，仍需依各平台開放後的規格與實測確認。"}},{"@type":"Question","name":"Black Falcon、Wan 4.0 和 HappyWan 是同一款模型嗎？","acceptedAnswer":{"@type":"Answer","text":"有第三方平台把三個名稱視為同一款模型，TestingCatalog 也報導過 Black Falcon 與 Wan 4.0 的前端線索。截至本文查核日期，這項關聯尚未從阿里雲公開模型清單或 Higgsfield Arena 的說明獲得確認。"}},{"@type":"Question","name":"做 AI 短影音時，該選 Wan 3.0 還是等 HappyWan？","acceptedAnswer":{"@type":"Answer","text":"需要穩定量產 30 秒以內短影音時，可以先用已公開的 Wan 3.0，以可用成片比例、重做成本和後製時間評估。若目標是更長的多鏡頭敘事，可以等 HappyWan 開放後，用同一份腳本比較表演、連戲、影音同步與局部修改的成本。"}}]}]}</script>
+
+
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+<body class="site-v1">
+  <a class="site-skip-link" href="#main-content">跳到主要內容</a>
+  
+<header class="site-header" data-site-header>
+  <nav class="site-nav" aria-label="主要導覽">
+    <div class="container">
+      <div class="site-nav__bar">
+        <a class="site-brand" href="/" aria-label="回到徐享 AI 工作流顧問首頁">
+          <img class="site-brand__logo" src="/images/site-v1/brand-lockup-v2-inverse.svg" width="420" height="80" alt="徐享 AI WORKFLOW STUDIO">
+        </a>
+        <button class="site-nav__toggle navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#siteNavMenu" aria-controls="siteNavMenu" aria-expanded="false" aria-label="開啟導覽選單">
+          <span class="site-nav__toggle-label">選單</span>
+          <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <div class="collapse navbar-collapse" id="siteNavMenu">
+        <div class="site-nav__groups">
+          
+            <div class="site-nav__group">
+              <span class="site-nav__group-label">服務</span>
+              <div class="site-nav__group-links">
+                
+                  <a
+                    class="site-nav__link"
+                    href="/service"
+                    
+                    
+                  >
+                    <span>完整服務</span>
+                    
+                  </a>
+                
+                  <a
+                    class="site-nav__link site-nav__link--cta"
+                    href="/contact"
+                    
+                    data-track-event="contact_page_click" data-track-placement="navigation"
+                  >
+                    <span>合作洽詢</span>
+                    <span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span>
+                  </a>
+                
+              </div>
+            </div>
+          
+            <div class="site-nav__group">
+              <span class="site-nav__group-label">案例</span>
+              <div class="site-nav__group-links">
+                
+                  <a
+                    class="site-nav__link"
+                    href="/works"
+                    
+                    
+                  >
+                    <span>作品集</span>
+                    
+                  </a>
+                
+                  <a
+                    class="site-nav__link"
+                    href="/ai-agent"
+                    
+                    
+                  >
+                    <span>AI Agent</span>
+                    
+                  </a>
+                
+                  <a
+                    class="site-nav__link"
+                    href="/n8n-automation"
+                    
+                    
+                  >
+                    <span>n8n 自動化</span>
+                    
+                  </a>
+                
+              </div>
+            </div>
+          
+            <div class="site-nav__group">
+              <span class="site-nav__group-label">知識</span>
+              <div class="site-nav__group-links">
+                
+                  <a
+                    class="site-nav__link"
+                    href="/blog"
+                    
+                    
+                  >
+                    <span>部落格</span>
+                    
+                  </a>
+                
+              </div>
+            </div>
+          
+            <div class="site-nav__group">
+              <span class="site-nav__group-label">創作</span>
+              <div class="site-nav__group-links">
+                
+                  <a
+                    class="site-nav__link"
+                    href="/sean-verse"
+                    
+                    
+                  >
+                    <span>享哥宇宙</span>
+                    
+                  </a>
+                
+              </div>
+            </div>
+          
+            <div class="site-nav__group">
+              <span class="site-nav__group-label">關於</span>
+              <div class="site-nav__group-links">
+                
+                  <a
+                    class="site-nav__link"
+                    href="/collection"
+                    
+                    
+                  >
+                    <span>關於享哥</span>
+                    
+                  </a>
+                
+              </div>
+            </div>
+          
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+
+  <main id="main-content" class="post-page">
+  <section class="container pb-7 pt-lg-9 pb-lg-7 mt-lg-9">
+    <div class="row flex-lg-row-reverse justify-content-lg-between pb-md-7">
+      <div class="col-12 col-lg-3">
+        <div class="d-none d-lg-block">
+
+  <div class="mb-7 p-7 bg-white border rounded-4 text-center">
+    <img src="/images/hsu-hsiang02.webp" alt="Frank Chiu" class="rounded-circle mb-4" style="width: 120px; height: 120px; object-fit: cover;">
+    <h3 class="mb-2 fs-5 fw-bold">徐享／享哥</h3>
+    <p class="text-primary fw-semibold mb-2">AI應用規劃師</p>
+    <p class="mb-3 text-secondary">
+      具有 10 年經驗在數位行銷與電商廣告領域，專精生成式AI應用與個人資料保護，致力於以獨特商業洞察與實戰案例研討，助力品牌突破成長瓶頸。
+    </p>
+    <div class="d-flex justify-content-center align-items-center gap-2">
+      <a class="icon-link link-primary-600 px-2 fs-4" target="_blank" rel="noopener" href="https://www.instagram.com/skypassion2013/">
+        <i class="bi bi-instagram"></i>
+      </a>
+      <a class="icon-link link-primary-600 px-2 fs-4" target="_blank" rel="noopener" href="https://www.facebook.com/aihsaing/">
+        <i class="bi bi-facebook"></i>
+      </a>
+      <a class="icon-link link-primary-600 px-2 fs-4" target="_blank" rel="noopener" href="https://www.youtube.com/channel/UC8f4hKwj7P4ca_lcaDFoxiQ">
+        <i class="bi bi-youtube"></i>
+      </a>
+    </div>
+  </div>
+
+  <!-- portaly.cc E-mail 搜集 -->
+  <iframe src="https://portaly.cc/embed/block/skypassion5000/c2GvD4Clmr5wffdiYeqJ" width="306" height="450" style="border:0;" frameborder="0" loading="lazy"></iframe>
+
+  
+  <div class="mb-7 p-7 bg-primary-100 rounded-4">
+    <h3 class="mb-4 text-primary-700">文章目錄</h3>
+    <div class="d-flex flex-wrap gap-2">
+      <div id="toc" class="toc-article">
+        <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#Black-Falcon-%E7%99%BB%E4%B8%8A%E7%9B%B2%E6%B8%AC%E6%A6%9C%E9%A6%96%EF%BC%8C%E5%92%8C-HappyWan-%E6%9C%89%E4%BB%80%E9%BA%BC%E9%97%9C%E4%BF%82%EF%BC%9F"><span class="toc-number">1.</span> <span class="toc-text">Black Falcon 登上盲測榜首，和 HappyWan 有什麼關係？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%82%BA%E4%BB%80%E9%BA%BC%E6%88%91%E8%A6%BA%E5%BE%97-Wan-3-0-%E5%B7%B2%E7%B6%93%E5%BE%88%E5%A5%BD%E7%94%A8%E4%BA%86%EF%BC%9F"><span class="toc-number">2.</span> <span class="toc-text">為什麼我覺得 Wan 3.0 已經很好用了？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%BE%9E-30-%E7%A7%92%E5%88%B0-45-%E7%A7%92%EF%BC%8C%E6%9C%83%E5%B0%91%E6%8E%89%E5%93%AA%E4%BA%9B%E8%A3%BD%E4%BD%9C%E5%B7%A5%E5%BA%8F%EF%BC%9F"><span class="toc-number">3.</span> <span class="toc-text">從 30 秒到 45 秒，會少掉哪些製作工序？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%93%AA%E4%BA%9B%E5%89%B5%E4%BD%9C%E6%83%85%E5%A2%83%E5%8F%AF%E8%83%BD%E6%9C%80%E5%85%88%E7%94%A8%E5%88%B0-45-%E7%A7%92%EF%BC%9F"><span class="toc-number">4.</span> <span class="toc-text">哪些創作情境可能最先用到 45 秒？</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#AI-%E7%B6%B2%E7%B4%85%E8%88%87%E7%94%9F%E6%B4%BB%E7%9F%AD%E5%8A%87"><span class="toc-number">4.1.</span> <span class="toc-text">AI 網紅與生活短劇</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%9B%BB%E5%95%86%E7%9F%AD%E5%BD%B1%E9%9F%B3%E8%88%87%E8%81%AF%E7%9B%9F%E8%A1%8C%E9%8A%B7"><span class="toc-number">4.2.</span> <span class="toc-text">電商短影音與聯盟行銷</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#AI-%E7%9F%AD%E5%8A%87%E8%88%87%E6%BC%AB%E5%8A%87"><span class="toc-number">4.3.</span> <span class="toc-text">AI 短劇與漫劇</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#AI-%E8%99%9B%E6%93%AC%E5%A5%B3%E5%9C%98%E8%88%87%E9%9F%B3%E6%A8%82-MV"><span class="toc-number">4.4.</span> <span class="toc-text">AI 虛擬女團與音樂 MV</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BC%81%E6%A5%AD%E5%BB%A3%E5%91%8A%E8%88%87%E5%93%81%E7%89%8C%E8%A1%8C%E9%8A%B7"><span class="toc-number">4.5.</span> <span class="toc-text">企業廣告與品牌行銷</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#HappyWan-%E5%87%BA%E7%8F%BE%E5%BE%8C%EF%BC%8CWan-3-0-%E9%82%84%E6%9C%89%E4%BB%80%E9%BA%BC%E8%A7%92%E8%89%B2%EF%BC%9F"><span class="toc-number">5.</span> <span class="toc-text">HappyWan 出現後，Wan 3.0 還有什麼角色？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#45-%E7%A7%92%E7%94%9F%E6%88%90%E6%9C%80%E5%A4%A7%E7%9A%84%E9%99%B7%E9%98%B1%E6%98%AF%E4%BB%80%E9%BA%BC%EF%BC%9F"><span class="toc-number">6.</span> <span class="toc-text">45 秒生成最大的陷阱是什麼？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#AI-%E5%B0%8E%E6%BC%94%E5%B7%A5%E7%A8%8B%EF%BC%8C%E7%A9%B6%E7%AB%9F%E8%A6%81%E4%BA%A4%E4%BB%A3%E5%93%AA%E4%BA%9B%E4%BA%8B%EF%BC%9F"><span class="toc-number">7.</span> <span class="toc-text">AI 導演工程，究竟要交代哪些事？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%88%91%E5%B0%8D-2027-%E5%B9%B4-AI-%E7%9F%AD%E5%BD%B1%E9%9F%B3%E7%94%A2%E6%A5%AD%E7%9A%84%E9%A0%90%E6%B8%AC"><span class="toc-number">8.</span> <span class="toc-text">我對 2027 年 AI 短影音產業的預測</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%B3%87%E6%96%99%E4%BE%86%E6%BA%90"><span class="toc-number">9.</span> <span class="toc-text">資料來源</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B8%B8%E8%A6%8B%E5%95%8F%E7%AD%94-FAQ"><span class="toc-number">10.</span> <span class="toc-text">常見問答 (FAQ)</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Q1%EF%BC%9AHappyWan-%E7%9C%9F%E7%9A%84%E5%8F%AF%E4%BB%A5%E4%B8%80%E6%AC%A1%E7%94%9F%E6%88%90-45-%E7%A7%92%E5%BD%B1%E7%89%87%E5%97%8E%EF%BC%9F"><span class="toc-number">10.1.</span> <span class="toc-text">Q1：HappyWan 真的可以一次生成 45 秒影片嗎？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Q2%EF%BC%9ABlack-Falcon%E3%80%81Wan-4-0-%E5%92%8C-HappyWan-%E6%98%AF%E5%90%8C%E4%B8%80%E6%AC%BE%E6%A8%A1%E5%9E%8B%E5%97%8E%EF%BC%9F"><span class="toc-number">10.2.</span> <span class="toc-text">Q2：Black Falcon、Wan 4.0 和 HappyWan 是同一款模型嗎？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Q3%EF%BC%9A%E5%81%9A-AI-%E7%9F%AD%E5%BD%B1%E9%9F%B3%E6%99%82%EF%BC%8C%E8%A9%B2%E9%81%B8-Wan-3-0-%E9%82%84%E6%98%AF%E7%AD%89-HappyWan%EF%BC%9F"><span class="toc-number">10.3.</span> <span class="toc-text">Q3：做 AI 短影音時，該選 Wan 3.0 還是等 HappyWan？</span></a></li></ol></li></ol>
+      </div>
+    </div>
+  </div>
+  
+
+  <div class="mb-7 p-7 bg-primary-100 rounded-4">
+    <h3 class="mb-4 text-primary-700">分類</h3>
+    <ul class="list-unstyled mb-0">
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/%E7%94%9F%E6%88%90%E5%BC%8FAI%E6%87%89%E7%94%A8/">
+            生成式AI應用 (54)
+          </a>
+        </li>
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/AI%E8%87%AA%E5%8B%95%E5%8C%96/">
+            AI自動化 (84)
+          </a>
+        </li>
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/%E7%B6%B2%E8%B7%AF%E8%A1%8C%E9%8A%B7/">
+            網路行銷 (26)
+          </a>
+        </li>
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/AEO/">
+            AEO (8)
+          </a>
+        </li>
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/%E5%95%86%E6%A5%AD%E7%AD%96%E7%95%A5/">
+            商業策略 (24)
+          </a>
+        </li>
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/AI%E5%B7%A5%E5%85%B7/">
+            AI工具 (24)
+          </a>
+        </li>
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/Vibe-Coding/">
+            Vibe Coding (2)
+          </a>
+        </li>
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/%E8%BB%9F%E9%AB%94%E9%96%8B%E7%99%BC/">
+            軟體開發 (20)
+          </a>
+        </li>
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/%E5%80%8B%E4%BA%BA%E8%B3%87%E6%96%99%E4%BF%9D%E8%AD%B7/">
+            個人資料保護 (3)
+          </a>
+        </li>
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/SEO/">
+            SEO (3)
+          </a>
+        </li>
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/%E5%89%B5%E6%A5%AD%E6%80%9D%E7%B6%AD/">
+            創業思維 (2)
+          </a>
+        </li>
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/%E6%95%B8%E4%BD%8D%E8%BD%89%E5%9E%8B/">
+            數位轉型 (1)
+          </a>
+        </li>
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/%E5%B0%8F%E8%AA%AA/">
+            小說 (10)
+          </a>
+        </li>
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/%E8%81%B7%E5%A0%B4%E6%BA%9D%E9%80%9A/">
+            職場溝通 (2)
+          </a>
+        </li>
+      
+    </ul>
+  </div>
+  
+  <div class="mb-7 p-7 bg-primary-100 rounded-4">
+    <h3 class="mb-4 text-primary-700">標籤</h3>
+    <div class="d-flex flex-wrap gap-2">
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/AI%E5%B7%A5%E5%85%B7/">
+          AI工具 (105)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/ChatGPT/">
+          ChatGPT (22)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E5%95%86%E6%A5%AD%E7%AD%96%E7%95%A5/">
+          商業策略 (42)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/AI%E8%87%AA%E5%8B%95%E5%8C%96/">
+          AI自動化 (108)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/AI-Agent/">
+          AI Agent (55)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/SEO/">
+          SEO (13)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/AEO/">
+          AEO (8)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E5%85%A7%E5%AE%B9%E8%A1%8C%E9%8A%B7/">
+          內容行銷 (34)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Cursor/">
+          Cursor (2)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Vibe-Coding/">
+          Vibe Coding (48)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Codex/">
+          Codex (18)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/MCP/">
+          MCP (3)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E8%81%B7%E5%A0%B4%E6%BA%9D%E9%80%9A/">
+          職場溝通 (4)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E5%BD%B1%E9%9F%B3%E8%A1%8C%E9%8A%B7/">
+          影音行銷 (68)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/AI-Coding/">
+          AI Coding (2)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Gemini/">
+          Gemini (12)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Meta-Ads/">
+          Meta Ads (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Higgsfield/">
+          Higgsfield (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/AI%E9%A2%A8%E9%9A%AA%E6%8E%A7%E7%AE%A1/">
+          AI風險控管 (5)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/NotebookLM/">
+          NotebookLM (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/GEO/">
+          GEO (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/AI%E4%B8%BB%E6%AC%8A/">
+          AI主權 (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/AI%E7%B9%AA%E5%9C%96/">
+          AI繪圖 (9)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/n8n/">
+          n8n (29)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/API%E4%B8%B2%E6%8E%A5/">
+          API串接 (13)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E7%A4%BE%E7%BE%A4%E8%A1%8C%E9%8A%B7/">
+          社群行銷 (4)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E8%87%AA%E5%8B%95%E5%8C%96%E8%AC%9B%E5%B8%AB%E6%87%89%E7%94%A8/">
+          自動化講師應用 (6)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E7%A4%BE%E7%BE%A4%E8%87%AA%E5%8B%95%E5%8C%96/">
+          社群自動化 (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Facebook%E6%A9%9F%E5%99%A8%E4%BA%BA/">
+          Facebook機器人 (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/RAG/">
+          RAG (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/VLM/">
+          VLM (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E5%90%91%E9%87%8F%E8%B3%87%E6%96%99%E5%BA%AB/">
+          向量資料庫 (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Cloudflare/">
+          Cloudflare (6)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Claude/">
+          Claude (6)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Claude-API/">
+          Claude API (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/AI%E5%89%B5%E6%A5%AD/">
+          AI創業 (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E5%B7%A5%E4%BD%9C%E6%B5%81/">
+          工作流 (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E4%BA%AB%E5%93%A5%E5%AE%87%E5%AE%99/">
+          享哥宇宙 (10)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E7%A7%91%E5%B9%BB%E5%96%9C%E5%8A%87/">
+          科幻喜劇 (8)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/AI%E6%95%85%E4%BA%8B/">
+          AI故事 (8)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Seedance/">
+          Seedance (2)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E6%8A%80%E8%A1%93%E9%81%B8%E5%9E%8B/">
+          技術選型 (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Electron/">
+          Electron (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Tauri/">
+          Tauri (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E5%A5%87%E5%B9%BB%E5%96%9C%E5%8A%87/">
+          奇幻喜劇 (2)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E5%8F%B0%E7%81%A3%E6%B0%91%E9%96%93%E4%BF%A1%E4%BB%B0/">
+          台灣民間信仰 (2)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Git/">
+          Git (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E7%9F%A5%E8%AD%98%E8%AE%8A%E7%8F%BE/">
+          知識變現 (4)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Google-Colab/">
+          Google Colab (2)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Google/">
+          Google (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Google-Vids/">
+          Google Vids (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/GSAP/">
+          GSAP (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/n8n%E6%96%B0%E6%89%8B%E6%95%99%E5%AD%B8/">
+          n8n新手教學 (11)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Zeabur/">
+          Zeabur (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Remotion/">
+          Remotion (2)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Antigravity/">
+          Antigravity (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E5%89%8D%E7%AB%AF%E6%9E%B6%E6%A7%8B/">
+          前端架構 (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/PWA/">
+          PWA (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E8%B3%87%E6%96%99%E8%99%95%E7%90%86/">
+          資料處理 (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E5%80%8B%E4%BA%BA%E5%93%81%E7%89%8C/">
+          個人品牌 (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E7%94%9F%E6%88%90%E5%BC%8FAI/">
+          生成式AI (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Power-Automate/">
+          Power Automate (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Playwright/">
+          Playwright (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/LINE/">
+          LINE (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E9%9B%B2%E7%AB%AF%E9%83%A8%E7%BD%B2/">
+          雲端部署 (1)
+        </a>
+      
+    </div>
+  </div>
+
+</div>
+      </div>
+      <article class="article-container col-12 col-lg-8 mt-9 mt-lg-0 mb-0 pt-9 pt-lg-0 text-primary-700" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+        <nav class="mb-3 mb-lg-7" aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            
+              <li class="breadcrumb-item text-primary-500">
+                <a class="text-primary-500 text-decoration-none" href="/tags/AI%E5%B7%A5%E5%85%B7/" rel="tag">AI工具</a>
+
+              </li>
+            
+            <li class="breadcrumb-item text-primary-500 active" aria-current="page">2026/12/07 發佈</li>
+          </ol>
+        </nav>
+        <h1 class="mb-3 mb-lg-4 fs-2 text-center">HappyWan 一次能生成 45 秒？從 Wan 3.0 看 AI 短影音如何走向導演工程</h1>
+        
+          <h4 class="mb-4 mb-lg-9 text-center fw-normal">- 從單一鏡頭到完整場景，長影片生成最值得期待的是什麼？ -</h4>
+        
+        <p>最近一直在研究各種 AI 影片生成模型，阿里的 Wan 3.0 是其中讓我相當驚豔的一個。做短影音時，人物表演、動態運鏡、影音同步和多鏡頭切換，已經有相當不錯的實用性。有些以前得分開生成、配音和剪輯的片段，現在一次生成就有機會做到。</p>
+<p>接著，HappyWan 傳出單次最長可生成 45 秒影片的消息。Wan 3.0 的官方上限已經有 30 秒。多出來的 15 秒，最吸引我的地方是，它可能讓我們直接處理一場有開場、互動和收尾的戲。 <a target="_blank" rel="noopener" href="https://www.alibabacloud.com/help/en/model-studio/wan3-video-generation-guide">阿里雲 Wan 3.0 生成指南</a> · <a target="_blank" rel="noopener" href="https://www.topview.ai/tw/happy-wan">Topview HappyWan 預覽</a></p>
+<span id="more"></span>
+
+<h2 id="Black-Falcon-登上盲測榜首，和-HappyWan-有什麼關係？"><a href="#Black-Falcon-登上盲測榜首，和-HappyWan-有什麼關係？" class="headerlink" title="Black Falcon 登上盲測榜首，和 HappyWan 有什麼關係？"></a>Black Falcon 登上盲測榜首，和 HappyWan 有什麼關係？</h2><p>Higgsfield Arena 透過匿名兩兩比較，依使用者投票對影片模型排名。TestingCatalog 在 2026 年 12 月 5 日報導，代號「Black Falcon」的模型曾在榜單快照領先 Seedance 2.5。該報導也轉述，有人從 Higgsfield 前端程式碼找到 Black Falcon 與 Wan 4.0 的關聯。後續快照兩者只差 6 分，小於兩個模型各自顯示的誤差範圍，這次名次適合當作一個時間點的觀察。 <a target="_blank" rel="noopener" href="https://higgsfield.ai/arena">Higgsfield Arena</a> · <a target="_blank" rel="noopener" href="https://www.testingcatalog.com/alibaba-is-testing-wan-4-0-video-model-under-black-falcon/">TestingCatalog 報導</a></p>
+<p>HappyWan 的第三方頁面目前提到這些能力。實際支援的條件可能隨平台與模式而異。</p>
+<ul>
+<li>單次生成最長 45 秒，最高解析度 1080p。</li>
+<li>在同一段影片中安排多個鏡頭，並原生生成與畫面同步的聲音，例如對白、配樂、環境音與音效。</li>
+<li>支援文字生影片、圖片生影片和多模態參考，可使用圖片、影片或音訊作為參考素材。</li>
+<li>可依生成模式使用首幀、尾幀，或同時指定首尾幀。</li>
+</ul>
+<p>截至 2026 年 12 月 7 日，WaveSpeedAI 將 HappyWan Preview、Wan 4.0 和 Black Falcon 視為同一款模型，並稱預覽版已推出。TestingCatalog 的報導則指出身分關聯未獲阿里或 Higgsfield 確認。我在阿里雲公開模型發布清單中也尚未查到 HappyWan 的條目。本文以第三方預覽與報導描述這些能力，正式規格、定價、各平台的開放時間與實際生成品質仍待確認。 <a target="_blank" rel="noopener" href="https://www.topview.ai/tw/happy-wan">Topview 預覽</a> · <a target="_blank" rel="noopener" href="https://wavespeed.ai/blog/ai-news/happywan-alibaba-video-model-what-we-know/">WaveSpeedAI 模型資訊</a> · <a target="_blank" rel="noopener" href="https://www.alibabacloud.com/help/en/model-studio/newly-released-models">阿里雲模型發布清單</a></p>
+<h2 id="為什麼我覺得-Wan-3-0-已經很好用了？"><a href="#為什麼我覺得-Wan-3-0-已經很好用了？" class="headerlink" title="為什麼我覺得 Wan 3.0 已經很好用了？"></a>為什麼我覺得 Wan 3.0 已經很好用了？</h2><p>畫質、物理效果和打鬥能力值得看，排行榜也可以當作參考。對於經常製作短影音的人，我更在意幾件事。</p>
+<ul>
+<li>生成成本是否合理？把重做也算進去，一支可用成片要花多少？</li>
+<li>提示詞能不能落實到角色動作、台詞和鏡頭上？</li>
+<li>人物表演自然嗎？畫面和聲音接得起來嗎？</li>
+<li>能省下哪些後製工作？一週能穩定做出多少支？</li>
+</ul>
+<p>AI 網紅、商品帶貨、知識型短影音和生活短劇，都得在一定的時間與預算內持續產出。Wan 3.0 已經讓我看到這方面的可能性。如果 HappyWan 能進一步改善人物一致性、敘事、動作控制和影音同步，同時把成本維持在可負擔的範圍，對日常製作的影響可能比一時的排行榜名次更大。</p>
+<h2 id="從-30-秒到-45-秒，會少掉哪些製作工序？"><a href="#從-30-秒到-45-秒，會少掉哪些製作工序？" class="headerlink" title="從 30 秒到 45 秒，會少掉哪些製作工序？"></a>從 30 秒到 45 秒，會少掉哪些製作工序？</h2><p>以前做一支 45 秒的 AI 短影音，往往先寫腳本、拆分鏡，再做角色和場景參考。接著要分段生成，把不同片段的人物、服裝、場景和動作接起來，最後才是處理對白、配樂、音效和剪輯節奏。</p>
+<p>每多一次分段生成，就多一個需要確認連戲的接點。上一鏡的演員明明穿著同一套衣服，下一鏡可能領口變了，或者動作接起來像是中間漏了一拍。</p>
+<p>如果模型能一次處理多個鏡頭和聲音，45 秒就有機會容納短影音的起承轉合。創作者可以先看完一整段表演，再判斷要修哪裡。這會改變第一次交給模型的任務：我們開始有機會直接交代<strong>一場戲</strong>，把分鏡、表演和聲音一起看。</p>
+<h2 id="哪些創作情境可能最先用到-45-秒？"><a href="#哪些創作情境可能最先用到-45-秒？" class="headerlink" title="哪些創作情境可能最先用到 45 秒？"></a>哪些創作情境可能最先用到 45 秒？</h2><h3 id="AI-網紅與生活短劇"><a href="#AI-網紅與生活短劇" class="headerlink" title="AI 網紅與生活短劇"></a>AI 網紅與生活短劇</h3><p>日常 Vlog、探店和情境短劇，往往比片長更先遇到角色連戲的問題。如果同一輪生成能從角色參考圖延續造型與表演，就可以嘗試直接交代開場、人物互動與結尾，節省各鏡頭對齊角色的時間。</p>
+<h3 id="電商短影音與聯盟行銷"><a href="#電商短影音與聯盟行銷" class="headerlink" title="電商短影音與聯盟行銷"></a>電商短影音與聯盟行銷</h3><p>45 秒足以安排痛點、商品介紹、使用情境、特色展示和購買行動呼籲。如果口播、運鏡與音效能同輪生成，做多個版本的速度可能更快。成片上架前仍要核對商品外觀、功能和展示效果，尤其是看起來逼真、實際上並不存在的細節。</p>
+<h3 id="AI-短劇與漫劇"><a href="#AI-短劇與漫劇" class="headerlink" title="AI 短劇與漫劇"></a>AI 短劇與漫劇</h3><p>一場對話、一段情緒轉折，甚至一個有起因和結果的衝突，都有機會一次生成。製作單位可以從個別鏡頭擴大到場景，剪輯時更容易判斷整段表演和敘事的節奏。角色能不能跨集維持辨識度，則關係到作品能不能長期經營。 <a href="/posts/ai-short-drama-original-ip/">延伸閱讀：AI 短劇與原創 IP</a></p>
+<h3 id="AI-虛擬女團與音樂-MV"><a href="#AI-虛擬女團與音樂-MV" class="headerlink" title="AI 虛擬女團與音樂 MV"></a>AI 虛擬女團與音樂 MV</h3><p>多人舞蹈得同時照顧角色一致性、隊形、節拍和機位。長生成若能讓每位成員在不同景別維持造型，並讓走位跟上音樂，就有機會用一句副歌或一段完整編舞作為生成單位。多人的交錯走位和跨鏡頭節拍同步，會是我想看實測的地方。</p>
+<h3 id="企業廣告與品牌行銷"><a href="#企業廣告與品牌行銷" class="headerlink" title="企業廣告與品牌行銷"></a>企業廣告與品牌行銷</h3><p>品牌可以更快做出不同劇情、角色和廣告切入點的樣片，再針對不同受眾測試。當市場回饋能提早進來，企業就能在投入正式拍攝或擴大投放前，多試幾個版本。</p>
+<h2 id="HappyWan-出現後，Wan-3-0-還有什麼角色？"><a href="#HappyWan-出現後，Wan-3-0-還有什麼角色？" class="headerlink" title="HappyWan 出現後，Wan 3.0 還有什麼角色？"></a>HappyWan 出現後，Wan 3.0 還有什麼角色？</h2><p>我會把模型選擇想成選攝影器材。需求、預算和可接受的重做時間不同，就用不同的拍法。以下是我預期的工作分工，會依實測調整。</p>
+<table>
+<thead>
+<tr>
+<th>目標片長</th>
+<th>適合先嘗試的任務</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>5～15 秒</td>
+<td>商品展示、特效鏡頭、需要精準控制的單一動作</td>
+</tr>
+<tr>
+<td>15～30 秒</td>
+<td>批量短影音、AI 網紅、商品帶貨</td>
+</tr>
+<tr>
+<td>30～45 秒</td>
+<td>完整情境短劇、品牌廣告、故事場景</td>
+</tr>
+<tr>
+<td>60 秒以上</td>
+<td>以多場景生成、導演規劃與剪輯整合完成</td>
+</tr>
+</tbody></table>
+<p>只要 Wan 3.0 的品質、速度和價格能維持在合適的範圍，它仍然可能是大量製作短影音的主力。HappyWan 則值得用在故事較完整、鏡頭與情緒需要一路延續的場景。模型競爭也可能帶動降價，最後還是要把成功率、重做次數和人工修片一起算進去。</p>
+<h2 id="45-秒生成最大的陷阱是什麼？"><a href="#45-秒生成最大的陷阱是什麼？" class="headerlink" title="45 秒生成最大的陷阱是什麼？"></a>45 秒生成最大的陷阱是什麼？</h2><p>假設前 35 秒都很滿意，最後 10 秒卻突然變臉、走位亂掉，或者台詞講錯。這時如果只能整支重生，連原本可用的表演都得重新碰運氣。</p>
+<p>所以除了最長秒數，我更期待模型能做到這些修改。</p>
+<ul>
+<li>只重生指定時間區間或指定鏡頭。</li>
+<li>指定角色修改表情與動作，保住同場其他演員的表演。</li>
+<li>保留畫面，只重做一段對白。</li>
+<li>保留角色與場景，改用另一種運鏡。</li>
+<li>讓角色外觀與聲音跨片段保持一致。</li>
+</ul>
+<p>這些是我期待的工作能力，實際能做到多少，要看平台提供的編輯功能和實測結果。<strong>生成能力決定一場戲可以做到多複雜，編輯能力決定它出了問題時要花多少成本才能交付。</strong></p>
+<h2 id="AI-導演工程，究竟要交代哪些事？"><a href="#AI-導演工程，究竟要交代哪些事？" class="headerlink" title="AI 導演工程，究竟要交代哪些事？"></a>AI 導演工程，究竟要交代哪些事？</h2><p>當 AI 只能生成 5 秒，提示詞可以很簡單：「一位女子走在雨夜的街道上，攝影機緩慢向前推進。」</p>
+<p>當生成長度來到 45 秒，我得先想清楚她為什麼走在那裡、接下來看見誰、哪句話讓她改變主意。前 3 秒觀眾要注意到什麼？鏡頭什麼時候切？音樂在哪裡退下來，讓一句台詞被聽清楚？最後怎麼留下記憶點？</p>
+<p>我把這套工作稱為「導演工程」（Directing Engineering）。提示詞是其中一環，腳本、角色動機、分鏡、表演、聲音和剪輯節奏都要互相配合。有了這些交代，回看成片時才知道問題出在故事、演法、鏡頭還是聲音，也才知道怎麼修。 <a href="/posts/ai-short-video-prompt-guide/">延伸閱讀：AI 短影音提示詞指南</a></p>
+<h2 id="我對-2027-年-AI-短影音產業的預測"><a href="#我對-2027-年-AI-短影音產業的預測" class="headerlink" title="我對 2027 年 AI 短影音產業的預測"></a>我對 2027 年 AI 短影音產業的預測</h2><p>我認為 2027 年很可能會是 AI 影片從素材生成走向作品生成的轉折點。當 30 秒、45 秒，甚至 60 秒的完整影音生成逐漸成熟，短影音的技術門檻會再下降。更稀缺的會是選題、故事、美學與導演能力，以及經營品牌 IP、把內容變成生意、把製作流程做成可重複執行的能力。</p>
+<p>我一直期待的是，創作者可以拿 AI 做出過去受限於成本、人力、時間和技術，根本拍不出來的作品。Wan 3.0 已經讓我看到實用化的可能。如果 HappyWan 兌現預覽裡的能力，下一波競爭會落在誰能說好故事、執導一場戲，還能建立一套穩定產出好內容的流程。 <a href="/posts/ai-short-video-outlook-2027/">延伸閱讀：2027 年 AI 短影音產業展望</a></p>
+<p>以前，我們用 AI 生成一張圖片。後來，我們用 AI 生成一個鏡頭。現在，我們開始用 AI 執導一場戲。</p>
+<p>未來，也許我們可以帶著自己的創意，經營一間屬於自己的 AI 影視工作室。這才是我真正期待的 AI 影音時代。</p>
+<h2 id="資料來源"><a href="#資料來源" class="headerlink" title="資料來源"></a>資料來源</h2><p>本文的模型資訊以 2026 年 12 月 7 日公開資料為基準。產業應用、工作分工與 2027 年展望是我的觀點與預測。</p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://higgsfield.ai/arena">Higgsfield Arena 影片模型盲測排行榜</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.testingcatalog.com/alibaba-is-testing-wan-4-0-video-model-under-black-falcon/">TestingCatalog：Black Falcon 與 Wan 4.0 的調查</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.topview.ai/tw/happy-wan">Topview：HappyWan 模型介紹</a></li>
+<li><a target="_blank" rel="noopener" href="https://wavespeed.ai/blog/ai-news/happywan-alibaba-video-model-what-we-know/">WaveSpeedAI：HappyWan 模型資訊</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.alibabacloud.com/help/en/model-studio/wan3-video-generation-guide">阿里雲 Model Studio：Wan 3.0 生成指南</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.alibabacloud.com/help/en/model-studio/newly-released-models">阿里雲 Model Studio：模型發布清單</a></li>
+</ul>
+<h2 id="常見問答-FAQ"><a href="#常見問答-FAQ" class="headerlink" title="常見問答 (FAQ)"></a>常見問答 (FAQ)</h2><h3 id="Q1：HappyWan-真的可以一次生成-45-秒影片嗎？"><a href="#Q1：HappyWan-真的可以一次生成-45-秒影片嗎？" class="headerlink" title="Q1：HappyWan 真的可以一次生成 45 秒影片嗎？"></a>Q1：HappyWan 真的可以一次生成 45 秒影片嗎？</h3><p>Topview 和 WaveSpeedAI 都列出單次最長 45 秒，WaveSpeedAI 也列出最高 1080p。這是截至 2026 年 12 月 7 日的第三方資訊，實際可用片長、解析度組合及輸入限制，仍需依各平台開放後的規格與實測確認。</p>
+<h3 id="Q2：Black-Falcon、Wan-4-0-和-HappyWan-是同一款模型嗎？"><a href="#Q2：Black-Falcon、Wan-4-0-和-HappyWan-是同一款模型嗎？" class="headerlink" title="Q2：Black Falcon、Wan 4.0 和 HappyWan 是同一款模型嗎？"></a>Q2：Black Falcon、Wan 4.0 和 HappyWan 是同一款模型嗎？</h3><p>有第三方平台把三個名稱視為同一款模型，TestingCatalog 也報導過 Black Falcon 與 Wan 4.0 的前端線索。截至本文查核日期，這項關聯尚未從阿里雲公開模型清單或 Higgsfield Arena 的說明獲得確認。</p>
+<h3 id="Q3：做-AI-短影音時，該選-Wan-3-0-還是等-HappyWan？"><a href="#Q3：做-AI-短影音時，該選-Wan-3-0-還是等-HappyWan？" class="headerlink" title="Q3：做 AI 短影音時，該選 Wan 3.0 還是等 HappyWan？"></a>Q3：做 AI 短影音時，該選 Wan 3.0 還是等 HappyWan？</h3><p>需要穩定量產 30 秒以內短影音時，可以先用已公開的 Wan 3.0，以可用成片比例、重做成本和後製時間評估。若目標是更長的多鏡頭敘事，可以等 HappyWan 開放後，用同一份腳本比較表演、連戲、影音同步與局部修改的成本。</p>
+
+
+        
+      </article>
+    </div>
+  </section>
+
+  <section class="container px-6 px-lg-0 pt-7 pb-7 pb-lg-9 mt-lg-7 mb-7 mb-lg-9 border-top border-primary-400">
+    <h3 class="mb-7 text-center text-lg-start text-primary-700">相關文章</h3>
+    <div class="row row-gap-5">
+      
+
+      
+        
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card border-0">
+              <img src="/images/cover265.webp" class="img-fluid card-img-top rounded-3" alt="Google AI Pro 每月 200 個 Colab 運算單元怎麼用？用 ComfyUI × AI Agent 打造一人影音工廠">
+              <div class="card-body">
+                <h5 class="card-title mb-3 text-primary-700">Google AI Pro 每月 200 個 Colab 運算單元怎麼用？用 ComfyUI × AI Agent 打造一人影音工廠</h5>
+                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">AI自動化</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">影音行銷</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">Google Colab</span>
+                  
+                  <p class="card-text fs-6 text-primary-600"><small class="text-body-secondary">2026/12/04</small></p>
+                </div>
+                <a class="stretched-link" href="/posts/google-ai-pro-colab-comfyui/"></a>
+              </div>
+            </div>
+          </div>
+        
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card border-0">
+              <img src="/images/cover264.webp" class="img-fluid card-img-top rounded-3" alt="AI 短劇大洗牌：當人人都能量產影片，原創 IP 為什麼更值錢？">
+              <div class="card-body">
+                <h5 class="card-title mb-3 text-primary-700">AI 短劇大洗牌：當人人都能量產影片，原創 IP 為什麼更值錢？</h5>
+                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">商業策略</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">AI自動化</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">影音行銷</span>
+                  
+                  <p class="card-text fs-6 text-primary-600"><small class="text-body-secondary">2026/12/04</small></p>
+                </div>
+                <a class="stretched-link" href="/posts/ai-short-drama-original-ip/"></a>
+              </div>
+            </div>
+          </div>
+        
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card border-0">
+              <img src="/images/cover262.webp" class="img-fluid card-img-top rounded-3" alt="Tidal 將下架約 2,900 萬首 AI 歌曲！內容生產成本趨近於零，AI 內容創業還有未來嗎？">
+              <div class="card-body">
+                <h5 class="card-title mb-3 text-primary-700">Tidal 將下架約 2,900 萬首 AI 歌曲！內容生產成本趨近於零，AI 內容創業還有未來嗎？</h5>
+                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">商業策略</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">AI自動化</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">內容行銷</span>
+                  
+                  <p class="card-text fs-6 text-primary-600"><small class="text-body-secondary">2026/11/30</small></p>
+                </div>
+                <a class="stretched-link" href="/posts/tidal-ai-music-ban/"></a>
+              </div>
+            </div>
+          </div>
+        
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card border-0">
+              <img src="/images/cover261.webp" class="img-fluid card-img-top rounded-3" alt="九成 AI 短劇公司在虧錢？比起拍短劇，我更看好 AI 自媒體劇與虛擬 IP 經營">
+              <div class="card-body">
+                <h5 class="card-title mb-3 text-primary-700">九成 AI 短劇公司在虧錢？比起拍短劇，我更看好 AI 自媒體劇與虛擬 IP 經營</h5>
+                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">商業策略</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">內容行銷</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">影音行銷</span>
+                  
+                  <p class="card-text fs-6 text-primary-600"><small class="text-body-secondary">2026/11/27</small></p>
+                </div>
+                <a class="stretched-link" href="/posts/ai-social-drama-virtual-ip/"></a>
+              </div>
+            </div>
+          </div>
+        
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card border-0">
+              <img src="/images/cover260.webp" class="img-fluid card-img-top rounded-3" alt="關掉電腦也能生成 AI 影片！Google Antigravity × Colab × MiniMax H3 雲端工作流">
+              <div class="card-body">
+                <h5 class="card-title mb-3 text-primary-700">關掉電腦也能生成 AI 影片！Google Antigravity × Colab × MiniMax H3 雲端工作流</h5>
+                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">AI工具</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">AI自動化</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">影音行銷</span>
+                  
+                  <p class="card-text fs-6 text-primary-600"><small class="text-body-secondary">2026/11/24</small></p>
+                </div>
+                <a class="stretched-link" href="/posts/antigravity-colab-h3-video/"></a>
+              </div>
+            </div>
+          </div>
+        
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card border-0">
+              <img src="/images/cover258.webp" class="img-fluid card-img-top rounded-3" alt="Kling 4.0 提示詞教學：Edit 與 Reference 怎麼選？換人、換場景與動作參考">
+              <div class="card-body">
+                <h5 class="card-title mb-3 text-primary-700">Kling 4.0 提示詞教學：Edit 與 Reference 怎麼選？換人、換場景與動作參考</h5>
+                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">AI工具</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">影音行銷</span>
+                  
+                  <p class="card-text fs-6 text-primary-600"><small class="text-body-secondary">2026/11/22</small></p>
+                </div>
+                <a class="stretched-link" href="/posts/kling-4-edit-vs-reference/"></a>
+              </div>
+            </div>
+          </div>
+        
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card border-0">
+              <img src="/images/cover257.webp" class="img-fluid card-img-top rounded-3" alt="OwnVoice Meet 教學｜國際研討會即時翻譯、錄音逐字稿與英文提詞">
+              <div class="card-body">
+                <h5 class="card-title mb-3 text-primary-700">OwnVoice Meet 教學｜國際研討會即時翻譯、錄音逐字稿與英文提詞</h5>
+                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">AI工具</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">職場溝通</span>
+                  
+                  <p class="card-text fs-6 text-primary-600"><small class="text-body-secondary">2026/11/22</small></p>
+                </div>
+                <a class="stretched-link" href="/posts/ownvoice-meet-guide/"></a>
+              </div>
+            </div>
+          </div>
+        
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card border-0">
+              <img src="/images/cover256.webp" class="img-fluid card-img-top rounded-3" alt="唐吉訶德聘請 AI 員工！從近藤愛看企業如何打造 AI 網紅與虛擬 IP">
+              <div class="card-body">
+                <h5 class="card-title mb-3 text-primary-700">唐吉訶德聘請 AI 員工！從近藤愛看企業如何打造 AI 網紅與虛擬 IP</h5>
+                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">商業策略</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">內容行銷</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">影音行銷</span>
+                  
+                  <p class="card-text fs-6 text-primary-600"><small class="text-body-secondary">2026/11/22</small></p>
+                </div>
+                <a class="stretched-link" href="/posts/don-quijote-ai-brand-ambassador/"></a>
+              </div>
+            </div>
+          </div>
+        
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card border-0">
+              <img src="/images/cover255.webp" class="img-fluid card-img-top rounded-3" alt="AI 影片白模、灰模、藍模有什麼差別？用 Blender、Seedance 與 Kling 控制人物動作">
+              <div class="card-body">
+                <h5 class="card-title mb-3 text-primary-700">AI 影片白模、灰模、藍模有什麼差別？用 Blender、Seedance 與 Kling 控制人物動作</h5>
+                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">AI工具</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">影音行銷</span>
+                  
+                  <p class="card-text fs-6 text-primary-600"><small class="text-body-secondary">2026/11/21</small></p>
+                </div>
+                <a class="stretched-link" href="/posts/ai-video-motion-reference/"></a>
+              </div>
+            </div>
+          </div>
+        
+      
+    </div>
+
+  </section>
+</main>
+
+
+  
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div class="site-footer__identity">
+        <a class="site-brand site-brand--inverse mb-4" href="/" aria-label="回到徐享 AI 工作流顧問首頁">
+          <img class="site-brand__logo" src="/images/site-v1/brand-lockup-v2.svg" width="420" height="80" alt="徐享 AI WORKFLOW STUDIO">
+        </a>
+        <p class="mb-0">把目前卡住的流程帶來，從問題盤點開始，一起整理成能執行的下一步。</p>
+      </div>
+      <div class="site-footer__action">
+        <p class="site-footer__kicker mb-3">START WITH THE PROBLEM</p>
+        <h2 class="mb-4">準備好把流程整理好了嗎？</h2>
+        <a class="site-button site-button--signal" href="https://lin.ee/epeTR8o" target="_blank" rel="noopener noreferrer" data-track-event="contact_cta_click" data-track-method="line" data-track-placement="footer">
+          LINE 先聊聊
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span>
+        </a>
+      </div>
+    </div>
+    <div class="site-footer__meta">
+      <address>
+        <strong>徐享 | AI 應用規劃師</strong>
+        <span>Email：<a href="mailto:seanhsu1313@gmail.com" data-track-event="contact_cta_click" data-track-method="email" data-track-placement="footer">seanhsu1313@gmail.com</a></span>
+        <span>新北市中和捷運站步行五分鐘</span>
+      </address>
+      <div class="site-footer__socials" aria-label="社群連結">
+        <a href="https://www.instagram.com/skypassion2013/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.facebook.com/HsiangPMKT?locale=zh_TW" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a href="https://www.youtube.com/channel/UC8f4hKwj7P4ca_lcaDFoxiQ" target="_blank" rel="noopener noreferrer">YouTube</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+  
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.js" integrity="sha256-mF8SJMDu7JnTZ6nbNeWORLIefrnORYMbFbTBCOQf2X8=" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  
+<script src="/js/swiper.js"></script>
+
+  
+<script src="/js/site-v1.js"></script>
+
+  
+<script src="/js/conversion-tracking.js"></script>
+
+  <script
+    src="/avatar/embed.js"
+    data-widget="/avatar/widget.html"
+    data-open="false">
+  </script>
+</body>
+</html>
