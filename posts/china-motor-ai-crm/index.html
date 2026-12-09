@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+
+<html lang="zh-TW">
+<head>
+  <meta charset="utf-8">
+  
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KD5W9RGBR5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-KD5W9RGBR5');
+</script>
+<!-- End Google Analytics -->
+
+
+
+  
+  <title>中華汽車退訂千萬 CRM！AI 時代，企業為什麼還要花錢買不適合自己的系統？ | 徐享 | AI應用規劃師</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  
+    <meta name="author" content="hsu hsiang">
+  
+  
+  <link rel="canonical" href="https://blog.es2idea.com/posts/china-motor-ai-crm/">
+  <link rel="llms-txt" href="https://blog.es2idea.com/llms.txt">
+  <meta name="description" content="中華汽車退訂年費約新臺幣 1,000 萬元的 CRM，由 5 名團隊成員搭配 12 個 AI Agent，約 10 週完成替代系統。從規格驅動開發、售後服務到總持有成本，拆解企業何時適合買套裝軟體、混合導入，或自行開發。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="中華汽車退訂千萬 CRM！AI 時代，企業為什麼還要花錢買不適合自己的系統？">
+<meta property="og:url" content="https://blog.es2idea.com/posts/china-motor-ai-crm/">
+<meta property="og:site_name" content="徐享 | AI應用規劃師">
+<meta property="og:description" content="中華汽車退訂年費約新臺幣 1,000 萬元的 CRM，由 5 名團隊成員搭配 12 個 AI Agent，約 10 週完成替代系統。從規格驅動開發、售後服務到總持有成本，拆解企業何時適合買套裝軟體、混合導入，或自行開發。">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://blog.es2idea.com/images/cover269.webp">
+<meta property="article:published_time" content="2026-12-09T20:50:38.000Z">
+<meta property="article:modified_time" content="2026-12-09T20:50:38.000Z">
+<meta property="article:author" content="hsu hsiang">
+<meta property="article:tag" content="AI Agent">
+<meta property="article:tag" content="Vibe Coding">
+<meta property="article:tag" content="商業策略">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://blog.es2idea.com/images/cover269.webp">
+  
+  
+    <link rel="shortcut icon" href="/images/site-v1/brand-mark-v2-inverse.svg">
+  
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css"
+    integrity="sha256-dMpqrlRo28kkeQw7TSGaCJuQo0utU6D3yjpz5ztvWrg="
+    crossorigin="anonymous"
+  />
+  
+<link rel="stylesheet" href="/css/all.min.css">
+
+  
+<link rel="stylesheet" href="/css/custom.css">
+
+  <link rel="stylesheet" href="/css/site-v1.css?v=20260920-nav-ux">
+  
+  <script src="/js/copy-code.js"></script>
+  
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://blog.es2idea.com/#website","@type":"WebSite","name":"徐享 | AI應用規劃師","url":"https://blog.es2idea.com/","description":"享哥，10年數位行銷與電商廣告經驗，專精 AI 應用規劃、AI Agent 與 Codex 工作流、n8n 自動化及中小企業數位轉型顧問。","inLanguage":"zh-TW","publisher":{"@id":"https://blog.es2idea.com/#organization"}},{"@id":"https://blog.es2idea.com/#organization","@type":"Organization","name":"徐享 | AI 應用規劃師","url":"https://blog.es2idea.com/","description":"享哥，10年數位行銷與電商廣告經驗，專精 AI 應用規劃、AI Agent 與 Codex 工作流、n8n 自動化及中小企業數位轉型顧問。","logo":{"@type":"ImageObject","url":"https://blog.es2idea.com/images/site-v1/brand-mark-v2-inverse.svg","@id":"https://blog.es2idea.com/#organization-logo"},"image":{"@type":"ImageObject","url":"https://blog.es2idea.com/images/site-v1/assets/workbench-hero.webp","@id":"https://blog.es2idea.com/#organization-image"},"email":"seanhsu1313@gmail.com","sameAs":["https://www.instagram.com/skypassion2013/","https://www.facebook.com/HsiangPMKT?locale=zh_TW","https://www.youtube.com/channel/UC8f4hKwj7P4ca_lcaDFoxiQ","https://lin.ee/epeTR8o"],"founder":{"@id":"https://blog.es2idea.com/#person"},"knowsAbout":["AI Agent 與 Codex 工作流","AI 應用規劃","n8n 自動化工作","電商社群行銷","AI 轉型顧問諮詢","生成式 AI 應用","AI 自媒體與影音策略","中小企業數位轉型"]},{"@id":"https://blog.es2idea.com/#person","@type":"Person","name":"徐享（享哥）","alternateName":"享哥","jobTitle":"AI 應用規劃師","description":"具備 10 年數位行銷與電商廣告實戰經驗，專精 AI 應用規劃、AI Agent 與 Codex 工作流、n8n 自動化及中小企業數位轉型顧問。","url":"https://blog.es2idea.com/","sameAs":["https://www.instagram.com/skypassion2013/","https://www.facebook.com/HsiangPMKT?locale=zh_TW","https://www.youtube.com/channel/UC8f4hKwj7P4ca_lcaDFoxiQ","https://lin.ee/epeTR8o"]},{"@id":"https://blog.es2idea.com/#professional-service","@type":["ProfessionalService","LocalBusiness"],"name":"徐享 | AI 應用規劃師","url":"https://blog.es2idea.com/","description":"享哥，10年數位行銷與電商廣告經驗，專精 AI 應用規劃、AI Agent 與 Codex 工作流、n8n 自動化及中小企業數位轉型顧問。","image":{"@type":"ImageObject","url":"https://blog.es2idea.com/images/site-v1/assets/workbench-hero.webp","@id":"https://blog.es2idea.com/#service-image"},"logo":{"@type":"ImageObject","url":"https://blog.es2idea.com/images/site-v1/brand-mark-v2-inverse.svg","@id":"https://blog.es2idea.com/#logo"},"email":"seanhsu1313@gmail.com","sameAs":["https://www.instagram.com/skypassion2013/","https://www.facebook.com/HsiangPMKT?locale=zh_TW","https://www.youtube.com/channel/UC8f4hKwj7P4ca_lcaDFoxiQ","https://lin.ee/epeTR8o"],"areaServed":{"@type":"Country","name":"Taiwan"},"availableLanguage":[{"@type":"Language","name":"zh-TW"},{"@type":"Language","name":"zh-Hant"}],"knowsAbout":["AI Agent 與 Codex 工作流","AI 應用規劃","n8n 自動化工作","電商社群行銷","AI 轉型顧問諮詢","生成式 AI 應用","AI 自媒體與影音策略","中小企業數位轉型"],"serviceType":["AI 應用規劃","n8n 自動化工作","電商社群行銷","AI 轉型顧問諮詢"],"founder":{"@id":"https://blog.es2idea.com/#person"},"parentOrganization":{"@id":"https://blog.es2idea.com/#organization"},"contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"seanhsu1313@gmail.com","url":"https://blog.es2idea.com/contact/","availableLanguage":[{"@type":"Language","name":"zh-TW"},{"@type":"Language","name":"zh-Hant"}],"areaServed":"Taiwan"}],"address":{"@type":"PostalAddress","addressLocality":"新北市中和區","addressRegion":"新北市","addressCountry":"TW"},"hasOfferCatalog":{"@type":"OfferCatalog","name":"AI 顧問與自動化服務","itemListElement":[{"@type":"Offer","name":"AI 應用規劃","description":"協助企業盤點目標、流程與資源，規劃可落地的 AI 導入策略與執行藍圖。","url":"https://blog.es2idea.com/service/","itemOffered":{"@type":"Service","name":"AI 應用規劃","description":"協助企業盤點目標、流程與資源，規劃可落地的 AI 導入策略與執行藍圖。","serviceType":"AI 應用規劃","url":"https://blog.es2idea.com/service/"}},{"@type":"Offer","name":"n8n 自動化工作","description":"透過 n8n 串接表單、LINE、Email、CRM 與內容排程，降低重複作業與人力成本。","url":"https://blog.es2idea.com/service/","itemOffered":{"@type":"Service","name":"n8n 自動化工作","description":"透過 n8n 串接表單、LINE、Email、CRM 與內容排程，降低重複作業與人力成本。","serviceType":"n8n 自動化工作","url":"https://blog.es2idea.com/service/"}},{"@type":"Offer","name":"電商社群行銷","description":"結合內容策略、廣告優化與轉換設計，提升品牌聲量與電商營運效益。","url":"https://blog.es2idea.com/service/","itemOffered":{"@type":"Service","name":"電商社群行銷","description":"結合內容策略、廣告優化與轉換設計，提升品牌聲量與電商營運效益。","serviceType":"電商社群行銷","url":"https://blog.es2idea.com/service/"}},{"@type":"Offer","name":"AI 轉型顧問諮詢","description":"提供顧問診斷、企業內訓與專案陪跑，協助團隊建立 AI 與數位轉型能力。","url":"https://blog.es2idea.com/service/","itemOffered":{"@type":"Service","name":"AI 轉型顧問諮詢","description":"提供顧問診斷、企業內訓與專案陪跑，協助團隊建立 AI 與數位轉型能力。","serviceType":"AI 轉型顧問諮詢","url":"https://blog.es2idea.com/service/"}}]}},{"@id":"https://blog.es2idea.com/posts/china-motor-ai-crm/#webpage","@type":"WebPage","name":"中華汽車退訂千萬 CRM！AI 時代，企業為什麼還要花錢買不適合自己的系統？","url":"https://blog.es2idea.com/posts/china-motor-ai-crm/","description":"中華汽車退訂年費約新臺幣 1,000 萬元的 CRM，由 5 名團隊成員搭配 12 個 AI Agent，約 10 週完成替代系統。從規格驅動開發、售後服務到總持有成本，拆解企業何時適合買套裝軟體、混合導入，或自行開發。","inLanguage":"zh-TW","isPartOf":{"@id":"https://blog.es2idea.com/#website"},"about":{"@id":"https://blog.es2idea.com/#professional-service"},"breadcrumb":{"@id":"https://blog.es2idea.com/posts/china-motor-ai-crm/#breadcrumb"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://blog.es2idea.com/images/cover269.webp","@id":"https://blog.es2idea.com/posts/china-motor-ai-crm/#primaryimage","width":1200,"height":800}},{"@id":"https://blog.es2idea.com/posts/china-motor-ai-crm/#blogposting","@type":"BlogPosting","headline":"中華汽車退訂千萬 CRM！AI 時代，企業為什麼還要花錢買不適合自己的系統？","name":"中華汽車退訂千萬 CRM！AI 時代，企業為什麼還要花錢買不適合自己的系統？","description":"中華汽車退訂年費約新臺幣 1,000 萬元的 CRM，由 5 名團隊成員搭配 12 個 AI Agent，約 10 週完成替代系統。從規格驅動開發、售後服務到總持有成本，拆解企業何時適合買套裝軟體、混合導入，或自行開發。","url":"https://blog.es2idea.com/posts/china-motor-ai-crm/","mainEntityOfPage":{"@id":"https://blog.es2idea.com/posts/china-motor-ai-crm/#webpage"},"inLanguage":"zh-TW","datePublished":"2026-12-09T20:50:38.000Z","dateModified":"2026-12-09T20:50:38.000Z","image":{"@type":"ImageObject","url":"https://blog.es2idea.com/images/cover269.webp","@id":"https://blog.es2idea.com/posts/china-motor-ai-crm/#primaryimage","width":1200,"height":800},"articleSection":"數位轉型","keywords":["商業策略","AI Agent","Vibe Coding"],"author":{"@id":"https://blog.es2idea.com/#person"},"publisher":{"@id":"https://blog.es2idea.com/#organization"},"about":["數位轉型","商業策略","AI Agent","Vibe Coding"],"isPartOf":{"@id":"https://blog.es2idea.com/#website"}},{"@id":"https://blog.es2idea.com/posts/china-motor-ai-crm/#breadcrumb","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://blog.es2idea.com/"},{"@type":"ListItem","position":2,"name":"部落格","item":"https://blog.es2idea.com/blog/"},{"@type":"ListItem","position":3,"name":"中華汽車退訂千萬 CRM！AI 時代，企業為什麼還要花錢買不適合自己的系統？","item":"https://blog.es2idea.com/posts/china-motor-ai-crm/"}]},{"@id":"https://blog.es2idea.com/posts/china-motor-ai-crm/#faqpage","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"中華汽車為什麼能在約 10 週完成 CRM 替代系統？","acceptedAnswer":{"@type":"Answer","text":"中華汽車由 5 名團隊成員搭配 12 個 AI Agent，採用規格驅動開發。規格先定義業務規則與驗收條件，AI 再協助實作，讓工程團隊可以用明確的依據審查與測試。約 10 週是該專案公布的開發成果，其他企業可依自己的需求範圍、資料移轉及系統整合難度估算時程。"}},{"@type":"Question","name":"少付 1,000 萬元訂閱費，企業實際能省多少？","acceptedAnswer":{"@type":"Answer","text":"原有訂閱費只是比較基準。實際節省額要看三到五年的總持有成本，包括開發人力、模型和雲端費用、資料移轉、資安、教育訓練、維運及交接。中華汽車公開的約 1,000 萬元是原訂閱的年費，單靠這個數字無法算出自建後的淨節省額。"}},{"@type":"Question","name":"中小企業想用 AI 改善 CRM，適合從哪裡開始？","acceptedAnswer":{"@type":"Answer","text":"可以先保留穩定的核心系統，挑一個業務痛點清楚、容易衡量成效的流程，例如例行報表、審核或客戶關懷，再用 AI 協助開發周邊工具。等團隊了解整合、權限及維運成本，再評估是否擴大自建範圍。"}}]}]}</script>
+
+
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+<body class="site-v1">
+  <a class="site-skip-link" href="#main-content">跳到主要內容</a>
+  
+<header class="site-header" data-site-header>
+  <nav class="site-nav" aria-label="主要導覽">
+    <div class="container">
+      <div class="site-nav__bar">
+        <a class="site-brand" href="/" aria-label="回到徐享 AI 工作流顧問首頁">
+          <img class="site-brand__logo" src="/images/site-v1/brand-lockup-v2-inverse.svg" width="420" height="80" alt="徐享 AI WORKFLOW STUDIO">
+        </a>
+        <button class="site-nav__toggle navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#siteNavMenu" aria-controls="siteNavMenu" aria-expanded="false" aria-label="開啟導覽選單">
+          <span class="site-nav__toggle-label">選單</span>
+          <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <div class="collapse navbar-collapse" id="siteNavMenu">
+        <div class="site-nav__groups">
+          
+            <div class="site-nav__group">
+              <span class="site-nav__group-label">服務</span>
+              <div class="site-nav__group-links">
+                
+                  <a
+                    class="site-nav__link"
+                    href="/service"
+                    
+                    
+                  >
+                    <span>完整服務</span>
+                    
+                  </a>
+                
+                  <a
+                    class="site-nav__link site-nav__link--cta"
+                    href="/contact"
+                    
+                    data-track-event="contact_page_click" data-track-placement="navigation"
+                  >
+                    <span>合作洽詢</span>
+                    <span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span>
+                  </a>
+                
+              </div>
+            </div>
+          
+            <div class="site-nav__group">
+              <span class="site-nav__group-label">案例</span>
+              <div class="site-nav__group-links">
+                
+                  <a
+                    class="site-nav__link"
+                    href="/works"
+                    
+                    
+                  >
+                    <span>作品集</span>
+                    
+                  </a>
+                
+                  <a
+                    class="site-nav__link"
+                    href="/ai-agent"
+                    
+                    
+                  >
+                    <span>AI Agent</span>
+                    
+                  </a>
+                
+                  <a
+                    class="site-nav__link"
+                    href="/n8n-automation"
+                    
+                    
+                  >
+                    <span>n8n 自動化</span>
+                    
+                  </a>
+                
+              </div>
+            </div>
+          
+            <div class="site-nav__group">
+              <span class="site-nav__group-label">知識</span>
+              <div class="site-nav__group-links">
+                
+                  <a
+                    class="site-nav__link"
+                    href="/blog"
+                    
+                    
+                  >
+                    <span>部落格</span>
+                    
+                  </a>
+                
+              </div>
+            </div>
+          
+            <div class="site-nav__group">
+              <span class="site-nav__group-label">創作</span>
+              <div class="site-nav__group-links">
+                
+                  <a
+                    class="site-nav__link"
+                    href="/sean-verse"
+                    
+                    
+                  >
+                    <span>享哥宇宙</span>
+                    
+                  </a>
+                
+              </div>
+            </div>
+          
+            <div class="site-nav__group">
+              <span class="site-nav__group-label">關於</span>
+              <div class="site-nav__group-links">
+                
+                  <a
+                    class="site-nav__link"
+                    href="/collection"
+                    
+                    
+                  >
+                    <span>關於享哥</span>
+                    
+                  </a>
+                
+              </div>
+            </div>
+          
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+
+  <main id="main-content" class="post-page">
+  <section class="container pb-7 pt-lg-9 pb-lg-7 mt-lg-9">
+    <div class="row flex-lg-row-reverse justify-content-lg-between pb-md-7">
+      <div class="col-12 col-lg-3">
+        <div class="d-none d-lg-block">
+
+  <div class="mb-7 p-7 bg-white border rounded-4 text-center">
+    <img src="/images/hsu-hsiang02.webp" alt="Frank Chiu" class="rounded-circle mb-4" style="width: 120px; height: 120px; object-fit: cover;">
+    <h3 class="mb-2 fs-5 fw-bold">徐享／享哥</h3>
+    <p class="text-primary fw-semibold mb-2">AI應用規劃師</p>
+    <p class="mb-3 text-secondary">
+      具有 10 年經驗在數位行銷與電商廣告領域，專精生成式AI應用與個人資料保護，致力於以獨特商業洞察與實戰案例研討，助力品牌突破成長瓶頸。
+    </p>
+    <div class="d-flex justify-content-center align-items-center gap-2">
+      <a class="icon-link link-primary-600 px-2 fs-4" target="_blank" rel="noopener" href="https://www.instagram.com/skypassion2013/">
+        <i class="bi bi-instagram"></i>
+      </a>
+      <a class="icon-link link-primary-600 px-2 fs-4" target="_blank" rel="noopener" href="https://www.facebook.com/aihsaing/">
+        <i class="bi bi-facebook"></i>
+      </a>
+      <a class="icon-link link-primary-600 px-2 fs-4" target="_blank" rel="noopener" href="https://www.youtube.com/channel/UC8f4hKwj7P4ca_lcaDFoxiQ">
+        <i class="bi bi-youtube"></i>
+      </a>
+    </div>
+  </div>
+
+  <!-- portaly.cc E-mail 搜集 -->
+  <iframe src="https://portaly.cc/embed/block/skypassion5000/c2GvD4Clmr5wffdiYeqJ" width="306" height="450" style="border:0;" frameborder="0" loading="lazy"></iframe>
+
+  
+  <div class="mb-7 p-7 bg-primary-100 rounded-4">
+    <h3 class="mb-4 text-primary-700">文章目錄</h3>
+    <div class="d-flex flex-wrap gap-2">
+      <div id="toc" class="toc-article">
+        <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BC%81%E6%A5%AD%E8%83%BD%E8%AE%93%E8%BB%9F%E9%AB%94%E9%85%8D%E5%90%88%E8%87%AA%E5%B7%B1%E7%9A%84%E6%B5%81%E7%A8%8B%E5%97%8E%EF%BC%9F"><span class="toc-number">1.</span> <span class="toc-text">企業能讓軟體配合自己的流程嗎？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%94%A8-AI-%E5%81%9A%E5%87%BA%E5%8E%9F%E5%9E%8B%E4%B9%8B%E5%BE%8C%EF%BC%8C%E4%BC%81%E6%A5%AD%E7%B3%BB%E7%B5%B1%E9%82%84%E8%A6%81%E9%81%8E%E5%93%AA%E4%BA%9B%E9%97%9C%EF%BC%9F"><span class="toc-number">2.</span> <span class="toc-text">用 AI 做出原型之後，企業系統還要過哪些關？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%87%82%E5%85%AC%E5%8F%B8%E6%A5%AD%E5%8B%99%E7%9A%84%E4%BA%BA%EF%BC%8C%E5%A6%82%E4%BD%95%E6%8A%8A%E7%B6%93%E9%A9%97%E8%AE%8A%E6%88%90%E7%B3%BB%E7%B5%B1%EF%BC%9F"><span class="toc-number">3.</span> <span class="toc-text">懂公司業務的人，如何把經驗變成系統？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BC%81%E6%A5%AD%E8%87%AA%E5%BB%BA%E7%B3%BB%E7%B5%B1%EF%BC%8C%E8%A6%81%E6%8A%8A%E5%93%AA%E4%BA%9B%E6%88%90%E6%9C%AC%E7%AE%97%E9%80%B2%E5%8E%BB%EF%BC%9F"><span class="toc-number">4.</span> <span class="toc-text">企業自建系統，要把哪些成本算進去？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%9B%B4%E6%8E%A5%E6%8E%A1%E8%B3%BC%E3%80%81%E6%B7%B7%E5%90%88%E5%B0%8E%E5%85%A5%E3%80%81%E8%87%AA%E5%BB%BA%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%B5%B1%EF%BC%8C%E6%80%8E%E9%BA%BC%E9%81%B8%EF%BC%9F"><span class="toc-number">5.</span> <span class="toc-text">直接採購、混合導入、自建核心系統，怎麼選？</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%9B%B4%E6%8E%A5%E6%8E%A1%E8%B3%BC"><span class="toc-number">5.1.</span> <span class="toc-text">直接採購</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%8E%A1%E8%B3%BC%E5%8A%A0%E4%B8%8A%E8%87%AA%E8%A1%8C%E9%96%8B%E7%99%BC"><span class="toc-number">5.2.</span> <span class="toc-text">採購加上自行開發</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%87%AA%E8%A1%8C%E9%96%8B%E7%99%BC%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%B5%B1"><span class="toc-number">5.3.</span> <span class="toc-text">自行開發核心系統</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#SaaS-%E5%BB%A0%E5%95%86%E9%82%84%E8%83%BD%E9%9D%A0%E4%BB%80%E9%BA%BC%E8%AE%93%E4%BC%81%E6%A5%AD%E9%A1%98%E6%84%8F%E7%BA%8C%E8%A8%82%EF%BC%9F"><span class="toc-number">6.</span> <span class="toc-text">SaaS 廠商還能靠什麼讓企業願意續訂？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%93%A1%E5%B7%A5%E5%AD%B8%E6%9C%83-AI-%E4%B9%8B%E5%BE%8C%EF%BC%8C%E5%85%AC%E5%8F%B8%E8%A6%81%E5%BE%9E%E5%93%AA%E5%80%8B%E6%B5%81%E7%A8%8B%E9%96%8B%E5%A7%8B%E6%94%B9%EF%BC%9F"><span class="toc-number">7.</span> <span class="toc-text">員工學會 AI 之後，公司要從哪個流程開始改？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9C%80%E5%BE%8C%EF%BC%8C%E6%88%91%E6%83%B3%E8%AA%AA%E7%9A%84%E6%98%AF"><span class="toc-number">8.</span> <span class="toc-text">最後，我想說的是</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B8%B8%E8%A6%8B%E5%95%8F%E7%AD%94-FAQ"><span class="toc-number">9.</span> <span class="toc-text">常見問答 (FAQ)</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Q1%EF%BC%9A%E4%B8%AD%E8%8F%AF%E6%B1%BD%E8%BB%8A%E7%82%BA%E4%BB%80%E9%BA%BC%E8%83%BD%E5%9C%A8%E7%B4%84-10-%E9%80%B1%E5%AE%8C%E6%88%90-CRM-%E6%9B%BF%E4%BB%A3%E7%B3%BB%E7%B5%B1%EF%BC%9F"><span class="toc-number">9.1.</span> <span class="toc-text">Q1：中華汽車為什麼能在約 10 週完成 CRM 替代系統？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Q2%EF%BC%9A%E5%B0%91%E4%BB%98-1-000-%E8%90%AC%E5%85%83%E8%A8%82%E9%96%B1%E8%B2%BB%EF%BC%8C%E4%BC%81%E6%A5%AD%E5%AF%A6%E9%9A%9B%E8%83%BD%E7%9C%81%E5%A4%9A%E5%B0%91%EF%BC%9F"><span class="toc-number">9.2.</span> <span class="toc-text">Q2：少付 1,000 萬元訂閱費，企業實際能省多少？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Q3%EF%BC%9A%E4%B8%AD%E5%B0%8F%E4%BC%81%E6%A5%AD%E6%83%B3%E7%94%A8-AI-%E6%94%B9%E5%96%84-CRM%EF%BC%8C%E9%81%A9%E5%90%88%E5%BE%9E%E5%93%AA%E8%A3%A1%E9%96%8B%E5%A7%8B%EF%BC%9F"><span class="toc-number">9.3.</span> <span class="toc-text">Q3：中小企業想用 AI 改善 CRM，適合從哪裡開始？</span></a></li></ol></li></ol>
+      </div>
+    </div>
+  </div>
+  
+
+  <div class="mb-7 p-7 bg-primary-100 rounded-4">
+    <h3 class="mb-4 text-primary-700">分類</h3>
+    <ul class="list-unstyled mb-0">
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/%E7%94%9F%E6%88%90%E5%BC%8FAI%E6%87%89%E7%94%A8/">
+            生成式AI應用 (55)
+          </a>
+        </li>
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/%E7%B6%B2%E8%B7%AF%E8%A1%8C%E9%8A%B7/">
+            網路行銷 (26)
+          </a>
+        </li>
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/AI%E8%87%AA%E5%8B%95%E5%8C%96/">
+            AI自動化 (84)
+          </a>
+        </li>
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/AEO/">
+            AEO (8)
+          </a>
+        </li>
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/AI%E5%B7%A5%E5%85%B7/">
+            AI工具 (24)
+          </a>
+        </li>
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/%E5%95%86%E6%A5%AD%E7%AD%96%E7%95%A5/">
+            商業策略 (24)
+          </a>
+        </li>
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/Vibe-Coding/">
+            Vibe Coding (2)
+          </a>
+        </li>
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/%E8%BB%9F%E9%AB%94%E9%96%8B%E7%99%BC/">
+            軟體開發 (20)
+          </a>
+        </li>
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/%E5%80%8B%E4%BA%BA%E8%B3%87%E6%96%99%E4%BF%9D%E8%AD%B7/">
+            個人資料保護 (3)
+          </a>
+        </li>
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/SEO/">
+            SEO (3)
+          </a>
+        </li>
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/%E5%89%B5%E6%A5%AD%E6%80%9D%E7%B6%AD/">
+            創業思維 (2)
+          </a>
+        </li>
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/%E6%95%B8%E4%BD%8D%E8%BD%89%E5%9E%8B/">
+            數位轉型 (2)
+          </a>
+        </li>
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/%E5%B0%8F%E8%AA%AA/">
+            小說 (10)
+          </a>
+        </li>
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/%E8%81%B7%E5%A0%B4%E6%BA%9D%E9%80%9A/">
+            職場溝通 (2)
+          </a>
+        </li>
+      
+    </ul>
+  </div>
+  
+  <div class="mb-7 p-7 bg-primary-100 rounded-4">
+    <h3 class="mb-4 text-primary-700">標籤</h3>
+    <div class="d-flex flex-wrap gap-2">
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/AI%E5%B7%A5%E5%85%B7/">
+          AI工具 (105)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/ChatGPT/">
+          ChatGPT (22)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E5%95%86%E6%A5%AD%E7%AD%96%E7%95%A5/">
+          商業策略 (44)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/AI%E8%87%AA%E5%8B%95%E5%8C%96/">
+          AI自動化 (109)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/AI-Agent/">
+          AI Agent (56)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/SEO/">
+          SEO (13)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/AEO/">
+          AEO (8)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E5%85%A7%E5%AE%B9%E8%A1%8C%E9%8A%B7/">
+          內容行銷 (34)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Cursor/">
+          Cursor (2)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Vibe-Coding/">
+          Vibe Coding (49)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Codex/">
+          Codex (18)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/MCP/">
+          MCP (3)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E5%BD%B1%E9%9F%B3%E8%A1%8C%E9%8A%B7/">
+          影音行銷 (69)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Gemini/">
+          Gemini (12)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E8%81%B7%E5%A0%B4%E6%BA%9D%E9%80%9A/">
+          職場溝通 (4)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/AI-Coding/">
+          AI Coding (2)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Higgsfield/">
+          Higgsfield (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Meta-Ads/">
+          Meta Ads (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/AI%E9%A2%A8%E9%9A%AA%E6%8E%A7%E7%AE%A1/">
+          AI風險控管 (5)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/NotebookLM/">
+          NotebookLM (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/GEO/">
+          GEO (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/AI%E4%B8%BB%E6%AC%8A/">
+          AI主權 (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/AI%E7%B9%AA%E5%9C%96/">
+          AI繪圖 (9)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/n8n/">
+          n8n (29)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/API%E4%B8%B2%E6%8E%A5/">
+          API串接 (13)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E7%A4%BE%E7%BE%A4%E8%A1%8C%E9%8A%B7/">
+          社群行銷 (4)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E7%A4%BE%E7%BE%A4%E8%87%AA%E5%8B%95%E5%8C%96/">
+          社群自動化 (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Facebook%E6%A9%9F%E5%99%A8%E4%BA%BA/">
+          Facebook機器人 (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E8%87%AA%E5%8B%95%E5%8C%96%E8%AC%9B%E5%B8%AB%E6%87%89%E7%94%A8/">
+          自動化講師應用 (6)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/RAG/">
+          RAG (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/VLM/">
+          VLM (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E5%90%91%E9%87%8F%E8%B3%87%E6%96%99%E5%BA%AB/">
+          向量資料庫 (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Cloudflare/">
+          Cloudflare (6)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Claude/">
+          Claude (6)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Claude-API/">
+          Claude API (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/AI%E5%89%B5%E6%A5%AD/">
+          AI創業 (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E5%B7%A5%E4%BD%9C%E6%B5%81/">
+          工作流 (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E4%BA%AB%E5%93%A5%E5%AE%87%E5%AE%99/">
+          享哥宇宙 (10)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E7%A7%91%E5%B9%BB%E5%96%9C%E5%8A%87/">
+          科幻喜劇 (8)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/AI%E6%95%85%E4%BA%8B/">
+          AI故事 (8)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Seedance/">
+          Seedance (2)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E6%8A%80%E8%A1%93%E9%81%B8%E5%9E%8B/">
+          技術選型 (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Electron/">
+          Electron (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Tauri/">
+          Tauri (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E5%A5%87%E5%B9%BB%E5%96%9C%E5%8A%87/">
+          奇幻喜劇 (2)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E5%8F%B0%E7%81%A3%E6%B0%91%E9%96%93%E4%BF%A1%E4%BB%B0/">
+          台灣民間信仰 (2)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Git/">
+          Git (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Google-Colab/">
+          Google Colab (2)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Google/">
+          Google (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E7%9F%A5%E8%AD%98%E8%AE%8A%E7%8F%BE/">
+          知識變現 (4)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Google-Vids/">
+          Google Vids (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/GSAP/">
+          GSAP (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/n8n%E6%96%B0%E6%89%8B%E6%95%99%E5%AD%B8/">
+          n8n新手教學 (11)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Zeabur/">
+          Zeabur (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Remotion/">
+          Remotion (2)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Antigravity/">
+          Antigravity (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E5%89%8D%E7%AB%AF%E6%9E%B6%E6%A7%8B/">
+          前端架構 (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/PWA/">
+          PWA (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E8%B3%87%E6%96%99%E8%99%95%E7%90%86/">
+          資料處理 (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E5%80%8B%E4%BA%BA%E5%93%81%E7%89%8C/">
+          個人品牌 (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Power-Automate/">
+          Power Automate (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E7%94%9F%E6%88%90%E5%BC%8FAI/">
+          生成式AI (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Playwright/">
+          Playwright (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/LINE/">
+          LINE (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E9%9B%B2%E7%AB%AF%E9%83%A8%E7%BD%B2/">
+          雲端部署 (1)
+        </a>
+      
+    </div>
+  </div>
+
+</div>
+      </div>
+      <article class="article-container col-12 col-lg-8 mt-9 mt-lg-0 mb-0 pt-9 pt-lg-0 text-primary-700" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+        <nav class="mb-3 mb-lg-7" aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            
+              <li class="breadcrumb-item text-primary-500">
+                <a class="text-primary-500 text-decoration-none" href="/tags/AI-Agent/" rel="tag">AI Agent</a>
+
+              </li>
+            
+            <li class="breadcrumb-item text-primary-500 active" aria-current="page">2026/12/09 發佈</li>
+          </ol>
+        </nav>
+        <h1 class="mb-3 mb-lg-4 fs-2 text-center">中華汽車退訂千萬 CRM！AI 時代，企業為什麼還要花錢買不適合自己的系統？</h1>
+        
+          <h4 class="mb-4 mb-lg-9 text-center fw-normal">- 從 5 人與 12 個 AI Agent 的自建案例，談企業軟體的採購、開發與長期維運 -</h4>
+        
+        <p>今天早上，朋友傳了一張截圖給我。我特別去找了原始報導，最先想到的是，我們過去在協助企業做數位轉型時，好像常遇到同一個問題。花錢買了很完整的系統，為什麼真正想做的事還是做不到？</p>
+<p>2026 年 7 月，中華汽車取消了一套外商的 CRM（客戶關係管理）系統訂閱，原本每年要付約新臺幣 1,000 萬元。他們改用自家 IT 團隊借助 AI 開發的替代系統。 <a target="_blank" rel="noopener" href="https://www.cw.com.tw/ai/article/5143822">《天下雜誌》原始報導</a></p>
+<p>更值得注意的是他們的開發方式。5 名團隊成員搭配 12 個 AI Agent，採用規格驅動開發（Spec-Driven Development，SDD），約 10 週完成替代系統。團隊原先估計，建置需要 18 個月。 <a target="_blank" rel="noopener" href="https://news.nextapple.com/gadget/20261130/F8956ABEB4850EF2D2FDBC3EDAB183BD">《壹蘋新聞網》案例報導</a></p>
+<p>我認為，這筆訂閱費背後有一個更值得討論的變化。當企業有能力以合理的成本自己做軟體，採購時能考慮的選項就會跟著改變。</p>
+<h2 id="企業能讓軟體配合自己的流程嗎？"><a href="#企業能讓軟體配合自己的流程嗎？" class="headerlink" title="企業能讓軟體配合自己的流程嗎？"></a>企業能讓軟體配合自己的流程嗎？</h2><p>企業花了不少錢購買 ERP、CRM、進銷存或會員管理系統，真正用到的功能卻可能只有一部分。有些欄位根本用不到，真正需要的功能又找不到。想改一個流程、加一個欄位，甚至只是調整一張報表，都可能要另外付費，或等原廠更新。</p>
+<p>最後，企業反而必須改變自己的工作流程，去遷就別人設計的軟體。</p>
+<p>為什麼？因為以前自行開發的成本太高、時間太長，買現成軟體往往是合理的選擇。</p>
+<p>但 AI 正在改變這個成本結構。當一家企業原本就有 IT 團隊、工程師和產業知識，也清楚自己的業務需求，現在又有 AI Coding Agent 協助實作，原本算起來不划算的自建方案，就值得重新估一次。</p>
+<h2 id="用-AI-做出原型之後，企業系統還要過哪些關？"><a href="#用-AI-做出原型之後，企業系統還要過哪些關？" class="headerlink" title="用 AI 做出原型之後，企業系統還要過哪些關？"></a>用 AI 做出原型之後，企業系統還要過哪些關？</h2><p>我在上課時常提醒大家，現在用 ChatGPT、Claude Code 或 Codex 做 Vibe Coding，幾個小時就可能做出一個網站、一套管理工具，甚至是一款 App。對自己使用或小規模測試來說，做到這一步就能開始收集回饋。</p>
+<p>但要放到正式營運環境，團隊還得處理系統架構、資料庫設計、權限控管、資安、測試、版本管理及維運。要是這些工作都跳過，畫面看起來再完整，也可能為公司留下難以追查的問題和技術債。</p>
+<p>在中華汽車這個案例裡，我更在意的是負責開發的 5 名團隊成員。<strong>規格驅動開發</strong>的價值，在於先把需求、業務規則、例外情況與驗收條件說清楚，再讓 AI 依照規格協助實作。工程團隊仍要負責架構設計、程式碼審查、測試與驗收。AI 讓實作變快，系統品質依然得有人負責。</p>
+<h2 id="懂公司業務的人，如何把經驗變成系統？"><a href="#懂公司業務的人，如何把經驗變成系統？" class="headerlink" title="懂公司業務的人，如何把經驗變成系統？"></a>懂公司業務的人，如何把經驗變成系統？</h2><p>汽車公司最清楚自己的售後服務流程。餐飲公司最清楚門市管理的痛點。電商公司最清楚會員經營、促銷與庫存管理有哪些例外。這些長年累積的產業知識，往往就是企業最有價值的資產。</p>
+<p>除了自建 CRM，中華汽車也把 AI 用在售後服務。團隊分析了近 58 萬筆去識別化的維修工單，找出回廠意願可能下降的車主，以便提早聯繫。第一波鎖定 14,283 位客戶，其中 2,307 位回廠，回廠率為 16.2%。 <a target="_blank" rel="noopener" href="https://5850web.moneydj.com/z/zf/zufzVIP_E707242D-96DE-4BFE-AF9C-247CE4D80EE3_E_.djhtm">MoneyDJ 售後服務案例報導</a></p>
+<p>我覺得這裡最有意思的是，團隊用自己累積的資料，改變了聯繫客戶的時機。以前往往要等到車主一段時間沒回廠，才開始想怎麼把他找回來。現在可以先判斷哪些車主需要關懷，讓售後團隊及早聯繫。這才是我認為數位轉型值得追求的價值。</p>
+<h2 id="企業自建系統，要把哪些成本算進去？"><a href="#企業自建系統，要把哪些成本算進去？" class="headerlink" title="企業自建系統，要把哪些成本算進去？"></a>企業自建系統，要把哪些成本算進去？</h2><p>看到這個案例，我會先把公司的軟體帳單翻出來，看看哪些值得重新評估。估算自建系統時，我會先列出以下支出。</p>
+<ul>
+<li>工程師和 IT 團隊的人事成本</li>
+<li>AI 模型及 API 使用費</li>
+<li>雲端主機與資料庫費用</li>
+<li>舊系統資料移轉</li>
+<li>資安、個資保護與合規</li>
+<li>測試、教育訓練及日常維運</li>
+<li>功能更新、技術債及人員交接</li>
+</ul>
+<p>一年少付 1,000 萬元訂閱費，只是少了一筆支出。實際省下多少，要把資料移轉、日常維運和未來更新一起算。企業應該比較各方案未來三到五年的總持有成本（TCO）與投資報酬率，也要想清楚原本負責開發的人離職後，誰能接手。</p>
+<h2 id="直接採購、混合導入、自建核心系統，怎麼選？"><a href="#直接採購、混合導入、自建核心系統，怎麼選？" class="headerlink" title="直接採購、混合導入、自建核心系統，怎麼選？"></a>直接採購、混合導入、自建核心系統，怎麼選？</h2><h3 id="直接採購"><a href="#直接採購" class="headerlink" title="直接採購"></a>直接採購</h3><p>需求已經標準化、訂閱費合理，或系統涉及高度專業與法規要求時，繼續使用成熟的套裝軟體，往往最有效率。</p>
+<h3 id="採購加上自行開發"><a href="#採購加上自行開發" class="headerlink" title="採購加上自行開發"></a>採購加上自行開發</h3><p>保留穩定的 ERP、會計或 CRM，再用 AI 協助開發專屬報表、儀表板、審核流程及自動化工具。這樣可以從最常卡住的流程開始改善，我認為會是多數中小企業比較務實的做法。</p>
+<h3 id="自行開發核心系統"><a href="#自行開發核心系統" class="headerlink" title="自行開發核心系統"></a>自行開發核心系統</h3><p>企業有成熟的 IT 團隊，業務流程有明顯的特殊需求，而且長期訂閱與客製化成本偏高時，就值得評估自建核心系統。沒有自己的工程團隊，也可以透過外部技術顧問和長期維運夥伴建立這項能力。無論哪一種做法，都要有人對品質、安全和長期維運負責。</p>
+<h2 id="SaaS-廠商還能靠什麼讓企業願意續訂？"><a href="#SaaS-廠商還能靠什麼讓企業願意續訂？" class="headerlink" title="SaaS 廠商還能靠什麼讓企業願意續訂？"></a>SaaS 廠商還能靠什麼讓企業願意續訂？</h2><p>我認為，自建門檻降低，會同時影響傳統軟體開發公司與 SaaS 廠商。一套軟體如果主要提供資料新增、查詢、修改、刪除、報表及基本流程管理，定價可能會受到挑戰，尤其當企業發現其中不少功能自己就能做。</p>
+<p>但產業知識、資料資產、網路效應、專業服務，依然是企業衡量軟體價值的依據。我看好能把基礎設施、資安與合規、跨系統整合及持續維運一起做好，並交付可量化商業成果的廠商。企業手上有了更多選擇，也會更仔細看每筆訂閱費究竟替自己解決了什麼問題。</p>
+<h2 id="員工學會-AI-之後，公司要從哪個流程開始改？"><a href="#員工學會-AI-之後，公司要從哪個流程開始改？" class="headerlink" title="員工學會 AI 之後，公司要從哪個流程開始改？"></a>員工學會 AI 之後，公司要從哪個流程開始改？</h2><p>讓員工學會寫提示詞、生成圖片、做簡報或整理文件，可以提升個人工作效率。接下來，企業經營者、部門主管和 IT 團隊可以坐下來談這幾件事。</p>
+<ul>
+<li>哪些流程可以重新設計？</li>
+<li>哪些長期支付的軟體費用值得重新評估？</li>
+<li>哪些累積多年的資料還沒被善加利用？</li>
+<li>哪些業務知識可以轉化為企業自己的數位資產？</li>
+<li>哪些原本因為成本太高而擱置的專案，現在值得重新啟動？</li>
+</ul>
+<p>中華汽車在 2021 年就已啟動數位轉型，並成立數位轉型專案室。後續逐步累積的流程數位化、資料治理和人才培育能力，才讓今天的團隊有條件把 AI 用到核心流程。 <a target="_blank" rel="noopener" href="https://www.china-motor.com.tw/cmwspublished/layout2/2021ESG-0727.pdf#page=32">中華汽車 2021 年永續報告書</a>、<a target="_blank" rel="noopener" href="https://5850web.moneydj.com/z/zf/zufzVIP_E707242D-96DE-4BFE-AF9C-247CE4D80EE3_E_.djhtm">MoneyDJ 數位轉型報導</a></p>
+<h2 id="最後，我想說的是"><a href="#最後，我想說的是" class="headerlink" title="最後，我想說的是"></a>最後，我想說的是</h2><p>AI 時代最大的改變，或許是讓原本具備專業能力的人與企業，開始做得到那些過去因為成本太高而做不到的事。</p>
+<p>以前，高度客製化的資訊系統往往只有大型企業負擔得起。未來，越來越多中小企業也可能有自己的 CRM、管理平台、自動化工作流，甚至是專屬的 AI Agent 團隊。能不能走到那一步，還是取決於你願意投入多少人才、時間和資源，以及有沒有人真正理解業務需求、願意長期負責系統。</p>
+<p>所以，下次想找一個 AI 導入專案時，不妨先看看你公司的軟體帳單。每年花了多少錢？有多少功能從來沒用過？有多少真正需要的功能，花了錢卻始終得不到？</p>
+<p>也許，這就是你下一個 AI 導入專案的起點。</p>
+<h2 id="常見問答-FAQ"><a href="#常見問答-FAQ" class="headerlink" title="常見問答 (FAQ)"></a>常見問答 (FAQ)</h2><h3 id="Q1：中華汽車為什麼能在約-10-週完成-CRM-替代系統？"><a href="#Q1：中華汽車為什麼能在約-10-週完成-CRM-替代系統？" class="headerlink" title="Q1：中華汽車為什麼能在約 10 週完成 CRM 替代系統？"></a>Q1：中華汽車為什麼能在約 10 週完成 CRM 替代系統？</h3><p>中華汽車由 5 名團隊成員搭配 12 個 AI Agent，採用規格驅動開發。規格先定義業務規則與驗收條件，AI 再協助實作，讓工程團隊可以用明確的依據審查與測試。約 10 週是該專案公布的開發成果，其他企業可依自己的需求範圍、資料移轉及系統整合難度估算時程。</p>
+<h3 id="Q2：少付-1-000-萬元訂閱費，企業實際能省多少？"><a href="#Q2：少付-1-000-萬元訂閱費，企業實際能省多少？" class="headerlink" title="Q2：少付 1,000 萬元訂閱費，企業實際能省多少？"></a>Q2：少付 1,000 萬元訂閱費，企業實際能省多少？</h3><p>原有訂閱費只是比較基準。實際節省額要看三到五年的總持有成本，包括開發人力、模型和雲端費用、資料移轉、資安、教育訓練、維運及交接。中華汽車公開的約 1,000 萬元是原訂閱的年費，單靠這個數字無法算出自建後的淨節省額。</p>
+<h3 id="Q3：中小企業想用-AI-改善-CRM，適合從哪裡開始？"><a href="#Q3：中小企業想用-AI-改善-CRM，適合從哪裡開始？" class="headerlink" title="Q3：中小企業想用 AI 改善 CRM，適合從哪裡開始？"></a>Q3：中小企業想用 AI 改善 CRM，適合從哪裡開始？</h3><p>可以先保留穩定的核心系統，挑一個業務痛點清楚、容易衡量成效的流程，例如例行報表、審核或客戶關懷，再用 AI 協助開發周邊工具。等團隊了解整合、權限及維運成本，再評估是否擴大自建範圍。</p>
+
+
+        
+      </article>
+    </div>
+  </section>
+
+  <section class="container px-6 px-lg-0 pt-7 pb-7 pb-lg-9 mt-lg-7 mb-7 mb-lg-9 border-top border-primary-400">
+    <h3 class="mb-7 text-center text-lg-start text-primary-700">相關文章</h3>
+    <div class="row row-gap-5">
+      
+
+      
+        
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card border-0">
+              <img src="/images/cover268.webp" class="img-fluid card-img-top rounded-3" alt="HappyWan 一次生成 45 秒，2027 年台灣有哪些 AI 商業影像商機？">
+              <div class="card-body">
+                <h5 class="card-title mb-3 text-primary-700">HappyWan 一次生成 45 秒，2027 年台灣有哪些 AI 商業影像商機？</h5>
+                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">商業策略</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">AI自動化</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">影音行銷</span>
+                  
+                  <p class="card-text fs-6 text-primary-600"><small class="text-body-secondary">2026/12/09</small></p>
+                </div>
+                <a class="stretched-link" href="/posts/taiwan-ai-video-business/"></a>
+              </div>
+            </div>
+          </div>
+        
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card border-0">
+              <img src="/images/cover266.webp" class="img-fluid card-img-top rounded-3" alt="你沒辦法禁止數學，但你可以壟斷算力！AI 時代真正的戰爭，可能不是美國與中國">
+              <div class="card-body">
+                <h5 class="card-title mb-3 text-primary-700">你沒辦法禁止數學，但你可以壟斷算力！AI 時代真正的戰爭，可能不是美國與中國</h5>
+                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">商業策略</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">AI Agent</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">AI主權</span>
+                  
+                  <p class="card-text fs-6 text-primary-600"><small class="text-body-secondary">2026/12/06</small></p>
+                </div>
+                <a class="stretched-link" href="/posts/ai-sovereignty-and-compute/"></a>
+              </div>
+            </div>
+          </div>
+        
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card border-0">
+              <img src="/images/cover264.webp" class="img-fluid card-img-top rounded-3" alt="AI 短劇大洗牌：當人人都能量產影片，原創 IP 為什麼更值錢？">
+              <div class="card-body">
+                <h5 class="card-title mb-3 text-primary-700">AI 短劇大洗牌：當人人都能量產影片，原創 IP 為什麼更值錢？</h5>
+                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">商業策略</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">AI自動化</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">影音行銷</span>
+                  
+                  <p class="card-text fs-6 text-primary-600"><small class="text-body-secondary">2026/12/04</small></p>
+                </div>
+                <a class="stretched-link" href="/posts/ai-short-drama-original-ip/"></a>
+              </div>
+            </div>
+          </div>
+        
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card border-0">
+              <img src="/images/cover263.webp" class="img-fluid card-img-top rounded-3" alt="後 AI 時代，還能靠本事吃飯嗎？從《黑神話：悟空》製作人馮驥的長文，看智力資本化與普通人的生存策略">
+              <div class="card-body">
+                <h5 class="card-title mb-3 text-primary-700">後 AI 時代，還能靠本事吃飯嗎？從《黑神話：悟空》製作人馮驥的長文，看智力資本化與普通人的生存策略</h5>
+                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">商業策略</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">AI Agent</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">生成式AI</span>
+                  
+                  <p class="card-text fs-6 text-primary-600"><small class="text-body-secondary">2026/11/30</small></p>
+                </div>
+                <a class="stretched-link" href="/posts/post-ai-intelligence-as-capital/"></a>
+              </div>
+            </div>
+          </div>
+        
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card border-0">
+              <img src="/images/cover262.webp" class="img-fluid card-img-top rounded-3" alt="Tidal 將下架約 2,900 萬首 AI 歌曲！內容生產成本趨近於零，AI 內容創業還有未來嗎？">
+              <div class="card-body">
+                <h5 class="card-title mb-3 text-primary-700">Tidal 將下架約 2,900 萬首 AI 歌曲！內容生產成本趨近於零，AI 內容創業還有未來嗎？</h5>
+                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">商業策略</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">AI自動化</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">內容行銷</span>
+                  
+                  <p class="card-text fs-6 text-primary-600"><small class="text-body-secondary">2026/11/30</small></p>
+                </div>
+                <a class="stretched-link" href="/posts/tidal-ai-music-ban/"></a>
+              </div>
+            </div>
+          </div>
+        
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card border-0">
+              <img src="/images/cover261.webp" class="img-fluid card-img-top rounded-3" alt="九成 AI 短劇公司在虧錢？比起拍短劇，我更看好 AI 自媒體劇與虛擬 IP 經營">
+              <div class="card-body">
+                <h5 class="card-title mb-3 text-primary-700">九成 AI 短劇公司在虧錢？比起拍短劇，我更看好 AI 自媒體劇與虛擬 IP 經營</h5>
+                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">商業策略</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">內容行銷</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">影音行銷</span>
+                  
+                  <p class="card-text fs-6 text-primary-600"><small class="text-body-secondary">2026/11/27</small></p>
+                </div>
+                <a class="stretched-link" href="/posts/ai-social-drama-virtual-ip/"></a>
+              </div>
+            </div>
+          </div>
+        
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card border-0">
+              <img src="/images/cover256.webp" class="img-fluid card-img-top rounded-3" alt="唐吉訶德聘請 AI 員工！從近藤愛看企業如何打造 AI 網紅與虛擬 IP">
+              <div class="card-body">
+                <h5 class="card-title mb-3 text-primary-700">唐吉訶德聘請 AI 員工！從近藤愛看企業如何打造 AI 網紅與虛擬 IP</h5>
+                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">商業策略</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">內容行銷</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">影音行銷</span>
+                  
+                  <p class="card-text fs-6 text-primary-600"><small class="text-body-secondary">2026/11/22</small></p>
+                </div>
+                <a class="stretched-link" href="/posts/don-quijote-ai-brand-ambassador/"></a>
+              </div>
+            </div>
+          </div>
+        
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card border-0">
+              <img src="/images/cover254.webp" class="img-fluid card-img-top rounded-3" alt="一台舊電腦能養 300 個 AI 機器人？Rakazo 自架與 AI 軍團實戰指南">
+              <div class="card-body">
+                <h5 class="card-title mb-3 text-primary-700">一台舊電腦能養 300 個 AI 機器人？Rakazo 自架與 AI 軍團實戰指南</h5>
+                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">AI工具</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">AI自動化</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">AI Agent</span>
+                  
+                  <p class="card-text fs-6 text-primary-600"><small class="text-body-secondary">2026/11/21</small></p>
+                </div>
+                <a class="stretched-link" href="/posts/rakazo-ai-agents-guide/"></a>
+              </div>
+            </div>
+          </div>
+        
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card border-0">
+              <img src="/images/cover253.webp" class="img-fluid card-img-top rounded-3" alt="2027 年 AI 會消滅短影音操盤手？內容產業重新定價後，真正值錢的是什麼？">
+              <div class="card-body">
+                <h5 class="card-title mb-3 text-primary-700">2027 年 AI 會消滅短影音操盤手？內容產業重新定價後，真正值錢的是什麼？</h5>
+                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">商業策略</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">AI自動化</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">影音行銷</span>
+                  
+                  <p class="card-text fs-6 text-primary-600"><small class="text-body-secondary">2026/11/21</small></p>
+                </div>
+                <a class="stretched-link" href="/posts/ai-short-video-outlook-2027/"></a>
+              </div>
+            </div>
+          </div>
+        
+      
+    </div>
+
+  </section>
+</main>
+
+
+  
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div class="site-footer__identity">
+        <a class="site-brand site-brand--inverse mb-4" href="/" aria-label="回到徐享 AI 工作流顧問首頁">
+          <img class="site-brand__logo" src="/images/site-v1/brand-lockup-v2.svg" width="420" height="80" alt="徐享 AI WORKFLOW STUDIO">
+        </a>
+        <p class="mb-0">把目前卡住的流程帶來，從問題盤點開始，一起整理成能執行的下一步。</p>
+      </div>
+      <div class="site-footer__action">
+        <p class="site-footer__kicker mb-3">START WITH THE PROBLEM</p>
+        <h2 class="mb-4">準備好把流程整理好了嗎？</h2>
+        <a class="site-button site-button--signal" href="https://lin.ee/epeTR8o" target="_blank" rel="noopener noreferrer" data-track-event="contact_cta_click" data-track-method="line" data-track-placement="footer">
+          LINE 先聊聊
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span>
+        </a>
+      </div>
+    </div>
+    <div class="site-footer__meta">
+      <address>
+        <strong>徐享 | AI 應用規劃師</strong>
+        <span>Email：<a href="mailto:seanhsu1313@gmail.com" data-track-event="contact_cta_click" data-track-method="email" data-track-placement="footer">seanhsu1313@gmail.com</a></span>
+        <span>新北市中和捷運站步行五分鐘</span>
+      </address>
+      <div class="site-footer__socials" aria-label="社群連結">
+        <a href="https://www.instagram.com/skypassion2013/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.facebook.com/HsiangPMKT?locale=zh_TW" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a href="https://www.youtube.com/channel/UC8f4hKwj7P4ca_lcaDFoxiQ" target="_blank" rel="noopener noreferrer">YouTube</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+  
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.js" integrity="sha256-mF8SJMDu7JnTZ6nbNeWORLIefrnORYMbFbTBCOQf2X8=" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  
+<script src="/js/swiper.js"></script>
+
+  
+<script src="/js/site-v1.js"></script>
+
+  
+<script src="/js/conversion-tracking.js"></script>
+
+  <script
+    src="/avatar/embed.js"
+    data-widget="/avatar/widget.html"
+    data-open="false">
+  </script>
+</body>
+</html>
