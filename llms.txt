@@ -36,6 +36,12 @@
 
 ## 最新文章
 
+- AI 時代，你真的還需要花錢找老師嗎？從知識付費走向能力交付！
+  網址：https://blog.es2idea.com/posts/ai-self-learning-vs-teachers/
+  日期：2026-12-15
+  摘要：AI 能教你操作工具，卻不保證你真正學會。從教育研究與 AI 自媒體實戰，拆解值得付費的老師七種價值，並說明課程如何從知識販賣走向能力交付。
+  主題：AI工具、商業策略、內容行銷
+
 - 一款 99 元的遊戲狂賣 200 萬套！AI 時代的遊戲開發，從「好玩」進化到「好看、好播、好分享」
   網址：https://blog.es2idea.com/posts/ai-game-development-marketing/
   日期：2026-12-15
@@ -94,19 +100,13 @@
   網址：https://blog.es2idea.com/posts/tidal-ai-music-ban/
   日期：2026-11-30
   摘要：Tidal 宣布自 2026 年 12 月 9 日起拒收並移除純 AI 音樂，媒體引述預計年底前清理約 2,900 萬首。從零播放數據、串流與影音平台政策，到萬支影片的收益情境，分析 AI 內容通膨，以及如何用 AI Agent 策展與經營自主 IP。
-  主題：商業策略、內容行銷、AI自動化
+  主題：商業策略、AI自動化、內容行銷
 
 - 九成 AI 短劇公司在虧錢？比起拍短劇，我更看好 AI 自媒體劇與虛擬 IP 經營
   網址：https://blog.es2idea.com/posts/ai-social-drama-virtual-ip/
   日期：2026-11-27
   摘要：AI 短劇的製作門檻愈來愈低，觀眾的注意力卻有限。從《被裁掉的女孩》的方桃子到我經營的零・沐晴，拆解 AI 自媒體劇如何累積虛擬 IP，並分享 60／30／10 內容配置、粉絲回訪與製作成本等經營指標。
   主題：商業策略、內容行銷、影音行銷
-
-- 關掉電腦也能生成 AI 影片！Google Antigravity × Colab × MiniMax H3 雲端工作流
-  網址：https://blog.es2idea.com/posts/antigravity-colab-h3-video/
-  日期：2026-11-24
-  摘要：讓 Google Antigravity Remote Agent 調度 Colab GPU，用 MiniMax H3 生成影片，再把成果存回 Google Drive。本文整理第一支 5 秒試片的設定、200 個運算單元的預算試算，以及 Codex 跨...
-  主題：AI工具、AI自動化、影音行銷
 
 ## 語言
 - zh-TW
