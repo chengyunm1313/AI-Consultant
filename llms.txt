@@ -36,6 +36,12 @@
 
 ## 最新文章
 
+- 一款 99 元的遊戲狂賣 200 萬套！AI 時代的遊戲開發，從「好玩」進化到「好看、好播、好分享」
+  網址：https://blog.es2idea.com/posts/ai-game-development-marketing/
+  日期：2026-12-15
+  摘要：《酒鬼女神的酒詭》台灣定價 99 元，上市約四天全球銷量就突破 200 萬套。從實況主的節目效果到短影音切片，談 AI 遊戲開發者如何測試四項設計指標，讓玩家願意玩，也願意分享。
+  主題：內容行銷、Vibe Coding、影音行銷
+
 - 做短影音一定要模仿爆款嗎？AI 時代真正值錢的是你看待世界的方式！
   網址：https://blog.es2idea.com/posts/short-video-originality-ai-era/
   日期：2026-12-12
@@ -88,7 +94,7 @@
   網址：https://blog.es2idea.com/posts/tidal-ai-music-ban/
   日期：2026-11-30
   摘要：Tidal 宣布自 2026 年 12 月 9 日起拒收並移除純 AI 音樂，媒體引述預計年底前清理約 2,900 萬首。從零播放數據、串流與影音平台政策，到萬支影片的收益情境，分析 AI 內容通膨，以及如何用 AI Agent 策展與經營自主 IP。
-  主題：商業策略、AI自動化、內容行銷
+  主題：商業策略、內容行銷、AI自動化
 
 - 九成 AI 短劇公司在虧錢？比起拍短劇，我更看好 AI 自媒體劇與虛擬 IP 經營
   網址：https://blog.es2idea.com/posts/ai-social-drama-virtual-ip/
@@ -101,12 +107,6 @@
   日期：2026-11-24
   摘要：讓 Google Antigravity Remote Agent 調度 Colab GPU，用 MiniMax H3 生成影片，再把成果存回 Google Drive。本文整理第一支 5 秒試片的設定、200 個運算單元的預算試算，以及 Codex 跨...
   主題：AI工具、AI自動化、影音行銷
-
-- Kling 4.0 提示詞教學：Edit 與 Reference 怎麼選？換人、換場景與動作參考
-  網址：https://blog.es2idea.com/posts/kling-4-edit-vs-reference/
-  日期：2026-11-22
-  摘要：Kling 4.0 Omni Reference 裡，想在原片中換人時怎麼寫 Edit？想借用舞步和運鏡重拍時又該怎麼寫？本文提供換人、場景重製與 Rei 舞蹈的可改用提示詞，並整理多支影片共用的 30 秒限制與原始音軌的對拍做法。
-  主題：AI工具、影音行銷
 
 ## 語言
 - zh-TW
