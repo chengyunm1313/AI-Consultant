@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+
+<html lang="zh-TW">
+<head>
+  <meta charset="utf-8">
+  
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KD5W9RGBR5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-KD5W9RGBR5');
+</script>
+<!-- End Google Analytics -->
+
+
+
+  
+  <title>Kling 4.5 動作動畫提示詞教學：用日系原畫張力告別 PPT 式僵硬感 | 徐享 | AI應用規劃師</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  
+    <meta name="author" content="hsu hsiang">
+  
+  
+  <link rel="canonical" href="https://blog.es2idea.com/posts/kling-anime-action-prompt-guide/">
+  <link rel="llms-txt" href="https://blog.es2idea.com/llms.txt">
+  <meta name="description" content="Kling 4.5 Preview 支援最長 45 秒影片與 480p 草稿流程。本文整理日系動作動畫的首幀選擇、極端透視、塗抹幀、環境聯動與衝擊幀提示詞，附可複製的打鬥範例與驗收步驟。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Kling 4.5 動作動畫提示詞教學：用日系原畫張力告別 PPT 式僵硬感">
+<meta property="og:url" content="https://blog.es2idea.com/posts/kling-anime-action-prompt-guide/">
+<meta property="og:site_name" content="徐享 | AI應用規劃師">
+<meta property="og:description" content="Kling 4.5 Preview 支援最長 45 秒影片與 480p 草稿流程。本文整理日系動作動畫的首幀選擇、極端透視、塗抹幀、環境聯動與衝擊幀提示詞，附可複製的打鬥範例與驗收步驟。">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://blog.es2idea.com/images/cover274.webp">
+<meta property="article:published_time" content="2026-12-16T16:01:52.000Z">
+<meta property="article:modified_time" content="2026-12-16T16:01:52.000Z">
+<meta property="article:author" content="hsu hsiang">
+<meta property="article:tag" content="AI工具">
+<meta property="article:tag" content="影音行銷">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://blog.es2idea.com/images/cover274.webp">
+  
+  
+    <link rel="shortcut icon" href="/images/site-v1/brand-mark-v2-inverse.svg">
+  
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css"
+    integrity="sha256-dMpqrlRo28kkeQw7TSGaCJuQo0utU6D3yjpz5ztvWrg="
+    crossorigin="anonymous"
+  />
+  
+<link rel="stylesheet" href="/css/all.min.css">
+
+  
+<link rel="stylesheet" href="/css/custom.css">
+
+  <link rel="stylesheet" href="/css/site-v1.css?v=20260920-nav-ux">
+  
+  <script src="/js/copy-code.js"></script>
+  
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://blog.es2idea.com/#website","@type":"WebSite","name":"徐享 | AI應用規劃師","url":"https://blog.es2idea.com/","description":"享哥，10年數位行銷與電商廣告經驗，專精 AI 應用規劃、AI Agent 與 Codex 工作流、n8n 自動化及中小企業數位轉型顧問。","inLanguage":"zh-TW","publisher":{"@id":"https://blog.es2idea.com/#organization"}},{"@id":"https://blog.es2idea.com/#organization","@type":"Organization","name":"徐享 | AI 應用規劃師","url":"https://blog.es2idea.com/","description":"享哥，10年數位行銷與電商廣告經驗，專精 AI 應用規劃、AI Agent 與 Codex 工作流、n8n 自動化及中小企業數位轉型顧問。","logo":{"@type":"ImageObject","url":"https://blog.es2idea.com/images/site-v1/brand-mark-v2-inverse.svg","@id":"https://blog.es2idea.com/#organization-logo"},"image":{"@type":"ImageObject","url":"https://blog.es2idea.com/images/site-v1/assets/workbench-hero.webp","@id":"https://blog.es2idea.com/#organization-image"},"email":"seanhsu1313@gmail.com","sameAs":["https://www.instagram.com/skypassion2013/","https://www.facebook.com/HsiangPMKT?locale=zh_TW","https://www.youtube.com/channel/UC8f4hKwj7P4ca_lcaDFoxiQ","https://lin.ee/epeTR8o"],"founder":{"@id":"https://blog.es2idea.com/#person"},"knowsAbout":["AI Agent 與 Codex 工作流","AI 應用規劃","n8n 自動化工作","電商社群行銷","AI 轉型顧問諮詢","生成式 AI 應用","AI 自媒體與影音策略","中小企業數位轉型"]},{"@id":"https://blog.es2idea.com/#person","@type":"Person","name":"徐享（享哥）","alternateName":"享哥","jobTitle":"AI 應用規劃師","description":"具備 10 年數位行銷與電商廣告實戰經驗，專精 AI 應用規劃、AI Agent 與 Codex 工作流、n8n 自動化及中小企業數位轉型顧問。","url":"https://blog.es2idea.com/","sameAs":["https://www.instagram.com/skypassion2013/","https://www.facebook.com/HsiangPMKT?locale=zh_TW","https://www.youtube.com/channel/UC8f4hKwj7P4ca_lcaDFoxiQ","https://lin.ee/epeTR8o"]},{"@id":"https://blog.es2idea.com/#professional-service","@type":["ProfessionalService","LocalBusiness"],"name":"徐享 | AI 應用規劃師","url":"https://blog.es2idea.com/","description":"享哥，10年數位行銷與電商廣告經驗，專精 AI 應用規劃、AI Agent 與 Codex 工作流、n8n 自動化及中小企業數位轉型顧問。","image":{"@type":"ImageObject","url":"https://blog.es2idea.com/images/site-v1/assets/workbench-hero.webp","@id":"https://blog.es2idea.com/#service-image"},"logo":{"@type":"ImageObject","url":"https://blog.es2idea.com/images/site-v1/brand-mark-v2-inverse.svg","@id":"https://blog.es2idea.com/#logo"},"email":"seanhsu1313@gmail.com","sameAs":["https://www.instagram.com/skypassion2013/","https://www.facebook.com/HsiangPMKT?locale=zh_TW","https://www.youtube.com/channel/UC8f4hKwj7P4ca_lcaDFoxiQ","https://lin.ee/epeTR8o"],"areaServed":{"@type":"Country","name":"Taiwan"},"availableLanguage":[{"@type":"Language","name":"zh-TW"},{"@type":"Language","name":"zh-Hant"}],"knowsAbout":["AI Agent 與 Codex 工作流","AI 應用規劃","n8n 自動化工作","電商社群行銷","AI 轉型顧問諮詢","生成式 AI 應用","AI 自媒體與影音策略","中小企業數位轉型"],"serviceType":["AI 應用規劃","n8n 自動化工作","電商社群行銷","AI 轉型顧問諮詢"],"founder":{"@id":"https://blog.es2idea.com/#person"},"parentOrganization":{"@id":"https://blog.es2idea.com/#organization"},"contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"seanhsu1313@gmail.com","url":"https://blog.es2idea.com/contact/","availableLanguage":[{"@type":"Language","name":"zh-TW"},{"@type":"Language","name":"zh-Hant"}],"areaServed":"Taiwan"}],"address":{"@type":"PostalAddress","addressLocality":"新北市中和區","addressRegion":"新北市","addressCountry":"TW"},"hasOfferCatalog":{"@type":"OfferCatalog","name":"AI 顧問與自動化服務","itemListElement":[{"@type":"Offer","name":"AI 應用規劃","description":"協助企業盤點目標、流程與資源，規劃可落地的 AI 導入策略與執行藍圖。","url":"https://blog.es2idea.com/service/","itemOffered":{"@type":"Service","name":"AI 應用規劃","description":"協助企業盤點目標、流程與資源，規劃可落地的 AI 導入策略與執行藍圖。","serviceType":"AI 應用規劃","url":"https://blog.es2idea.com/service/"}},{"@type":"Offer","name":"n8n 自動化工作","description":"透過 n8n 串接表單、LINE、Email、CRM 與內容排程，降低重複作業與人力成本。","url":"https://blog.es2idea.com/service/","itemOffered":{"@type":"Service","name":"n8n 自動化工作","description":"透過 n8n 串接表單、LINE、Email、CRM 與內容排程，降低重複作業與人力成本。","serviceType":"n8n 自動化工作","url":"https://blog.es2idea.com/service/"}},{"@type":"Offer","name":"電商社群行銷","description":"結合內容策略、廣告優化與轉換設計，提升品牌聲量與電商營運效益。","url":"https://blog.es2idea.com/service/","itemOffered":{"@type":"Service","name":"電商社群行銷","description":"結合內容策略、廣告優化與轉換設計，提升品牌聲量與電商營運效益。","serviceType":"電商社群行銷","url":"https://blog.es2idea.com/service/"}},{"@type":"Offer","name":"AI 轉型顧問諮詢","description":"提供顧問診斷、企業內訓與專案陪跑，協助團隊建立 AI 與數位轉型能力。","url":"https://blog.es2idea.com/service/","itemOffered":{"@type":"Service","name":"AI 轉型顧問諮詢","description":"提供顧問診斷、企業內訓與專案陪跑，協助團隊建立 AI 與數位轉型能力。","serviceType":"AI 轉型顧問諮詢","url":"https://blog.es2idea.com/service/"}}]}},{"@id":"https://blog.es2idea.com/posts/kling-anime-action-prompt-guide/#webpage","@type":"WebPage","name":"Kling 4.5 動作動畫提示詞教學：用日系原畫張力告別 PPT 式僵硬感","url":"https://blog.es2idea.com/posts/kling-anime-action-prompt-guide/","description":"Kling 4.5 Preview 支援最長 45 秒影片與 480p 草稿流程。本文整理日系動作動畫的首幀選擇、極端透視、塗抹幀、環境聯動與衝擊幀提示詞，附可複製的打鬥範例與驗收步驟。","inLanguage":"zh-TW","isPartOf":{"@id":"https://blog.es2idea.com/#website"},"about":{"@id":"https://blog.es2idea.com/#professional-service"},"breadcrumb":{"@id":"https://blog.es2idea.com/posts/kling-anime-action-prompt-guide/#breadcrumb"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://blog.es2idea.com/images/cover274.webp","@id":"https://blog.es2idea.com/posts/kling-anime-action-prompt-guide/#primaryimage","width":1200,"height":800}},{"@id":"https://blog.es2idea.com/posts/kling-anime-action-prompt-guide/#blogposting","@type":"BlogPosting","headline":"Kling 4.5 動作動畫提示詞教學：用日系原畫張力告別 PPT 式僵硬感","name":"Kling 4.5 動作動畫提示詞教學：用日系原畫張力告別 PPT 式僵硬感","description":"Kling 4.5 Preview 支援最長 45 秒影片與 480p 草稿流程。本文整理日系動作動畫的首幀選擇、極端透視、塗抹幀、環境聯動與衝擊幀提示詞，附可複製的打鬥範例與驗收步驟。","url":"https://blog.es2idea.com/posts/kling-anime-action-prompt-guide/","mainEntityOfPage":{"@id":"https://blog.es2idea.com/posts/kling-anime-action-prompt-guide/#webpage"},"inLanguage":"zh-TW","datePublished":"2026-12-16T16:01:52.000Z","dateModified":"2026-12-16T16:01:52.000Z","image":{"@type":"ImageObject","url":"https://blog.es2idea.com/images/cover274.webp","@id":"https://blog.es2idea.com/posts/kling-anime-action-prompt-guide/#primaryimage","width":1200,"height":800},"articleSection":"生成式AI應用","keywords":["AI工具","影音行銷"],"author":{"@id":"https://blog.es2idea.com/#person"},"publisher":{"@id":"https://blog.es2idea.com/#organization"},"about":["生成式AI應用","AI工具","影音行銷"],"isPartOf":{"@id":"https://blog.es2idea.com/#website"}},{"@id":"https://blog.es2idea.com/posts/kling-anime-action-prompt-guide/#breadcrumb","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://blog.es2idea.com/"},{"@type":"ListItem","position":2,"name":"部落格","item":"https://blog.es2idea.com/blog/"},{"@type":"ListItem","position":3,"name":"Kling 4.5 動作動畫提示詞教學：用日系原畫張力告別 PPT 式僵硬感","item":"https://blog.es2idea.com/posts/kling-anime-action-prompt-guide/"}]},{"@id":"https://blog.es2idea.com/posts/kling-anime-action-prompt-guide/#faqpage","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Kling 4.5 一定能生成日系原畫張力嗎？","acceptedAnswer":{"@type":"Answer","text":"不能保證。提示詞只能更清楚地交代透視、角色動作、環境反應與衝擊時機，最後仍要檢查生成結果，必要時修改提示詞或重新剪輯。"}},{"@type":"Question","name":"製作高速打鬥動畫時，首幀要選多精緻的圖片？","acceptedAnswer":{"@type":"Answer","text":"先看角色輪廓、動作方向、主要色塊與場景空間是否容易辨認。線條和明暗關係清楚的圖片較容易檢查動作變化，細節很多的厚塗圖片也能使用，但要留意高速動作中的角色辨識度。"}},{"@type":"Question","name":"負向提示詞可以寫 no distortion 嗎？","acceptedAnswer":{"@type":"Answer","text":"若希望保留魚眼透視、拉伸和塗抹幀，廣泛禁止變形可能同時抑制這些表現。可以先排除浮水印、字幕、模糊或不需要的 3D 外觀，角色走樣時再用髮型、服裝與色塊等具體錨點修正。"}},{"@type":"Question","name":"480p 草稿升級 1080p 後，動作會完全相同嗎？","acceptedAnswer":{"@type":"Answer","text":"不要先假設完全相同。輸出正片後，仍需重新檢查角色一致性、接觸位置、衝擊幀時機、音效同步與細節品質。"}}]}]}</script>
+
+
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+<body class="site-v1">
+  <a class="site-skip-link" href="#main-content">跳到主要內容</a>
+  
+<header class="site-header" data-site-header>
+  <nav class="site-nav" aria-label="主要導覽">
+    <div class="container">
+      <div class="site-nav__bar">
+        <a class="site-brand" href="/" aria-label="回到徐享 AI 工作流顧問首頁">
+          <img class="site-brand__logo" src="/images/site-v1/brand-lockup-v2-inverse.svg" width="420" height="80" alt="徐享 AI WORKFLOW STUDIO">
+        </a>
+        <button class="site-nav__toggle navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#siteNavMenu" aria-controls="siteNavMenu" aria-expanded="false" aria-label="開啟導覽選單">
+          <span class="site-nav__toggle-label">選單</span>
+          <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <div class="collapse navbar-collapse" id="siteNavMenu">
+        <div class="site-nav__groups">
+          
+            <div class="site-nav__group">
+              <span class="site-nav__group-label">服務</span>
+              <div class="site-nav__group-links">
+                
+                  <a
+                    class="site-nav__link"
+                    href="/service"
+                    
+                    
+                  >
+                    <span>完整服務</span>
+                    
+                  </a>
+                
+                  <a
+                    class="site-nav__link site-nav__link--cta"
+                    href="/contact"
+                    
+                    data-track-event="contact_page_click" data-track-placement="navigation"
+                  >
+                    <span>合作洽詢</span>
+                    <span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span>
+                  </a>
+                
+              </div>
+            </div>
+          
+            <div class="site-nav__group">
+              <span class="site-nav__group-label">案例</span>
+              <div class="site-nav__group-links">
+                
+                  <a
+                    class="site-nav__link"
+                    href="/works"
+                    
+                    
+                  >
+                    <span>作品集</span>
+                    
+                  </a>
+                
+                  <a
+                    class="site-nav__link"
+                    href="/ai-agent"
+                    
+                    
+                  >
+                    <span>AI Agent</span>
+                    
+                  </a>
+                
+                  <a
+                    class="site-nav__link"
+                    href="/n8n-automation"
+                    
+                    
+                  >
+                    <span>n8n 自動化</span>
+                    
+                  </a>
+                
+              </div>
+            </div>
+          
+            <div class="site-nav__group">
+              <span class="site-nav__group-label">知識</span>
+              <div class="site-nav__group-links">
+                
+                  <a
+                    class="site-nav__link"
+                    href="/blog"
+                    
+                    
+                  >
+                    <span>部落格</span>
+                    
+                  </a>
+                
+              </div>
+            </div>
+          
+            <div class="site-nav__group">
+              <span class="site-nav__group-label">創作</span>
+              <div class="site-nav__group-links">
+                
+                  <a
+                    class="site-nav__link"
+                    href="/sean-verse"
+                    
+                    
+                  >
+                    <span>享哥宇宙</span>
+                    
+                  </a>
+                
+              </div>
+            </div>
+          
+            <div class="site-nav__group">
+              <span class="site-nav__group-label">關於</span>
+              <div class="site-nav__group-links">
+                
+                  <a
+                    class="site-nav__link"
+                    href="/collection"
+                    
+                    
+                  >
+                    <span>關於享哥</span>
+                    
+                  </a>
+                
+              </div>
+            </div>
+          
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+
+  <main id="main-content" class="post-page">
+  <section class="container pb-7 pt-lg-9 pb-lg-7 mt-lg-9">
+    <div class="row flex-lg-row-reverse justify-content-lg-between pb-md-7">
+      <div class="col-12 col-lg-3">
+        <div class="d-none d-lg-block">
+
+  <div class="mb-7 p-7 bg-white border rounded-4 text-center">
+    <img src="/images/hsu-hsiang02.webp" alt="Frank Chiu" class="rounded-circle mb-4" style="width: 120px; height: 120px; object-fit: cover;">
+    <h3 class="mb-2 fs-5 fw-bold">徐享／享哥</h3>
+    <p class="text-primary fw-semibold mb-2">AI應用規劃師</p>
+    <p class="mb-3 text-secondary">
+      具有 10 年經驗在數位行銷與電商廣告領域，專精生成式AI應用與個人資料保護，致力於以獨特商業洞察與實戰案例研討，助力品牌突破成長瓶頸。
+    </p>
+    <div class="d-flex justify-content-center align-items-center gap-2">
+      <a class="icon-link link-primary-600 px-2 fs-4" target="_blank" rel="noopener" href="https://www.instagram.com/skypassion2013/">
+        <i class="bi bi-instagram"></i>
+      </a>
+      <a class="icon-link link-primary-600 px-2 fs-4" target="_blank" rel="noopener" href="https://www.facebook.com/aihsaing/">
+        <i class="bi bi-facebook"></i>
+      </a>
+      <a class="icon-link link-primary-600 px-2 fs-4" target="_blank" rel="noopener" href="https://www.youtube.com/channel/UC8f4hKwj7P4ca_lcaDFoxiQ">
+        <i class="bi bi-youtube"></i>
+      </a>
+    </div>
+  </div>
+
+  <!-- portaly.cc E-mail 搜集 -->
+  <iframe src="https://portaly.cc/embed/block/skypassion5000/c2GvD4Clmr5wffdiYeqJ" width="306" height="450" style="border:0;" frameborder="0" loading="lazy"></iframe>
+
+  
+  <div class="mb-7 p-7 bg-primary-100 rounded-4">
+    <h3 class="mb-4 text-primary-700">文章目錄</h3>
+    <div class="d-flex flex-wrap gap-2">
+      <div id="toc" class="toc-article">
+        <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%82%BA%E4%BB%80%E9%BA%BC-AI-%E5%8B%95%E4%BD%9C%E5%8B%95%E7%95%AB%E5%AE%B9%E6%98%93%E5%83%8F-PPT%EF%BC%9F"><span class="toc-number">1.</span> <span class="toc-text">為什麼 AI 動作動畫容易像 PPT？</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%B9%B3%E9%9D%A2%E7%A7%BB%E5%8B%95%E5%92%8C%E5%8E%9F%E7%95%AB%E5%BC%8F%E5%8B%95%E4%BD%9C%E6%9C%89%E4%BB%80%E9%BA%BC%E5%B7%AE%E5%88%A5%EF%BC%9F"><span class="toc-number">1.1.</span> <span class="toc-text">平面移動和原畫式動作有什麼差別？</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%88%E6%8C%91%E9%81%B8%E9%81%A9%E5%90%88%E5%8B%95%E6%85%8B%E6%BC%94%E5%87%BA%E7%9A%84%E9%A6%96%E5%B9%80"><span class="toc-number">2.</span> <span class="toc-text">先挑選適合動態演出的首幀</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E7%A8%AE%E8%AE%93%E5%8B%95%E4%BD%9C%E6%9B%B4%E6%9C%89%E5%BC%B5%E5%8A%9B%E7%9A%84%E6%8F%90%E7%A4%BA%E8%A9%9E%E6%96%B9%E6%B3%95"><span class="toc-number">3.</span> <span class="toc-text">四種讓動作更有張力的提示詞方法</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E7%94%A8%E6%A5%B5%E7%AB%AF%E9%80%8F%E8%A6%96%E5%BB%BA%E7%AB%8B%E8%BF%91%E5%A4%A7%E9%81%A0%E5%B0%8F%E7%9A%84%E7%A9%BA%E9%96%93%E6%84%9F"><span class="toc-number">3.1.</span> <span class="toc-text">1. 用極端透視建立近大遠小的空間感</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E5%85%81%E8%A8%B1%E9%AB%98%E9%80%9F%E5%BD%A2%E8%AE%8A%EF%BC%8C%E5%90%8C%E6%99%82%E4%BF%9D%E7%95%99%E8%A7%92%E8%89%B2%E8%BE%A8%E8%AD%98%E9%BB%9E"><span class="toc-number">3.2.</span> <span class="toc-text">2. 允許高速形變，同時保留角色辨識點</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E8%AE%93%E8%A7%92%E8%89%B2%E8%88%87%E5%A0%B4%E6%99%AF%E4%B8%80%E8%B5%B7%E7%A7%BB%E5%8B%95"><span class="toc-number">3.3.</span> <span class="toc-text">3. 讓角色與場景一起移動</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-%E8%AE%93%E8%A1%9D%E6%93%8A%E5%B9%80%E5%B0%8D%E6%BA%96%E7%9C%9F%E6%AD%A3%E7%9A%84%E6%8E%A5%E8%A7%B8%E9%BB%9E"><span class="toc-number">3.4.</span> <span class="toc-text">4. 讓衝擊幀對準真正的接觸點</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%94%A8%E5%8B%95%E4%BD%9C%E5%9B%A0%E6%9E%9C%E9%97%9C%E4%BF%82%E5%82%B3%E9%81%94%E5%8A%9B%E9%87%8F"><span class="toc-number">4.</span> <span class="toc-text">用動作因果關係傳達力量</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Kling-4-5-%E6%97%A5%E7%B3%BB%E5%8B%95%E4%BD%9C%E5%8B%95%E7%95%AB%E6%8F%90%E7%A4%BA%E8%A9%9E%E7%AF%84%E4%BE%8B"><span class="toc-number">5.</span> <span class="toc-text">Kling 4.5 日系動作動畫提示詞範例</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%94%A8-480p-%E8%8D%89%E7%A8%BF%E5%85%88%E7%A2%BA%E8%AA%8D%E6%BC%94%E5%87%BA%E6%96%B9%E5%90%91"><span class="toc-number">6.</span> <span class="toc-text">用 480p 草稿先確認演出方向</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8A%8A%E5%8B%95%E7%95%AB%E6%BC%94%E5%87%BA%E7%B6%93%E9%A9%97%E6%95%B4%E7%90%86%E6%88%90-Agent-Skill"><span class="toc-number">7.</span> <span class="toc-text">把動畫演出經驗整理成 Agent Skill</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#AI-%E5%8B%95%E7%95%AB%E7%9A%84%E5%B7%AE%E8%B7%9D%EF%BC%8C%E6%9C%83%E5%9B%9E%E5%88%B0%E5%89%B5%E4%BD%9C%E8%80%85%E7%9A%84%E5%B0%8E%E6%BC%94%E5%88%A4%E6%96%B7"><span class="toc-number">8.</span> <span class="toc-text">AI 動畫的差距，會回到創作者的導演判斷</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%9B%B8%E9%97%9C%E8%B3%87%E6%BA%90"><span class="toc-number">9.</span> <span class="toc-text">相關資源</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B8%B8%E8%A6%8B%E5%95%8F%E7%AD%94-FAQ"><span class="toc-number">10.</span> <span class="toc-text">常見問答 (FAQ)</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Q1%EF%BC%9AKling-4-5-%E4%B8%80%E5%AE%9A%E8%83%BD%E7%94%9F%E6%88%90%E6%97%A5%E7%B3%BB%E5%8E%9F%E7%95%AB%E5%BC%B5%E5%8A%9B%E5%97%8E%EF%BC%9F"><span class="toc-number">10.1.</span> <span class="toc-text">Q1：Kling 4.5 一定能生成日系原畫張力嗎？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Q2%EF%BC%9A%E8%A3%BD%E4%BD%9C%E9%AB%98%E9%80%9F%E6%89%93%E9%AC%A5%E5%8B%95%E7%95%AB%E6%99%82%EF%BC%8C%E9%A6%96%E5%B9%80%E8%A6%81%E9%81%B8%E5%A4%9A%E7%B2%BE%E7%B7%BB%E7%9A%84%E5%9C%96%E7%89%87%EF%BC%9F"><span class="toc-number">10.2.</span> <span class="toc-text">Q2：製作高速打鬥動畫時，首幀要選多精緻的圖片？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Q3%EF%BC%9A%E8%B2%A0%E5%90%91%E6%8F%90%E7%A4%BA%E8%A9%9E%E5%8F%AF%E4%BB%A5%E5%AF%AB-no-distortion-%E5%97%8E%EF%BC%9F"><span class="toc-number">10.3.</span> <span class="toc-text">Q3：負向提示詞可以寫 no distortion 嗎？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Q4%EF%BC%9A480p-%E8%8D%89%E7%A8%BF%E5%8D%87%E7%B4%9A-1080p-%E5%BE%8C%EF%BC%8C%E5%8B%95%E4%BD%9C%E6%9C%83%E5%AE%8C%E5%85%A8%E7%9B%B8%E5%90%8C%E5%97%8E%EF%BC%9F"><span class="toc-number">10.4.</span> <span class="toc-text">Q4：480p 草稿升級 1080p 後，動作會完全相同嗎？</span></a></li></ol></li></ol>
+      </div>
+    </div>
+  </div>
+  
+
+  <div class="mb-7 p-7 bg-primary-100 rounded-4">
+    <h3 class="mb-4 text-primary-700">分類</h3>
+    <ul class="list-unstyled mb-0">
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/%E7%94%9F%E6%88%90%E5%BC%8FAI%E6%87%89%E7%94%A8/">
+            生成式AI應用 (58)
+          </a>
+        </li>
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/%E7%B6%B2%E8%B7%AF%E8%A1%8C%E9%8A%B7/">
+            網路行銷 (26)
+          </a>
+        </li>
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/AI%E8%87%AA%E5%8B%95%E5%8C%96/">
+            AI自動化 (84)
+          </a>
+        </li>
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/AEO/">
+            AEO (8)
+          </a>
+        </li>
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/AI%E5%B7%A5%E5%85%B7/">
+            AI工具 (24)
+          </a>
+        </li>
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/%E5%95%86%E6%A5%AD%E7%AD%96%E7%95%A5/">
+            商業策略 (26)
+          </a>
+        </li>
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/Vibe-Coding/">
+            Vibe Coding (2)
+          </a>
+        </li>
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/%E8%BB%9F%E9%AB%94%E9%96%8B%E7%99%BC/">
+            軟體開發 (20)
+          </a>
+        </li>
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/%E5%80%8B%E4%BA%BA%E8%B3%87%E6%96%99%E4%BF%9D%E8%AD%B7/">
+            個人資料保護 (3)
+          </a>
+        </li>
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/SEO/">
+            SEO (3)
+          </a>
+        </li>
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/%E5%89%B5%E6%A5%AD%E6%80%9D%E7%B6%AD/">
+            創業思維 (2)
+          </a>
+        </li>
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/%E6%95%B8%E4%BD%8D%E8%BD%89%E5%9E%8B/">
+            數位轉型 (2)
+          </a>
+        </li>
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/%E5%B0%8F%E8%AA%AA/">
+            小說 (10)
+          </a>
+        </li>
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/%E8%81%B7%E5%A0%B4%E6%BA%9D%E9%80%9A/">
+            職場溝通 (2)
+          </a>
+        </li>
+      
+    </ul>
+  </div>
+  
+  <div class="mb-7 p-7 bg-primary-100 rounded-4">
+    <h3 class="mb-4 text-primary-700">標籤</h3>
+    <div class="d-flex flex-wrap gap-2">
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/AI%E5%B7%A5%E5%85%B7/">
+          AI工具 (108)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/ChatGPT/">
+          ChatGPT (22)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E5%95%86%E6%A5%AD%E7%AD%96%E7%95%A5/">
+          商業策略 (45)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/AI%E8%87%AA%E5%8B%95%E5%8C%96/">
+          AI自動化 (109)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/AI-Agent/">
+          AI Agent (57)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/SEO/">
+          SEO (13)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/AEO/">
+          AEO (8)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E5%85%A7%E5%AE%B9%E8%A1%8C%E9%8A%B7/">
+          內容行銷 (37)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Cursor/">
+          Cursor (2)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Vibe-Coding/">
+          Vibe Coding (50)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Codex/">
+          Codex (18)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/MCP/">
+          MCP (3)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E8%81%B7%E5%A0%B4%E6%BA%9D%E9%80%9A/">
+          職場溝通 (4)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E5%BD%B1%E9%9F%B3%E8%A1%8C%E9%8A%B7/">
+          影音行銷 (73)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Gemini/">
+          Gemini (12)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/AI-Coding/">
+          AI Coding (2)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Meta-Ads/">
+          Meta Ads (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Higgsfield/">
+          Higgsfield (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/AI%E9%A2%A8%E9%9A%AA%E6%8E%A7%E7%AE%A1/">
+          AI風險控管 (5)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/NotebookLM/">
+          NotebookLM (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/GEO/">
+          GEO (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/AI%E4%B8%BB%E6%AC%8A/">
+          AI主權 (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/AI%E7%B9%AA%E5%9C%96/">
+          AI繪圖 (9)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/n8n/">
+          n8n (29)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E8%87%AA%E5%8B%95%E5%8C%96%E8%AC%9B%E5%B8%AB%E6%87%89%E7%94%A8/">
+          自動化講師應用 (6)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/API%E4%B8%B2%E6%8E%A5/">
+          API串接 (13)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E7%A4%BE%E7%BE%A4%E8%A1%8C%E9%8A%B7/">
+          社群行銷 (4)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E7%A4%BE%E7%BE%A4%E8%87%AA%E5%8B%95%E5%8C%96/">
+          社群自動化 (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Facebook%E6%A9%9F%E5%99%A8%E4%BA%BA/">
+          Facebook機器人 (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/RAG/">
+          RAG (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/VLM/">
+          VLM (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E5%90%91%E9%87%8F%E8%B3%87%E6%96%99%E5%BA%AB/">
+          向量資料庫 (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Cloudflare/">
+          Cloudflare (6)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Claude/">
+          Claude (6)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Claude-API/">
+          Claude API (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/AI%E5%89%B5%E6%A5%AD/">
+          AI創業 (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E5%B7%A5%E4%BD%9C%E6%B5%81/">
+          工作流 (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E4%BA%AB%E5%93%A5%E5%AE%87%E5%AE%99/">
+          享哥宇宙 (10)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E7%A7%91%E5%B9%BB%E5%96%9C%E5%8A%87/">
+          科幻喜劇 (8)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/AI%E6%95%85%E4%BA%8B/">
+          AI故事 (8)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Seedance/">
+          Seedance (2)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E6%8A%80%E8%A1%93%E9%81%B8%E5%9E%8B/">
+          技術選型 (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Electron/">
+          Electron (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Tauri/">
+          Tauri (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E5%A5%87%E5%B9%BB%E5%96%9C%E5%8A%87/">
+          奇幻喜劇 (2)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E5%8F%B0%E7%81%A3%E6%B0%91%E9%96%93%E4%BF%A1%E4%BB%B0/">
+          台灣民間信仰 (2)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Git/">
+          Git (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E7%9F%A5%E8%AD%98%E8%AE%8A%E7%8F%BE/">
+          知識變現 (4)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Google-Colab/">
+          Google Colab (2)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Google/">
+          Google (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Google-Vids/">
+          Google Vids (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/GSAP/">
+          GSAP (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/n8n%E6%96%B0%E6%89%8B%E6%95%99%E5%AD%B8/">
+          n8n新手教學 (11)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Zeabur/">
+          Zeabur (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Remotion/">
+          Remotion (2)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Antigravity/">
+          Antigravity (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E5%89%8D%E7%AB%AF%E6%9E%B6%E6%A7%8B/">
+          前端架構 (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/PWA/">
+          PWA (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E8%B3%87%E6%96%99%E8%99%95%E7%90%86/">
+          資料處理 (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E5%80%8B%E4%BA%BA%E5%93%81%E7%89%8C/">
+          個人品牌 (2)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E7%94%9F%E6%88%90%E5%BC%8FAI/">
+          生成式AI (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Power-Automate/">
+          Power Automate (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Playwright/">
+          Playwright (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/LINE/">
+          LINE (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E9%9B%B2%E7%AB%AF%E9%83%A8%E7%BD%B2/">
+          雲端部署 (1)
+        </a>
+      
+    </div>
+  </div>
+
+</div>
+      </div>
+      <article class="article-container col-12 col-lg-8 mt-9 mt-lg-0 mb-0 pt-9 pt-lg-0 text-primary-700" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+        <nav class="mb-3 mb-lg-7" aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            
+              <li class="breadcrumb-item text-primary-500">
+                <a class="text-primary-500 text-decoration-none" href="/tags/AI%E5%B7%A5%E5%85%B7/" rel="tag">AI工具</a>
+
+              </li>
+            
+            <li class="breadcrumb-item text-primary-500 active" aria-current="page">2026/12/16 發佈</li>
+          </ol>
+        </nav>
+        <h1 class="mb-3 mb-lg-4 fs-2 text-center">Kling 4.5 動作動畫提示詞教學：用日系原畫張力告別 PPT 式僵硬感</h1>
+        
+          <h4 class="mb-4 mb-lg-9 text-center fw-normal">- 從首幀、透視、塗抹幀到衝擊幀，拆解 AI 動作場面的提示詞設計與草稿驗收流程。 -</h4>
+        
+        <p>以前使用 AI 製作二次元動畫，我常遇到一個問題：角色和場景明明畫得漂亮，人物一動起來卻像把 PPT 圖片加上移動效果。</p>
+<p>角色在移動，畫面卻沒有速度感；拳頭揮出去了，觀眾仍感受不到力量；特效很多，碰撞卻不清楚。</p>
+<p>真正有張力的動作場面，不只要讓角色移動，還要安排透視、重心、節奏、運鏡、環境反應與受擊回饋。提示詞除了描述「角色做什麼」，也要說清楚「觀眾應該看到什麼變化」。</p>
+<p>Kling 官方於 2026 年 12 月 14 日發布 Kling 4.5 Preview，介紹單次生成最長 45 秒影片，以及先用 480p Draft Mode 確認方向、再輸出 1080p 的工作流程。官方也提到攝影機移動、動作、角色表演與聲音的指令理解有所提升。以下整理我讀過的 Simon「可靈 4.5 張力表演提示詞 Skill v1.0」後，適合轉化為教學的提示詞方法。這些寫法能協助描述演出方向，但不代表模型每次都會照預期生成。</p>
+<h2 id="為什麼-AI-動作動畫容易像-PPT？"><a href="#為什麼-AI-動作動畫容易像-PPT？" class="headerlink" title="為什麼 AI 動作動畫容易像 PPT？"></a>為什麼 AI 動作動畫容易像 PPT？</h2><h3 id="平面移動和原畫式動作有什麼差別？"><a href="#平面移動和原畫式動作有什麼差別？" class="headerlink" title="平面移動和原畫式動作有什麼差別？"></a>平面移動和原畫式動作有什麼差別？</h3><p><img src="https://images.openai.com/static-rsc-4/xUPs8JiVhg15iuV-bG-asgeHkSVB4zj995qwVgAAlmAd9YvPJ_f7j0W_w2xjWZHD15ZZYMz1Bwk3wShkPopmLl1Ohv2TeCFzXCTYGR3STUjDMc1PCyzPBVuBlgy1kMhT9yxpFSJaEeUrIi8IAPEC2OAAELieUbO8AxcU3zSuU3L_DNbipPID83_IbjYd4bFO?purpose=fullsize" alt="Pixel-Art Characters - Fighters by RaulDiaz"></p>
+<p>平面式動作常見於人物平移、背景停住、前後景沒有視差的畫面。</p>
+<p><img src="https://images.openai.com/static-rsc-4/mTarrBMuCZvxYBgfH-a2dSdrhj4x_9slUYlvwcdChXEBWUrpiTGJENZAjjNSzIYwq1pyob-8uzF-rLng1HjApziaqzMXqeg-PQ1MzgNB4AfeFPMSnbdRdS3iuldk7BGA6nq07i4Av3RmkRvNJPaLwmCMoXB0VuPGnN0Lv_6uNwqhghjMqq7oXoEEdJX3ZyiD?purpose=fullsize" alt="画像生成AIでアニメキャラのダイナミックポーズを再現する方法｜田中勇道│AI愛好家"></p>
+<p>原畫式動作會利用透視、形變、速度線、背景變化與關鍵幀，讓觀眾讀懂力量從哪裡來、往哪裡去。</p>
+<p>例如，「少女高速向前衝刺，揮出強力的一拳」只交代動作內容。若要讓畫面更具體，還要描述拳頭與鏡頭的距離、身體重心如何轉移、背景如何配合透視、命中瞬間如何呈現，以及對手受到攻擊後有什麼反應。</p>
+<p>撰寫動作提示詞時，可以先問自己幾個問題：</p>
+<ul>
+<li>鏡頭離角色多遠？哪個部位會靠近鏡頭？</li>
+<li>身體由哪裡開始發力，支撐腳與重心如何移動？</li>
+<li>背景、衣物、塵土或光線要如何回應動作？</li>
+<li>攻擊如何接觸目標？受擊結果是否清楚可見？</li>
+<li>動作完成後，角色要如何收勢？</li>
+</ul>
+<h2 id="先挑選適合動態演出的首幀"><a href="#先挑選適合動態演出的首幀" class="headerlink" title="先挑選適合動態演出的首幀"></a>先挑選適合動態演出的首幀</h2><p><img src="https://images.openai.com/static-rsc-4/juF3W2PX23uf8Qykj10TdNjwZhIqdH1DBMc62AbrdjTyExVLgDY1nTZZ_YujR15Jj2sTelAmk5xHeAZbBsZEB8t2fod5MIxQ8KtWIe1xk9hssvx6uL30K4KYFGi_ocM_TWhxF1PxzuRK9K_19nPv9xpNC50_XL_k_9P_g072_W1JdQUv9Wxelk1cXHhxTNnT?purpose=fullsize" alt="TR character sheet — Model Hub — Moescape"></p>
+<p>較容易延伸動作的素材通常有清楚的線條、角色輪廓和明確的明暗色塊。</p>
+<p><img src="https://images.openai.com/static-rsc-4/QscZ4JxheSd4E-9QlOPB_06f9cBD-HA1YZom1WmzKilZ-icoI62q6Z-PAm-FCLO9dIAF43t0A3wRVdrSy9T_VzABf9neJMb1ug58s7mE8BE__VxIVbqYsM6WziuEdU2R9cnJjGTSyRAo4rtsXdLfR3kWJtuVnSfv7bkhqD7k8U8EPOO5zvtAwVDeERyyAyeF?purpose=fullsize" alt="A close up of a person with a sword in their hand - SeaArt AI"></p>
+<p>細節複雜、明暗層次很多的厚塗插畫，也可以當首幀，只是快速動作時可能更難維持細節和角色辨識度。若目標是打鬥、追逐或誇張的日系原畫演出，可以優先留意以下條件：</p>
+<ul>
+<li>線條乾淨，角色輪廓容易辨識。</li>
+<li>服裝結構簡潔，主要明暗與色塊清楚。</li>
+<li>身體動作方向和場景空間有發展餘地。</li>
+<li>臉部、髮型、服裝或武器等角色特徵容易辨認。</li>
+</ul>
+<p>靜態插畫與動畫首幀的設計目的不同。選圖時，除了看畫面精緻度，也要想像模型接下來需要補出哪些動作。若使用圖生影片，提示詞可多寫首幀之後要發生的變化，避免反覆描述圖片裡已經存在的靜態內容。</p>
+<h2 id="四種讓動作更有張力的提示詞方法"><a href="#四種讓動作更有張力的提示詞方法" class="headerlink" title="四種讓動作更有張力的提示詞方法"></a>四種讓動作更有張力的提示詞方法</h2><h3 id="1-用極端透視建立近大遠小的空間感"><a href="#1-用極端透視建立近大遠小的空間感" class="headerlink" title="1. 用極端透視建立近大遠小的空間感"></a>1. 用極端透視建立近大遠小的空間感</h3><p><img src="https://images.openai.com/static-rsc-4/jIHnQnYf74gvtIqliEtwtOmpsEjX7j1Ex1qr1-sJmj_r-LcqKRUp86VzK2SnAzmH0fU31QUdNEVvGciQHsih6znhbdSbgn7NGkJkCkei4scPHHfJMEE2U9-3bW8D9uA2vSvloiZlgePWA9uEkHjirclrquGeh4OXfJ6dWLbYAdzz_aZ_hainPcovSImXTg0A?purpose=fullsize" alt="Мультфильм Стометровка (Япония, 2025) - Афиша-Кино"></p>
+<p><img src="https://images.openai.com/static-rsc-4/mTarrBMuCZvxYBgfH-a2dSdrhj4x_9slUYlvwcdChXEBWUrpiTGJENZAjjNSzIYwq1pyob-8uzF-rLng1HjApziaqzMXqeg-PQ1MzgNB4AfeFPMSnbdRdS3iuldk7BGA6nq07i4Av3RmkRvNJPaLwmCMoXB0VuPGnN0Lv_6uNwqhghjMqq7oXoEEdJX3ZyiD?purpose=fullsize" alt="画像生成AIでアニメキャラのダイナミックポーズを再現する方法｜田中勇道│AI愛好家"></p>
+<p><img src="https://images.openai.com/static-rsc-4/F43jkMlnqQcqGF7UVXtBpIsWLMf7PiYXnrL8ONRLo0caJpq3np7511fvKZ4BVPMGxSppf14r9g1mLL_70A5CsD1FMli_J0S5W0gdqOTkehw4Utqu_WcLDpN3N_MYl_Oyx_l0DKpgWypqIpOl3qHjv-fBI1dlkJIh2F82yebndiRPal7e0PGg5f8LlFm3qL3I?purpose=fullsize" alt="#まったりさんの絵 - Search &#x2F; X"></p>
+<p>只寫「朝鏡頭衝刺」，模型未必知道要如何呈現空間差異。可以同時描述靠近鏡頭的部分與遠離鏡頭的部分，例如：</p>
+<blockquote>
+<p>少女以極端廣角透視向前飛踢，巨大的鞋底幾乎佔滿前景，遠處縮小的頭部與上半身依然清晰可辨，形成強烈的空間縱深。</p>
+</blockquote>
+<p>可嘗試的英文關鍵詞包括 <code>Extreme Foreshortening</code>、<code>Forced Perspective</code>、<code>Fisheye Perspective</code>、<code>Extreme Wide Angle</code> 和 <code>Dynamic Perspective</code>。它們的目的不是單純把主角放大，而是讓身體比例隨前後距離產生變化。</p>
+<h3 id="2-允許高速形變，同時保留角色辨識點"><a href="#2-允許高速形變，同時保留角色辨識點" class="headerlink" title="2. 允許高速形變，同時保留角色辨識點"></a>2. 允許高速形變，同時保留角色辨識點</h3><p><img src="https://images.openai.com/static-rsc-4/oFxD5iyeIxS9DRJZ11L5uYtlwLIRmtfLJzMHEsArkmOa79pjqwYzOm8pWBN24yHjwtPs0wDfPOwa3v57h4IQGU-iay0opcyyKXUT1I2cBBMtk3fp3ew5_AywW3HYdufsdXtwUgTca1uP5A1vXyxHCCUsytdHE4AjXqIYNLXuyL5RKiue3vmP1Bb7vrn-MLrK?purpose=fullsize" alt="RebusFarm: Interviews, Making-of and 3D Artist Features"></p>
+<p><img src="https://images.openai.com/static-rsc-4/1djy2Vfd4KaRiAEr2TafBg8rqn_0wbOb74UfIsIpz-yrI0_tASKbkv1-gL1cSrZtgWy20wf6PGq2vArgyzwkSnY_48eB0Fd4Ghz3vtJwx_zP-dp_H54BDw2Plbt6_mp4gE7i5xFPTnl9YuJpSP-zy3Demp_bWLvPsKRmWaT14enx5OAeU3Bfv9aeRQk4_er6?purpose=fullsize" alt="How to Keep Character Consistency | GPT Images"></p>
+<p><img src="https://images.openai.com/static-rsc-4/eQvf9KbdnNpRKBbvf6V8H51QxoShCI0ssC6ifLvIDWwMbEfSd3K4Wfu9tvCkjwRF_yLAid6dwaA1yeZTp6l8_gijEs5l-Y1KCiI6_m5zz6flivYS-A2kX8kpU5ZhRnseS7ptvXfllfrGnGM0JY4KwzsBBqQukyj_4h5-R3228CuDRk6oS7pdQooGo57BSRbP?purpose=fullsize" alt="ShuaSharp (@SharpShua) on X"></p>
+<p><img src="https://images.openai.com/static-rsc-4/pxLlWeLi3V6bX9XxNzAiJQwpX3hjvK2_ObLxmTtB2GaXnHDN5Ivmsw_yHAT0oj-uqGy7ECSO8r9ZTFkwpMTos_u2_Ap3xarWKzPgUciZWt9RJ5XKnWX0UBam9utBXZpx2BCvhXLkVN8ttZFhOXZ1HEqzQzxFedTa-X-3t4Y10qR_WFP0dFJJuYP_cXE9YOxi?purpose=fullsize" alt="Yutaka Nakamura Keeps It Moving — World Tree"></p>
+<p><img src="https://images.openai.com/static-rsc-4/iNPaOULavZ-63hDao2kfAh062NZfxIWtfQ-Z1YGt5g8CyBJq4INGGo-lwqIJGlw_YEzIGRnZh3YDL_AS5YFVNw_rymJ5UuR9EFDow_8INneTKfYbrw8LoWpYMnEeUWq4WVqx_zJNif9oIwg--Pw_B0kpo8Eppy-6OWpa3URR6KZVkPR_Z1ZaAkRF7D0cMukt?purpose=fullsize" alt="堀越耕平原作による劇場アニメ「僕のヒーローアカデミア THE MOVIE ～2人の英雄～」の線撮×本編ムービーより。 [画像ギャラリー 4&#x2F;5] - コミックナタリー"></p>
+<p><img src="https://images.openai.com/static-rsc-4/5a6Ky-xJUEnSkqITzIsjFxGTRZPIgfszTfG2hdRXptsWFn9PCfww0dCMxx3brjVABUk-l_TnHj0fSG9x4c2gPHKaWZQhziSfUoBkNpAJFdyBJg1dIlmdB9loM3nzLUtXtXNVRC4WbpBx_wBgAmEKVJ1ZtJETAk2odskPveddL6YvTwGV4lQxB87sTSHXBMm7?purpose=fullsize" alt="Examples of the traditional cartoon animations: In this sequence of... | Download Scientific Diagram"></p>
+<p><img src="https://images.openai.com/static-rsc-4/PVsG0WRgvym4k1T3XusrxKaB7XEq9Sp33676X-ZedmX5u_2RczJSau1e8_T5u0T-JgGeUOiFepMySJPDegLD6e6MX-s0ABMy7lJcckY3Lp9iliuoRFAJB6F3dht1IQsL2gfhEcL9qx60Tbt0QG6Bt8AyfSmm_6okA3neZnCGlmZpCY_dErzZ4JOn_gU__UB0?purpose=fullsize" alt="Animation Smears - The Hand Drawn Motion Blur | Motion blur, How to draw hands, Animation"></p>
+<p><img src="https://images.openai.com/static-rsc-4/mRn2OZZzjVkVXzr8GHpE_ju5qWxJFtz7YUwWrMsC6aW3lP-fMKgclDFUYjramNWlgG9BxgAmwn__CtW7TuU5o8mSPgqhmvA1hvx9P0_QIafCyTAibtvS8RZfzyfSfl4EnEkshGCK2QopPsN_ySsbJ9oG8O18suRwX5xxenqRlzLml2awHj8i1grM_2FmBVtx?purpose=fullsize" alt="Unleash the Action: Crafting Stylized Fight Sequences | Coloso."></p>
+<p><img src="https://images.openai.com/static-rsc-4/VUG6BPszdxCx-DUfVUPIwZHJ5YCNn4utkRtQXEGP3x0glXsBjZcDXnre3w90DshWLsgUPEfRUPL5dNEztv38Lb_DshyB_YGW_7XPA-QmE0mMFnPdtuggRFzabgg_dRPIyUXerxkkc6bweiMgPa6xO1JjhkOTIx6CNmbqklAQ50dMP7gK9J77w4JpcZwDIdek?purpose=fullsize" alt="Rotten: Movement. – Comera Stitches"></p>
+<p><img src="https://images.openai.com/static-rsc-4/m87RtYIq8eVxtwQQmBaFqcuv_ay0fIuC0Wze8limGBt5RJ1frOuSf8_hrFZ1tuuyM73VHRqMZP2QW2FV0KxA2h81OBOYXrm9j_oqQbovPygax02EjNg1WR_I-KXIg9ng4cDH5WqeUL_2ALY13fkEWOtGsDameldt2GIT5ofBEhlrknnAHgvBt_m_KzwiCaMF?purpose=fullsize" alt="Kris&#39;s 3D Animation Blog"></p>
+<p><img src="https://images.openai.com/static-rsc-4/ZFmZRdspb60ycjyKHvSctF04lypPqygAHQeFCidYBeL-g_SWIT1F0zVDydfEAH9UgaUJQLrj1ZSaYQ6OmGWf4VGUqdvwuv76EvQ0d6Fb1KZKh06UH2vu5eD6zM26j2Wp1i4G8GMncjUupokK3N6s_jheEeXcW-C-aT5UUaWUFd4POXYkS8lgVf2yWHe6RzYb?purpose=fullsize" alt="Setelan karakter:Lupin The Third(Aksi) | Anime Gallery | Tokyo Otaku Mode (TOM) Shop: Figures &amp; Merch From Japan"></p>
+<p><img src="https://images.openai.com/static-rsc-4/XZBQWrQSCDtLkgVDSgQSpnEMLdoHbXCiKCEIx5eGSV-Vmg_hE75sjqdrmP5sgHpqMQNa7cVE__Jz86qXxPWiLeJMfy5A-fBCiQb5QTw1l40X-cPI6iiziTqrbxUGOXIDHx-8YMNRbxDJjXCILoBLHY_yqunBR87cs-3JtARqc00PFEeuUrEepXl0VbOLqVUq?purpose=fullsize" alt="Discover 130 Sakuga and animation reference ideas on this Pinterest board | animation sketches, animation storyboard, animation tutorial and more"></p>
+<p><img src="https://images.openai.com/static-rsc-4/zfitmpALzww3-9aCwNAL2VG9dh_ghm3_pRL0ahcjASH9uY2RjJYM2Les0vrbq-wKUwKOaZvScL7RXHlkeydn7EoF5N9WkfyaAxNypTDmFcPJfxN82EDfcbPOY69OTOg01qRRGly0uOFQEe4iecvxswLyE_r183TZuSHRc9TTygo67JhIjHjxZrqLGUNVPwFo?purpose=fullsize" alt="Unit 52: 3D Animation – anais"></p>
+<p><img src="https://images.openai.com/static-rsc-4/3rQXJQtPLfII-Vz_dqKZF8hSn1Mk5cB3J15MbspCQ6q8Elyr3VRg8pKac06-OdAjuU3ukhASOLdtSsudN-gzvE2K9W2GG7DH7J8GSqw90YRkybxS1Z4AglLE5YaaeOTM2d2x00bGLRRDcc3KRhMmx7sN40i6t6t-Gx-kAigvKuRXLdhz_aUO10CLRbXAY6g5?purpose=fullsize" alt="「「スペシャルセット」に同梱される「資料集[コンテ・原画編]」は、今石洋之が手がけたコンテや原画を掲載。『Re:キューティ」WEBアニメスタイルの漫画"></p>
+<p>傳統動畫的塗抹幀（Smear Frames）會在高速移動時拉長肢體、扭曲輪廓或留下殘影。單格看起來可能不符合正常人體比例，連續播放時卻能傳達速度。使用提示詞時，可以同時指定「哪些地方允許誇張」與「哪些辨識點要保留」：</p>
+<blockquote>
+<p>允許角色在高速揮拳瞬間出現誇張拉伸、塗抹幀與動態殘影，但保持頭部朝向、銀色短髮與黑色戰鬥服輪廓一致，動作結束後恢復原本造型。</p>
+</blockquote>
+<p>形變要服務動作方向。可鎖定頭部朝向、服裝色塊、髮型或武器等少數特徵，避免同時要求每一格都維持完全相同的姿勢與比例。</p>
+<h3 id="3-讓角色與場景一起移動"><a href="#3-讓角色與場景一起移動" class="headerlink" title="3. 讓角色與場景一起移動"></a>3. 讓角色與場景一起移動</h3><p><img src="https://images.openai.com/static-rsc-4/yStPADpByy_TaoJCq_KWBXGlQzyuzamRVLmrASDApgdzwKlr5dg5Fg7Xh866cL894xfDsZuHLGq4q4RaNPfTrtUsX_kh2a3n6F8PW5ashIvdAtbxhpsBa4DrSmzpDiFpN1MgVtL3lUQPL4Zbt82J2Z8maMgskULslS92pJypBKBnai8mUPZhrxMIxUK-3SO1?purpose=fullsize" alt="YKW: Project Timeline (@YKW_PT) on X"></p>
+<p>角色跑得很快，但背景幾乎靜止時，速度感會變弱。可以把環境反應寫進提示詞，例如：</p>
+<ul>
+<li>追逐時，道路護欄和建築依透視迅速掠過。</li>
+<li>揮拳時，氣流、衣袖與頭髮延續慣性。</li>
+<li>命中時，塵土、碎石或裝甲產生對應反應。</li>
+<li>攝影機環繞時，近景和遠景呈現不同速度的視差。</li>
+<li>急停時，主體停止，但衣物與周邊物件仍有餘勢。</li>
+</ul>
+<p>範例：</p>
+<blockquote>
+<p>少女高速追逐前方的紅色發光裝置，鏡頭貼地跟拍，兩側建築與道路護欄朝消失點快速掠過，衣物、髮絲、氣流與背景殘影共同強化前進方向，讓速度能從角色與環境的相對變化中被看見。</p>
+</blockquote>
+<h3 id="4-讓衝擊幀對準真正的接觸點"><a href="#4-讓衝擊幀對準真正的接觸點" class="headerlink" title="4. 讓衝擊幀對準真正的接觸點"></a>4. 讓衝擊幀對準真正的接觸點</h3><p><img src="https://images.openai.com/static-rsc-4/nFtyoC5krPRAe8Wq7f-FIwUO7oWNAqggcFt0H_h9CDvFW5K8Z3fV_NPNNgZkfwDwyPwPuJS2wikoTlMXWZrf2JBNFN4aHER-Pj9FNoWir6DQKU_PZksM9rP2q3NT805lBJ-S3gcJ5oTmWwS2oGPyB_r3e7n5-A5wEa0RKRJx_vTMHCB-FT0fD1WkPmxgpIgM?purpose=fullsize" alt="Vincent Chansard: el animador del momento que nos voló la cabeza en Jujutsu Kaisen y One Piece"></p>
+<p>衝擊幀（Impact Frame）常用在拳頭命中、武器碰撞或能量爆發的關鍵瞬間。它可以短暫轉成高反差線稿、黑白剪影、色彩反轉或彩墨畫面，讓視覺節奏在接觸點形成重音。</p>
+<p>提示詞要交代三件事：何時觸發、畫面切換成什麼風格，以及何時回到原本畫面。例如：</p>
+<blockquote>
+<p>拳頭與紅色裝甲真正接觸的瞬間，畫面短暫切換為高反差黑白線稿，以接觸點為中心出現鋒利放射線與墨水飛濺，下一拍回到原本的彩色動畫；紅甲戰士向後滑退，地面塵土向外擴散。</p>
+</blockquote>
+<p>衝擊幀不必每次都用同一種顏色或筆觸。Simon 的 Skill 會依首幀的明暗和畫風挑選不同視覺處理，例如明亮平塗可嘗試高對比或彩墨，冷灰電影感可用白光剪影或草稿線，暗夜霓虹則先簡化畫面再安排反明度效果。選擇和首幀一致的方向，比把所有效果一次塞進提示詞更容易保持整體感。</p>
+<h2 id="用動作因果關係傳達力量"><a href="#用動作因果關係傳達力量" class="headerlink" title="用動作因果關係傳達力量"></a>用動作因果關係傳達力量</h2><p>一記有力量的拳頭，至少要讓人看見四個階段：</p>
+<ol>
+<li><strong>蓄力</strong>：身體重心下沉，支撐腳踩穩，腰肩開始旋轉。</li>
+<li><strong>發力</strong>：力量由腳步傳至腰部、肩膀與拳頭，角色朝目標移動。</li>
+<li><strong>接觸</strong>：拳頭確實碰到目標，特效和衝擊幀對準接觸瞬間。</li>
+<li><strong>回饋</strong>：對手後退、裝甲震動、地面揚塵或周圍物件移動，讓觀眾讀到受力結果。</li>
+</ol>
+<p>如果提示詞只寫「打出強力一擊」，模型可能生成兩人各自擺動、特效卻沒有接觸的畫面。描述接觸位置、前後方向和受擊結果，通常比堆疊更多形容詞更有幫助。</p>
+<h2 id="Kling-4-5-日系動作動畫提示詞範例"><a href="#Kling-4-5-日系動作動畫提示詞範例" class="headerlink" title="Kling 4.5 日系動作動畫提示詞範例"></a>Kling 4.5 日系動作動畫提示詞範例</h2><p>以下範例假設你已準備銀髮少女與紅甲戰士的場景首幀。它是教學用提示詞，尚未以 Kling 4.5 實際生成驗證。可先依你的角色圖片、打鬥方向和首幀畫風修改角色錨點及衝擊效果。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line">生成一段約 10 秒、16:9 橫式的二次元動作動畫。沿用我提供的首幀作為開場，保持角色辨識特徵與場景方向一致，畫面採用乾淨線稿、明亮賽璐珞色塊與高張力手繪原畫演出。</span><br><span class="line"></span><br><span class="line">Extreme Foreshortening, Forced Perspective, Smear Frames, Impact Frames, Dynamic Perspective, Hand-drawn Speed Lines。</span><br><span class="line">以明確的透視縮短、連貫的塗抹幀與關鍵姿勢呈現動作張力，保留銀色短髮、黑色戰鬥服與紅色裝甲等主要辨識色塊。</span><br><span class="line"></span><br><span class="line">角色與場景</span><br><span class="line">銀髮少女與紅色重裝戰士在晴空下的海濱大道近身交戰。保持兩人髮型、服裝大色塊、裝甲輪廓和彼此相對位置一致。</span><br><span class="line"></span><br><span class="line">動作時間線</span><br><span class="line">0–2 秒：少女壓低重心，支撐腳踩穩地面，腰部與肩膀向後蓄力，衣角和髮絲隨海風吹動。</span><br><span class="line">2–4 秒：少女蹬地向前衝刺，腰部旋轉帶動肩膀與拳頭，鏡頭低角度貼地跟拍，道路與護欄向消失點快速掠過。</span><br><span class="line">4–6 秒：少女揮拳接近鏡頭，拳鋒短暫放大並形成極端透視；拳頭確實命中紅色裝甲的胸甲。</span><br><span class="line">命中瞬間：畫面短暫切為高反差黑白線稿衝擊幀，放射線和墨點從接觸處爆開，下一拍恢復彩色畫面。</span><br><span class="line">6–10 秒：紅甲戰士受到衝擊向後滑退，裝甲震動，地面塵土與碎石向外擴散；少女收回拳頭，保持站立重心，髮絲與衣角延續動作餘勢，鏡頭回到較穩定的中景。</span><br><span class="line"></span><br><span class="line">運鏡與空間</span><br><span class="line">以低角度跟拍和短距離環繞配合動作，不要全程無目的晃動。前景拳頭與遠處上半身形成明顯大小差，護欄、道路、氣流、塵土和衣物跟著移動方向產生反應。</span><br><span class="line"></span><br><span class="line">聲音</span><br><span class="line">生成與步伐、衣物摩擦、拳頭接觸及裝甲震動同步的音效。無對白、無旁白、無字幕。</span><br></pre></td></tr></table></figure>
+
+<p>若平台提供負向提示詞欄位，可以先用較精簡的排除項目：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">3D render, watermark, subtitles, blurry</span><br></pre></td></tr></table></figure>
+
+<p>若希望保留魚眼透視、拉伸或塗抹幀，避免用過於廣泛的 <code>no distortion</code> 或 <code>distorted anatomy</code>，以免連想要的誇張動態也被削弱。遇到明確的角色走樣時，可改為鎖定髮型、服裝輪廓、主色塊等具體特徵，再回看結果調整。</p>
+<h2 id="用-480p-草稿先確認演出方向"><a href="#用-480p-草稿先確認演出方向" class="headerlink" title="用 480p 草稿先確認演出方向"></a>用 480p 草稿先確認演出方向</h2><p>Kling 官方介紹的 Draft Mode 工作流程，是先以 480p 生成草稿，確認創意後再輸出 1080p。你可以用草稿依序檢查：</p>
+<ol>
+<li>準備容易辨認角色與動作方向的首幀。</li>
+<li>用 480p 草稿檢查透視、運鏡、力量傳遞和衝擊幀時機。</li>
+<li>一次只調整一項演出元素，例如接觸時間、鏡頭角度或受擊反應。</li>
+<li>確認方向後輸出 1080p 正片。</li>
+<li>重新檢查正片的角色一致性、接觸點、音效同步和畫面細節。</li>
+</ol>
+<p>先看動作是否成立，再投入較高畫質輸出，能讓創作決策更有依據。升級解析度後仍要看一次成品，不能直接假設草稿中的每個表演細節都會完全保留。</p>
+<h2 id="把動畫演出經驗整理成-Agent-Skill"><a href="#把動畫演出經驗整理成-Agent-Skill" class="headerlink" title="把動畫演出經驗整理成 Agent Skill"></a>把動畫演出經驗整理成 Agent Skill</h2><p>Simon 分享的 <code>simon-kling45-tension-prompt</code> 是一份提示詞 Skill，內容包含首幀畫風與動作母題的整理方式、鏡頭節奏、角色辨識錨點、衝擊幀與修正方向。這類文件的價值，在於把創作時會反覆檢查的問題整理成可重用流程，而不是保證生成結果。</p>
+<p>若要在支援 Agent Skills 的工具中使用，先閱讀 Skill 和參考文件，確認適用範圍與內容，再依工具自己的 Skill 安裝方式載入。一般聊天工具則可把 <code>SKILL.md</code> 和需要的參考資料當作對話附件，搭配首幀圖片與故事需求，請 AI 協助規劃動作、鏡頭、角色錨點、空間透視、衝擊幀和聲音。</p>
+<p>本文也有延伸整理 AI 影片的<a href="/posts/ai-video-camera-movement-prompts/">鏡頭運動提示詞</a>與 <a href="/posts/kling-4-edit-vs-reference/">Kling 影片編輯和參考素材的用法</a>。</p>
+<h2 id="AI-動畫的差距，會回到創作者的導演判斷"><a href="#AI-動畫的差距，會回到創作者的導演判斷" class="headerlink" title="AI 動畫的差距，會回到創作者的導演判斷"></a>AI 動畫的差距，會回到創作者的導演判斷</h2><p>AI 正在降低動畫製作的技術門檻，但動作設計、鏡頭語言、節奏安排和情緒表達仍需要創作者做選擇。當更多人能生成精緻畫面，真正影響作品的，會是你能否讓觀眾看清楚發生了什麼、為什麼有力量，以及這場戲最後留下什麼感受。</p>
+<p>不要只學如何讓 AI 生成影片，也要練習如何指導 AI 演出一場戲。不同模型和版本的效果會變動，實際作品仍需依鏡頭、角色表演與敘事需求選擇工具，再透過剪輯和音效完成。</p>
+<h2 id="相關資源"><a href="#相關資源" class="headerlink" title="相關資源"></a>相關資源</h2><ul>
+<li><a target="_blank" rel="noopener" href="https://kling.ai/release-note/release-notes/Kling_4_5_Preview?utm_source=chatgpt.com">Kling 4.5 Preview 官方更新公告</a></li>
+<li><a target="_blank" rel="noopener" href="https://kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access?tab=all">Kling 官方發布文章：Kling 4.5 Preview is Now Live</a></li>
+<li><a target="_blank" rel="noopener" href="https://finance.ifeng.com/c/8ysUjCPmuTd">鳳凰網報導：Kling 4.5 Preview 與 LibTV 聯合首發</a></li>
+<li><a target="_blank" rel="noopener" href="https://drive.google.com/file/d/1g1cRQrEVT3bnHxAvKit4ZveuLdCDmJgt/view?utm_source=chatgpt.com">Simon 的 Kling 4.5 張力表演提示詞 Skill</a></li>
+<li><a target="_blank" rel="noopener" href="https://youtu.be/Rw37o_3GL1g?si=TYyyP6m3E5LzbP39&utm_source=chatgpt.com">Simon 實戰教學影片</a></li>
+</ul>
+<p>本文於 2026 年 12 月 16 日查核 Kling 官方公告與鳳凰網報導。Simon 的 Skill v1.0 壓縮檔已讀取，文中整理的是其文件提出的方法，相關實測結果尚未獨立複現。YouTube 教學影片目前無法讀取，本文不引用未核對的影片內容。文中的提示詞是教學示範，尚未實際生成驗證。</p>
+<h2 id="常見問答-FAQ"><a href="#常見問答-FAQ" class="headerlink" title="常見問答 (FAQ)"></a>常見問答 (FAQ)</h2><h3 id="Q1：Kling-4-5-一定能生成日系原畫張力嗎？"><a href="#Q1：Kling-4-5-一定能生成日系原畫張力嗎？" class="headerlink" title="Q1：Kling 4.5 一定能生成日系原畫張力嗎？"></a>Q1：Kling 4.5 一定能生成日系原畫張力嗎？</h3><p>不能保證。提示詞只能更清楚地交代透視、角色動作、環境反應與衝擊時機，最後仍要檢查生成結果，必要時修改提示詞或重新剪輯。</p>
+<h3 id="Q2：製作高速打鬥動畫時，首幀要選多精緻的圖片？"><a href="#Q2：製作高速打鬥動畫時，首幀要選多精緻的圖片？" class="headerlink" title="Q2：製作高速打鬥動畫時，首幀要選多精緻的圖片？"></a>Q2：製作高速打鬥動畫時，首幀要選多精緻的圖片？</h3><p>先看角色輪廓、動作方向、主要色塊與場景空間是否容易辨認。線條和明暗關係清楚的圖片較容易檢查動作變化，細節很多的厚塗圖片也能使用，但要留意高速動作中的角色辨識度。</p>
+<h3 id="Q3：負向提示詞可以寫-no-distortion-嗎？"><a href="#Q3：負向提示詞可以寫-no-distortion-嗎？" class="headerlink" title="Q3：負向提示詞可以寫 no distortion 嗎？"></a>Q3：負向提示詞可以寫 <code>no distortion</code> 嗎？</h3><p>若希望保留魚眼透視、拉伸和塗抹幀，廣泛禁止變形可能同時抑制這些表現。可以先排除浮水印、字幕、模糊或不需要的 3D 外觀，角色走樣時再用髮型、服裝與色塊等具體錨點修正。</p>
+<h3 id="Q4：480p-草稿升級-1080p-後，動作會完全相同嗎？"><a href="#Q4：480p-草稿升級-1080p-後，動作會完全相同嗎？" class="headerlink" title="Q4：480p 草稿升級 1080p 後，動作會完全相同嗎？"></a>Q4：480p 草稿升級 1080p 後，動作會完全相同嗎？</h3><p>不要先假設完全相同。輸出正片後，仍需重新檢查角色一致性、接觸位置、衝擊幀時機、音效同步與細節品質。</p>
+
+
+        
+      </article>
+    </div>
+  </section>
+
+  <section class="container px-6 px-lg-0 pt-7 pb-7 pb-lg-9 mt-lg-7 mb-7 mb-lg-9 border-top border-primary-400">
+    <h3 class="mb-7 text-center text-lg-start text-primary-700">相關文章</h3>
+    <div class="row row-gap-5">
+      
+
+      
+        
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card border-0">
+              <img src="/images/cover273.webp" class="img-fluid card-img-top rounded-3" alt="我不再尋找最強 AI 影片平台，而是打造自己的 AI 劇組">
+              <div class="card-body">
+                <h5 class="card-title mb-3 text-primary-700">我不再尋找最強 AI 影片平台，而是打造自己的 AI 劇組</h5>
+                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">AI工具</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">AI Agent</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">影音行銷</span>
+                  
+                  <p class="card-text fs-6 text-primary-600"><small class="text-body-secondary">2026/12/16</small></p>
+                </div>
+                <a class="stretched-link" href="/posts/ai-video-production-team/"></a>
+              </div>
+            </div>
+          </div>
+        
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card border-0">
+              <img src="/images/cover272.webp" class="img-fluid card-img-top rounded-3" alt="AI 時代，你真的還需要花錢找老師嗎？從知識付費走向能力交付！">
+              <div class="card-body">
+                <h5 class="card-title mb-3 text-primary-700">AI 時代，你真的還需要花錢找老師嗎？從知識付費走向能力交付！</h5>
+                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">AI工具</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">商業策略</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">內容行銷</span>
+                  
+                  <p class="card-text fs-6 text-primary-600"><small class="text-body-secondary">2026/12/15</small></p>
+                </div>
+                <a class="stretched-link" href="/posts/ai-self-learning-vs-teachers/"></a>
+              </div>
+            </div>
+          </div>
+        
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card border-0">
+              <img src="/images/cover271.webp" class="img-fluid card-img-top rounded-3" alt="一款 99 元的遊戲狂賣 200 萬套！AI 時代的遊戲開發，從「好玩」進化到「好看、好播、好分享」">
+              <div class="card-body">
+                <h5 class="card-title mb-3 text-primary-700">一款 99 元的遊戲狂賣 200 萬套！AI 時代的遊戲開發，從「好玩」進化到「好看、好播、好分享」</h5>
+                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">內容行銷</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">Vibe Coding</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">影音行銷</span>
+                  
+                  <p class="card-text fs-6 text-primary-600"><small class="text-body-secondary">2026/12/15</small></p>
+                </div>
+                <a class="stretched-link" href="/posts/ai-game-development-marketing/"></a>
+              </div>
+            </div>
+          </div>
+        
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card border-0">
+              <img src="/images/cover270.webp" class="img-fluid card-img-top rounded-3" alt="做短影音一定要模仿爆款嗎？AI 時代真正值錢的是你看待世界的方式！">
+              <div class="card-body">
+                <h5 class="card-title mb-3 text-primary-700">做短影音一定要模仿爆款嗎？AI 時代真正值錢的是你看待世界的方式！</h5>
+                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">內容行銷</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">影音行銷</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">個人品牌</span>
+                  
+                  <p class="card-text fs-6 text-primary-600"><small class="text-body-secondary">2026/12/12</small></p>
+                </div>
+                <a class="stretched-link" href="/posts/short-video-originality-ai-era/"></a>
+              </div>
+            </div>
+          </div>
+        
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card border-0">
+              <img src="/images/cover268.webp" class="img-fluid card-img-top rounded-3" alt="HappyWan 一次生成 45 秒，2027 年台灣有哪些 AI 商業影像商機？">
+              <div class="card-body">
+                <h5 class="card-title mb-3 text-primary-700">HappyWan 一次生成 45 秒，2027 年台灣有哪些 AI 商業影像商機？</h5>
+                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">商業策略</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">AI自動化</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">影音行銷</span>
+                  
+                  <p class="card-text fs-6 text-primary-600"><small class="text-body-secondary">2026/12/09</small></p>
+                </div>
+                <a class="stretched-link" href="/posts/taiwan-ai-video-business/"></a>
+              </div>
+            </div>
+          </div>
+        
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card border-0">
+              <img src="/images/cover267.webp" class="img-fluid card-img-top rounded-3" alt="HappyWan 一次能生成 45 秒？從 Wan 3.0 看 AI 短影音如何走向導演工程">
+              <div class="card-body">
+                <h5 class="card-title mb-3 text-primary-700">HappyWan 一次能生成 45 秒？從 Wan 3.0 看 AI 短影音如何走向導演工程</h5>
+                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">AI工具</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">AI自動化</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">影音行銷</span>
+                  
+                  <p class="card-text fs-6 text-primary-600"><small class="text-body-secondary">2026/12/07</small></p>
+                </div>
+                <a class="stretched-link" href="/posts/happywan-ai-video/"></a>
+              </div>
+            </div>
+          </div>
+        
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card border-0">
+              <img src="/images/cover265.webp" class="img-fluid card-img-top rounded-3" alt="Google AI Pro 每月 200 個 Colab 運算單元怎麼用？用 ComfyUI × AI Agent 打造一人影音工廠">
+              <div class="card-body">
+                <h5 class="card-title mb-3 text-primary-700">Google AI Pro 每月 200 個 Colab 運算單元怎麼用？用 ComfyUI × AI Agent 打造一人影音工廠</h5>
+                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">AI自動化</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">影音行銷</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">Google Colab</span>
+                  
+                  <p class="card-text fs-6 text-primary-600"><small class="text-body-secondary">2026/12/04</small></p>
+                </div>
+                <a class="stretched-link" href="/posts/google-ai-pro-colab-comfyui/"></a>
+              </div>
+            </div>
+          </div>
+        
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card border-0">
+              <img src="/images/cover264.webp" class="img-fluid card-img-top rounded-3" alt="AI 短劇大洗牌：當人人都能量產影片，原創 IP 為什麼更值錢？">
+              <div class="card-body">
+                <h5 class="card-title mb-3 text-primary-700">AI 短劇大洗牌：當人人都能量產影片，原創 IP 為什麼更值錢？</h5>
+                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">商業策略</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">AI自動化</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">影音行銷</span>
+                  
+                  <p class="card-text fs-6 text-primary-600"><small class="text-body-secondary">2026/12/04</small></p>
+                </div>
+                <a class="stretched-link" href="/posts/ai-short-drama-original-ip/"></a>
+              </div>
+            </div>
+          </div>
+        
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card border-0">
+              <img src="/images/cover261.webp" class="img-fluid card-img-top rounded-3" alt="九成 AI 短劇公司在虧錢？比起拍短劇，我更看好 AI 自媒體劇與虛擬 IP 經營">
+              <div class="card-body">
+                <h5 class="card-title mb-3 text-primary-700">九成 AI 短劇公司在虧錢？比起拍短劇，我更看好 AI 自媒體劇與虛擬 IP 經營</h5>
+                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">商業策略</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">內容行銷</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">影音行銷</span>
+                  
+                  <p class="card-text fs-6 text-primary-600"><small class="text-body-secondary">2026/11/27</small></p>
+                </div>
+                <a class="stretched-link" href="/posts/ai-social-drama-virtual-ip/"></a>
+              </div>
+            </div>
+          </div>
+        
+      
+    </div>
+
+  </section>
+</main>
+
+
+  
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div class="site-footer__identity">
+        <a class="site-brand site-brand--inverse mb-4" href="/" aria-label="回到徐享 AI 工作流顧問首頁">
+          <img class="site-brand__logo" src="/images/site-v1/brand-lockup-v2.svg" width="420" height="80" alt="徐享 AI WORKFLOW STUDIO">
+        </a>
+        <p class="mb-0">把目前卡住的流程帶來，從問題盤點開始，一起整理成能執行的下一步。</p>
+      </div>
+      <div class="site-footer__action">
+        <p class="site-footer__kicker mb-3">START WITH THE PROBLEM</p>
+        <h2 class="mb-4">準備好把流程整理好了嗎？</h2>
+        <a class="site-button site-button--signal" href="https://lin.ee/epeTR8o" target="_blank" rel="noopener noreferrer" data-track-event="contact_cta_click" data-track-method="line" data-track-placement="footer">
+          LINE 先聊聊
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span>
+        </a>
+      </div>
+    </div>
+    <div class="site-footer__meta">
+      <address>
+        <strong>徐享 | AI 應用規劃師</strong>
+        <span>Email：<a href="mailto:seanhsu1313@gmail.com" data-track-event="contact_cta_click" data-track-method="email" data-track-placement="footer">seanhsu1313@gmail.com</a></span>
+        <span>新北市中和捷運站步行五分鐘</span>
+      </address>
+      <div class="site-footer__socials" aria-label="社群連結">
+        <a href="https://www.instagram.com/skypassion2013/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.facebook.com/HsiangPMKT?locale=zh_TW" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a href="https://www.youtube.com/channel/UC8f4hKwj7P4ca_lcaDFoxiQ" target="_blank" rel="noopener noreferrer">YouTube</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+  
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.js" integrity="sha256-mF8SJMDu7JnTZ6nbNeWORLIefrnORYMbFbTBCOQf2X8=" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  
+<script src="/js/swiper.js"></script>
+
+  
+<script src="/js/site-v1.js"></script>
+
+  
+<script src="/js/conversion-tracking.js"></script>
+
+  <script
+    src="/avatar/embed.js"
+    data-widget="/avatar/widget.html"
+    data-open="false">
+  </script>
+</body>
+</html>
