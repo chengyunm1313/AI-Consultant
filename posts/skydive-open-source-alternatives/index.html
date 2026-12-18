@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+
+<html lang="zh-TW">
+<head>
+  <meta charset="utf-8">
+  
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KD5W9RGBR5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-KD5W9RGBR5');
+</script>
+<!-- End Google Analytics -->
+
+
+
+  
+  <title>OpenAI Skydive 一天內出現兩款開源替代品，軟體護城河還剩什麼？ | 徐享 | AI應用規劃師</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  
+    <meta name="author" content="hsu hsiang">
+  
+  
+  <link rel="canonical" href="https://blog.es2idea.com/posts/skydive-open-source-alternatives/">
+  <link rel="llms-txt" href="https://blog.es2idea.com/llms.txt">
+  <meta name="description" content="Freefall 與 Opensky 快速重現 Skydive 的部分功能，軟體公司還能靠什麼收費？從 MCP 到舊版 ERP 自動化，看企業如何選工具、驗收成果。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="OpenAI Skydive 一天內出現兩款開源替代品，軟體護城河還剩什麼？">
+<meta property="og:url" content="https://blog.es2idea.com/posts/skydive-open-source-alternatives/">
+<meta property="og:site_name" content="徐享 | AI應用規劃師">
+<meta property="og:description" content="Freefall 與 Opensky 快速重現 Skydive 的部分功能，軟體公司還能靠什麼收費？從 MCP 到舊版 ERP 自動化，看企業如何選工具、驗收成果。">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://blog.es2idea.com/images/cover275.webp">
+<meta property="article:published_time" content="2026-12-18T20:00:40.000Z">
+<meta property="article:modified_time" content="2026-12-18T20:00:40.000Z">
+<meta property="article:author" content="hsu hsiang">
+<meta property="article:tag" content="AI Agent">
+<meta property="article:tag" content="AI自動化">
+<meta property="article:tag" content="商業策略">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://blog.es2idea.com/images/cover275.webp">
+  
+  
+    <link rel="shortcut icon" href="/images/site-v1/brand-mark-v2-inverse.svg">
+  
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css"
+    integrity="sha256-dMpqrlRo28kkeQw7TSGaCJuQo0utU6D3yjpz5ztvWrg="
+    crossorigin="anonymous"
+  />
+  
+<link rel="stylesheet" href="/css/all.min.css">
+
+  
+<link rel="stylesheet" href="/css/custom.css">
+
+  <link rel="stylesheet" href="/css/site-v1.css?v=20260920-nav-ux">
+  
+  <script src="/js/copy-code.js"></script>
+  
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://blog.es2idea.com/#website","@type":"WebSite","name":"徐享 | AI應用規劃師","url":"https://blog.es2idea.com/","description":"享哥，10年數位行銷與電商廣告經驗，專精 AI 應用規劃、AI Agent 與 Codex 工作流、n8n 自動化及中小企業數位轉型顧問。","inLanguage":"zh-TW","publisher":{"@id":"https://blog.es2idea.com/#organization"}},{"@id":"https://blog.es2idea.com/#organization","@type":"Organization","name":"徐享 | AI 應用規劃師","url":"https://blog.es2idea.com/","description":"享哥，10年數位行銷與電商廣告經驗，專精 AI 應用規劃、AI Agent 與 Codex 工作流、n8n 自動化及中小企業數位轉型顧問。","logo":{"@type":"ImageObject","url":"https://blog.es2idea.com/images/site-v1/brand-mark-v2-inverse.svg","@id":"https://blog.es2idea.com/#organization-logo"},"image":{"@type":"ImageObject","url":"https://blog.es2idea.com/images/site-v1/assets/workbench-hero.webp","@id":"https://blog.es2idea.com/#organization-image"},"email":"seanhsu1313@gmail.com","sameAs":["https://www.instagram.com/skypassion2013/","https://www.facebook.com/HsiangPMKT?locale=zh_TW","https://www.youtube.com/channel/UC8f4hKwj7P4ca_lcaDFoxiQ","https://lin.ee/epeTR8o"],"founder":{"@id":"https://blog.es2idea.com/#person"},"knowsAbout":["AI Agent 與 Codex 工作流","AI 應用規劃","n8n 自動化工作","電商社群行銷","AI 轉型顧問諮詢","生成式 AI 應用","AI 自媒體與影音策略","中小企業數位轉型"]},{"@id":"https://blog.es2idea.com/#person","@type":"Person","name":"徐享（享哥）","alternateName":"享哥","jobTitle":"AI 應用規劃師","description":"具備 10 年數位行銷與電商廣告實戰經驗，專精 AI 應用規劃、AI Agent 與 Codex 工作流、n8n 自動化及中小企業數位轉型顧問。","url":"https://blog.es2idea.com/","sameAs":["https://www.instagram.com/skypassion2013/","https://www.facebook.com/HsiangPMKT?locale=zh_TW","https://www.youtube.com/channel/UC8f4hKwj7P4ca_lcaDFoxiQ","https://lin.ee/epeTR8o"]},{"@id":"https://blog.es2idea.com/#professional-service","@type":["ProfessionalService","LocalBusiness"],"name":"徐享 | AI 應用規劃師","url":"https://blog.es2idea.com/","description":"享哥，10年數位行銷與電商廣告經驗，專精 AI 應用規劃、AI Agent 與 Codex 工作流、n8n 自動化及中小企業數位轉型顧問。","image":{"@type":"ImageObject","url":"https://blog.es2idea.com/images/site-v1/assets/workbench-hero.webp","@id":"https://blog.es2idea.com/#service-image"},"logo":{"@type":"ImageObject","url":"https://blog.es2idea.com/images/site-v1/brand-mark-v2-inverse.svg","@id":"https://blog.es2idea.com/#logo"},"email":"seanhsu1313@gmail.com","sameAs":["https://www.instagram.com/skypassion2013/","https://www.facebook.com/HsiangPMKT?locale=zh_TW","https://www.youtube.com/channel/UC8f4hKwj7P4ca_lcaDFoxiQ","https://lin.ee/epeTR8o"],"areaServed":{"@type":"Country","name":"Taiwan"},"availableLanguage":[{"@type":"Language","name":"zh-TW"},{"@type":"Language","name":"zh-Hant"}],"knowsAbout":["AI Agent 與 Codex 工作流","AI 應用規劃","n8n 自動化工作","電商社群行銷","AI 轉型顧問諮詢","生成式 AI 應用","AI 自媒體與影音策略","中小企業數位轉型"],"serviceType":["AI 應用規劃","n8n 自動化工作","電商社群行銷","AI 轉型顧問諮詢"],"founder":{"@id":"https://blog.es2idea.com/#person"},"parentOrganization":{"@id":"https://blog.es2idea.com/#organization"},"contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"seanhsu1313@gmail.com","url":"https://blog.es2idea.com/contact/","availableLanguage":[{"@type":"Language","name":"zh-TW"},{"@type":"Language","name":"zh-Hant"}],"areaServed":"Taiwan"}],"address":{"@type":"PostalAddress","addressLocality":"新北市中和區","addressRegion":"新北市","addressCountry":"TW"},"hasOfferCatalog":{"@type":"OfferCatalog","name":"AI 顧問與自動化服務","itemListElement":[{"@type":"Offer","name":"AI 應用規劃","description":"協助企業盤點目標、流程與資源，規劃可落地的 AI 導入策略與執行藍圖。","url":"https://blog.es2idea.com/service/","itemOffered":{"@type":"Service","name":"AI 應用規劃","description":"協助企業盤點目標、流程與資源，規劃可落地的 AI 導入策略與執行藍圖。","serviceType":"AI 應用規劃","url":"https://blog.es2idea.com/service/"}},{"@type":"Offer","name":"n8n 自動化工作","description":"透過 n8n 串接表單、LINE、Email、CRM 與內容排程，降低重複作業與人力成本。","url":"https://blog.es2idea.com/service/","itemOffered":{"@type":"Service","name":"n8n 自動化工作","description":"透過 n8n 串接表單、LINE、Email、CRM 與內容排程，降低重複作業與人力成本。","serviceType":"n8n 自動化工作","url":"https://blog.es2idea.com/service/"}},{"@type":"Offer","name":"電商社群行銷","description":"結合內容策略、廣告優化與轉換設計，提升品牌聲量與電商營運效益。","url":"https://blog.es2idea.com/service/","itemOffered":{"@type":"Service","name":"電商社群行銷","description":"結合內容策略、廣告優化與轉換設計，提升品牌聲量與電商營運效益。","serviceType":"電商社群行銷","url":"https://blog.es2idea.com/service/"}},{"@type":"Offer","name":"AI 轉型顧問諮詢","description":"提供顧問診斷、企業內訓與專案陪跑，協助團隊建立 AI 與數位轉型能力。","url":"https://blog.es2idea.com/service/","itemOffered":{"@type":"Service","name":"AI 轉型顧問諮詢","description":"提供顧問診斷、企業內訓與專案陪跑，協助團隊建立 AI 與數位轉型能力。","serviceType":"AI 轉型顧問諮詢","url":"https://blog.es2idea.com/service/"}}]}},{"@id":"https://blog.es2idea.com/posts/skydive-open-source-alternatives/#webpage","@type":"WebPage","name":"OpenAI Skydive 一天內出現兩款開源替代品，軟體護城河還剩什麼？","url":"https://blog.es2idea.com/posts/skydive-open-source-alternatives/","description":"Freefall 與 Opensky 快速重現 Skydive 的部分功能，軟體公司還能靠什麼收費？從 MCP 到舊版 ERP 自動化，看企業如何選工具、驗收成果。","inLanguage":"zh-TW","isPartOf":{"@id":"https://blog.es2idea.com/#website"},"about":{"@id":"https://blog.es2idea.com/#professional-service"},"breadcrumb":{"@id":"https://blog.es2idea.com/posts/skydive-open-source-alternatives/#breadcrumb"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://blog.es2idea.com/images/cover275.webp","@id":"https://blog.es2idea.com/posts/skydive-open-source-alternatives/#primaryimage","width":1200,"height":800}},{"@id":"https://blog.es2idea.com/posts/skydive-open-source-alternatives/#blogposting","@type":"BlogPosting","headline":"OpenAI Skydive 一天內出現兩款開源替代品，軟體護城河還剩什麼？","name":"OpenAI Skydive 一天內出現兩款開源替代品，軟體護城河還剩什麼？","description":"Freefall 與 Opensky 快速重現 Skydive 的部分功能，軟體公司還能靠什麼收費？從 MCP 到舊版 ERP 自動化，看企業如何選工具、驗收成果。","url":"https://blog.es2idea.com/posts/skydive-open-source-alternatives/","mainEntityOfPage":{"@id":"https://blog.es2idea.com/posts/skydive-open-source-alternatives/#webpage"},"inLanguage":"zh-TW","datePublished":"2026-12-18T20:00:40.000Z","dateModified":"2026-12-18T20:00:40.000Z","image":{"@type":"ImageObject","url":"https://blog.es2idea.com/images/cover275.webp","@id":"https://blog.es2idea.com/posts/skydive-open-source-alternatives/#primaryimage","width":1200,"height":800},"articleSection":"AI自動化","keywords":["商業策略","AI自動化","AI Agent"],"author":{"@id":"https://blog.es2idea.com/#person"},"publisher":{"@id":"https://blog.es2idea.com/#organization"},"about":["AI自動化","商業策略","AI自動化","AI Agent"],"isPartOf":{"@id":"https://blog.es2idea.com/#website"}},{"@id":"https://blog.es2idea.com/posts/skydive-open-source-alternatives/#breadcrumb","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://blog.es2idea.com/"},{"@type":"ListItem","position":2,"name":"部落格","item":"https://blog.es2idea.com/blog/"},{"@type":"ListItem","position":3,"name":"OpenAI Skydive 一天內出現兩款開源替代品，軟體護城河還剩什麼？","item":"https://blog.es2idea.com/posts/skydive-open-source-alternatives/"}]},{"@id":"https://blog.es2idea.com/posts/skydive-open-source-alternatives/#faqpage","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Freefall 和 Opensky 能完全取代 Skydive 嗎？","acceptedAnswer":{"@type":"Answer","text":"兩者能重現部分語音與桌面操作體驗。要判斷能否替代，請用相同的應用程式和任務，比較完成率、耗時、費用及人工接手次數。單次點擊速度無法代表整套流程的表現。"}},{"@type":"Question","name":"用 Ollama 執行本機模型，螢幕畫面和聲音就一定留在電腦上嗎？","acceptedAnswer":{"@type":"Answer","text":"本機模型只決定該次模型推論在哪裡執行。語音辨識、畫面分析與其他工具可能各自連到不同服務。測試前應逐項確認服務設定與資料流向。"}},{"@type":"Question","name":"企業的舊系統沒有 API，該直接用 AI 看螢幕操作嗎？","acceptedAnswer":{"@type":"Answer","text":"先檢查是否有匯入功能、命令列、網頁結構或輔助使用介面可用。只有畫面可操作的步驟，再交給視覺模型。涉及寫入資料時，還要測試缺漏、重複送單及失敗後重試的處理方式。"}}]},{"@id":"https://blog.es2idea.com/posts/skydive-open-source-alternatives/#howto","@type":"HowTo","name":"OpenAI Skydive 一天內出現兩款開源替代品，軟體護城河還剩什麼？","description":"Freefall 與 Opensky 快速重現 Skydive 的部分功能，軟體公司還能靠什麼收費？從 MCP 到舊版 ERP 自動化，看企業如何選工具、驗收成果。","inLanguage":"zh-TW","mainEntityOfPage":{"@id":"https://blog.es2idea.com/posts/skydive-open-source-alternatives/#webpage"},"image":{"@type":"ImageObject","url":"https://blog.es2idea.com/images/cover275.webp","@id":"https://blog.es2idea.com/posts/skydive-open-source-alternatives/#primaryimage","width":1200,"height":800},"step":[{"@type":"HowToStep","name":"第一步 選擇適合自己的工具","text":"如果你想研究 MCP、多 Agent 協作與背景操作，優先研究 Freefall。"},{"@type":"HowToStep","name":"第二步 準備 AI 模型","text":"你可以依照專案目前支援的方式，選擇雲端模型或透過 Ollama 使用本機模型。"},{"@type":"HowToStep","name":"第三步 設定系統操作權限","text":"以 macOS 為例，這類工具通常需要依照功能開啟相關權限："},{"@type":"HowToStep","name":"第四步 從簡單任務開始測試","text":"不要一開始就要求 AI 自動管理整間公司。"},{"@type":"HowToStep","name":"第五步 整合自己的 AI Agent","text":"進階使用者可以研究 Freefall 提供的 MCP Server，嘗試將電腦操作能力整合至現有的 AI Agent。"}]}]}</script>
+
+
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+<body class="site-v1">
+  <a class="site-skip-link" href="#main-content">跳到主要內容</a>
+  
+<header class="site-header" data-site-header>
+  <nav class="site-nav" aria-label="主要導覽">
+    <div class="container">
+      <div class="site-nav__bar">
+        <a class="site-brand" href="/" aria-label="回到徐享 AI 工作流顧問首頁">
+          <img class="site-brand__logo" src="/images/site-v1/brand-lockup-v2-inverse.svg" width="420" height="80" alt="徐享 AI WORKFLOW STUDIO">
+        </a>
+        <button class="site-nav__toggle navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#siteNavMenu" aria-controls="siteNavMenu" aria-expanded="false" aria-label="開啟導覽選單">
+          <span class="site-nav__toggle-label">選單</span>
+          <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <div class="collapse navbar-collapse" id="siteNavMenu">
+        <div class="site-nav__groups">
+          
+            <div class="site-nav__group">
+              <span class="site-nav__group-label">服務</span>
+              <div class="site-nav__group-links">
+                
+                  <a
+                    class="site-nav__link"
+                    href="/service"
+                    
+                    
+                  >
+                    <span>完整服務</span>
+                    
+                  </a>
+                
+                  <a
+                    class="site-nav__link site-nav__link--cta"
+                    href="/contact"
+                    
+                    data-track-event="contact_page_click" data-track-placement="navigation"
+                  >
+                    <span>合作洽詢</span>
+                    <span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span>
+                  </a>
+                
+              </div>
+            </div>
+          
+            <div class="site-nav__group">
+              <span class="site-nav__group-label">案例</span>
+              <div class="site-nav__group-links">
+                
+                  <a
+                    class="site-nav__link"
+                    href="/works"
+                    
+                    
+                  >
+                    <span>作品集</span>
+                    
+                  </a>
+                
+                  <a
+                    class="site-nav__link"
+                    href="/ai-agent"
+                    
+                    
+                  >
+                    <span>AI Agent</span>
+                    
+                  </a>
+                
+                  <a
+                    class="site-nav__link"
+                    href="/n8n-automation"
+                    
+                    
+                  >
+                    <span>n8n 自動化</span>
+                    
+                  </a>
+                
+              </div>
+            </div>
+          
+            <div class="site-nav__group">
+              <span class="site-nav__group-label">知識</span>
+              <div class="site-nav__group-links">
+                
+                  <a
+                    class="site-nav__link"
+                    href="/blog"
+                    
+                    
+                  >
+                    <span>部落格</span>
+                    
+                  </a>
+                
+              </div>
+            </div>
+          
+            <div class="site-nav__group">
+              <span class="site-nav__group-label">創作</span>
+              <div class="site-nav__group-links">
+                
+                  <a
+                    class="site-nav__link"
+                    href="/sean-verse"
+                    
+                    
+                  >
+                    <span>享哥宇宙</span>
+                    
+                  </a>
+                
+              </div>
+            </div>
+          
+            <div class="site-nav__group">
+              <span class="site-nav__group-label">關於</span>
+              <div class="site-nav__group-links">
+                
+                  <a
+                    class="site-nav__link"
+                    href="/collection"
+                    
+                    
+                  >
+                    <span>關於享哥</span>
+                    
+                  </a>
+                
+              </div>
+            </div>
+          
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+
+  <main id="main-content" class="post-page">
+  <section class="container pb-7 pt-lg-9 pb-lg-7 mt-lg-9">
+    <div class="row flex-lg-row-reverse justify-content-lg-between pb-md-7">
+      <div class="col-12 col-lg-3">
+        <div class="d-none d-lg-block">
+
+  <div class="mb-7 p-7 bg-white border rounded-4 text-center">
+    <img src="/images/hsu-hsiang02.webp" alt="Frank Chiu" class="rounded-circle mb-4" style="width: 120px; height: 120px; object-fit: cover;">
+    <h3 class="mb-2 fs-5 fw-bold">徐享／享哥</h3>
+    <p class="text-primary fw-semibold mb-2">AI應用規劃師</p>
+    <p class="mb-3 text-secondary">
+      具有 10 年經驗在數位行銷與電商廣告領域，專精生成式AI應用與個人資料保護，致力於以獨特商業洞察與實戰案例研討，助力品牌突破成長瓶頸。
+    </p>
+    <div class="d-flex justify-content-center align-items-center gap-2">
+      <a class="icon-link link-primary-600 px-2 fs-4" target="_blank" rel="noopener" href="https://www.instagram.com/skypassion2013/">
+        <i class="bi bi-instagram"></i>
+      </a>
+      <a class="icon-link link-primary-600 px-2 fs-4" target="_blank" rel="noopener" href="https://www.facebook.com/aihsaing/">
+        <i class="bi bi-facebook"></i>
+      </a>
+      <a class="icon-link link-primary-600 px-2 fs-4" target="_blank" rel="noopener" href="https://www.youtube.com/channel/UC8f4hKwj7P4ca_lcaDFoxiQ">
+        <i class="bi bi-youtube"></i>
+      </a>
+    </div>
+  </div>
+
+  <!-- portaly.cc E-mail 搜集 -->
+  <iframe src="https://portaly.cc/embed/block/skypassion5000/c2GvD4Clmr5wffdiYeqJ" width="306" height="450" style="border:0;" frameborder="0" loading="lazy"></iframe>
+
+  
+  <div class="mb-7 p-7 bg-primary-100 rounded-4">
+    <h3 class="mb-4 text-primary-700">文章目錄</h3>
+    <div class="d-flex flex-wrap gap-2">
+      <div id="toc" class="toc-article">
+        <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#Skydive-%E5%88%B0%E5%BA%95%E5%8E%B2%E5%AE%B3%E5%9C%A8%E5%93%AA%E8%A3%A1%EF%BC%9F"><span class="toc-number">1.</span> <span class="toc-text">Skydive 到底厲害在哪裡？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Freefall%EF%BC%9A%E8%AE%93%E6%AF%8F%E5%80%8B-AI-Agent-%E9%83%BD%E8%83%BD%E6%93%81%E6%9C%89%E6%93%8D%E4%BD%9C%E9%9B%BB%E8%85%A6%E7%9A%84%E8%83%BD%E5%8A%9B"><span class="toc-number">2.</span> <span class="toc-text">Freefall：讓每個 AI Agent 都能擁有操作電腦的能力</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Opensky%EF%BC%9A%E8%83%BD%E7%94%A8%E7%A8%8B%E5%BC%8F%E7%A2%BC%E8%A7%A3%E6%B1%BA%E7%9A%84%E5%95%8F%E9%A1%8C%EF%BC%8C%E5%B0%B1%E4%B8%8D%E8%A6%81%E6%B5%AA%E8%B2%BB-AI"><span class="toc-number">3.</span> <span class="toc-text">Opensky：能用程式碼解決的問題，就不要浪費 AI</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AF%A6%E6%88%B0%E6%95%99%E5%AD%B8%EF%BC%9A%E5%A6%82%E4%BD%95%E9%96%8B%E5%A7%8B%E9%AB%94%E9%A9%97%E9%96%8B%E6%BA%90%E9%9B%BB%E8%85%A6%E6%93%8D%E4%BD%9C%E4%BB%A3%E7%90%86%EF%BC%9F"><span class="toc-number">4.</span> <span class="toc-text">實戰教學：如何開始體驗開源電腦操作代理？</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC%E4%B8%80%E6%AD%A5-%E9%81%B8%E6%93%87%E9%81%A9%E5%90%88%E8%87%AA%E5%B7%B1%E7%9A%84%E5%B7%A5%E5%85%B7"><span class="toc-number">4.1.</span> <span class="toc-text">第一步　選擇適合自己的工具</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC%E4%BA%8C%E6%AD%A5-%E6%BA%96%E5%82%99-AI-%E6%A8%A1%E5%9E%8B"><span class="toc-number">4.2.</span> <span class="toc-text">第二步　準備 AI 模型</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC%E4%B8%89%E6%AD%A5-%E8%A8%AD%E5%AE%9A%E7%B3%BB%E7%B5%B1%E6%93%8D%E4%BD%9C%E6%AC%8A%E9%99%90"><span class="toc-number">4.3.</span> <span class="toc-text">第三步　設定系統操作權限</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC%E5%9B%9B%E6%AD%A5-%E5%BE%9E%E7%B0%A1%E5%96%AE%E4%BB%BB%E5%8B%99%E9%96%8B%E5%A7%8B%E6%B8%AC%E8%A9%A6"><span class="toc-number">4.4.</span> <span class="toc-text">第四步　從簡單任務開始測試</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC%E4%BA%94%E6%AD%A5-%E6%95%B4%E5%90%88%E8%87%AA%E5%B7%B1%E7%9A%84-AI-Agent"><span class="toc-number">4.5.</span> <span class="toc-text">第五步　整合自己的 AI Agent</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BC%81%E6%A5%AD%E5%B0%8E%E5%85%A5-AI-Agent%EF%BC%8C%E5%8D%83%E8%90%AC%E4%B8%8D%E8%A6%81%E4%BB%80%E9%BA%BC%E9%83%BD%E9%9D%A0-Computer-Use"><span class="toc-number">5.</span> <span class="toc-text">企業導入 AI Agent，千萬不要什麼都靠 Computer Use</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC%E4%B8%80%E5%B1%A4-API%EF%BC%8FMCP"><span class="toc-number">5.1.</span> <span class="toc-text">第一層　API／MCP</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC%E4%BA%8C%E5%B1%A4-CLI%EF%BC%8FDOM%EF%BC%8FAccessibility"><span class="toc-number">5.2.</span> <span class="toc-text">第二層　CLI／DOM／Accessibility</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC%E4%B8%89%E5%B1%A4-Visual-Computer-Use"><span class="toc-number">5.3.</span> <span class="toc-text">第三層　Visual Computer Use</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#30-%E5%88%86%E9%90%98%E5%81%9A%E5%87%BA%E4%BE%86%E7%9A%84%E8%BB%9F%E9%AB%94%EF%BC%8C%E6%98%AF-AI-%E5%9E%83%E5%9C%BE%E9%82%84%E6%98%AF-AI-%E9%BB%83%E9%87%91%EF%BC%9F"><span class="toc-number">6.</span> <span class="toc-text">30 分鐘做出來的軟體，是 AI 垃圾還是 AI 黃金？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9C%AA%E4%BE%86%E7%9A%84%E8%BB%9F%E9%AB%94%E5%85%AC%E5%8F%B8%EF%BC%8C%E5%8F%AF%E8%83%BD%E4%B8%8D%E8%83%BD%E5%86%8D%E5%8F%AA%E9%9D%A0%E5%8A%9F%E8%83%BD%E6%94%B6%E8%B2%BB"><span class="toc-number">7.</span> <span class="toc-text">未來的軟體公司，可能不能再只靠功能收費</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%80%8B%E4%BA%BA-AI-%E4%B8%BB%E6%AC%8A%EF%BC%8C%E5%B0%87%E6%88%90%E7%82%BA%E4%B8%8B%E4%B8%80%E5%80%8B%E9%87%8D%E8%A6%81%E8%AD%B0%E9%A1%8C"><span class="toc-number">8.</span> <span class="toc-text">個人 AI 主權，將成為下一個重要議題</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9C%AA%E4%BE%86%E6%9C%80%E6%9C%89%E5%83%B9%E5%80%BC%E7%9A%84%E8%83%BD%E5%8A%9B%EF%BC%8C%E5%8F%AF%E8%83%BD%E6%98%AF%E7%AE%A1%E7%90%86-AI%EF%BC%8C%E8%80%8C%E4%B8%8D%E6%98%AF%E6%93%8D%E4%BD%9C-AI"><span class="toc-number">9.</span> <span class="toc-text">未來最有價值的能力，可能是管理 AI，而不是操作 AI</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%AD%B7%E5%9F%8E%E6%B2%B3%E6%B2%92%E6%9C%89%E6%B6%88%E5%A4%B1%EF%BC%8C%E5%8F%AA%E6%98%AF%E6%8F%9B%E4%BA%86%E4%BD%8D%E7%BD%AE"><span class="toc-number">10.</span> <span class="toc-text">護城河沒有消失，只是換了位置</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%9B%B8%E9%97%9C%E5%B7%A5%E5%85%B7%E8%88%87%E7%A0%94%E7%A9%B6%E8%B3%87%E6%96%99"><span class="toc-number">11.</span> <span class="toc-text">相關工具與研究資料</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B8%B8%E8%A6%8B%E5%95%8F%E7%AD%94-FAQ"><span class="toc-number">12.</span> <span class="toc-text">常見問答 (FAQ)</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Q1%EF%BC%9AFreefall-%E5%92%8C-Opensky-%E8%83%BD%E5%AE%8C%E5%85%A8%E5%8F%96%E4%BB%A3-Skydive-%E5%97%8E%EF%BC%9F"><span class="toc-number">12.1.</span> <span class="toc-text">Q1：Freefall 和 Opensky 能完全取代 Skydive 嗎？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Q2%EF%BC%9A%E7%94%A8-Ollama-%E5%9F%B7%E8%A1%8C%E6%9C%AC%E6%A9%9F%E6%A8%A1%E5%9E%8B%EF%BC%8C%E8%9E%A2%E5%B9%95%E7%95%AB%E9%9D%A2%E5%92%8C%E8%81%B2%E9%9F%B3%E5%B0%B1%E4%B8%80%E5%AE%9A%E7%95%99%E5%9C%A8%E9%9B%BB%E8%85%A6%E4%B8%8A%E5%97%8E%EF%BC%9F"><span class="toc-number">12.2.</span> <span class="toc-text">Q2：用 Ollama 執行本機模型，螢幕畫面和聲音就一定留在電腦上嗎？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Q3%EF%BC%9A%E4%BC%81%E6%A5%AD%E7%9A%84%E8%88%8A%E7%B3%BB%E7%B5%B1%E6%B2%92%E6%9C%89-API%EF%BC%8C%E8%A9%B2%E7%9B%B4%E6%8E%A5%E7%94%A8-AI-%E7%9C%8B%E8%9E%A2%E5%B9%95%E6%93%8D%E4%BD%9C%E5%97%8E%EF%BC%9F"><span class="toc-number">12.3.</span> <span class="toc-text">Q3：企業的舊系統沒有 API，該直接用 AI 看螢幕操作嗎？</span></a></li></ol></li></ol>
+      </div>
+    </div>
+  </div>
+  
+
+  <div class="mb-7 p-7 bg-primary-100 rounded-4">
+    <h3 class="mb-4 text-primary-700">分類</h3>
+    <ul class="list-unstyled mb-0">
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/%E7%94%9F%E6%88%90%E5%BC%8FAI%E6%87%89%E7%94%A8/">
+            生成式AI應用 (58)
+          </a>
+        </li>
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/%E7%B6%B2%E8%B7%AF%E8%A1%8C%E9%8A%B7/">
+            網路行銷 (26)
+          </a>
+        </li>
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/AI%E8%87%AA%E5%8B%95%E5%8C%96/">
+            AI自動化 (85)
+          </a>
+        </li>
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/AEO/">
+            AEO (8)
+          </a>
+        </li>
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/AI%E5%B7%A5%E5%85%B7/">
+            AI工具 (24)
+          </a>
+        </li>
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/%E5%95%86%E6%A5%AD%E7%AD%96%E7%95%A5/">
+            商業策略 (26)
+          </a>
+        </li>
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/Vibe-Coding/">
+            Vibe Coding (2)
+          </a>
+        </li>
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/%E8%BB%9F%E9%AB%94%E9%96%8B%E7%99%BC/">
+            軟體開發 (20)
+          </a>
+        </li>
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/%E5%80%8B%E4%BA%BA%E8%B3%87%E6%96%99%E4%BF%9D%E8%AD%B7/">
+            個人資料保護 (3)
+          </a>
+        </li>
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/SEO/">
+            SEO (3)
+          </a>
+        </li>
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/%E5%89%B5%E6%A5%AD%E6%80%9D%E7%B6%AD/">
+            創業思維 (2)
+          </a>
+        </li>
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/%E6%95%B8%E4%BD%8D%E8%BD%89%E5%9E%8B/">
+            數位轉型 (2)
+          </a>
+        </li>
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/%E5%B0%8F%E8%AA%AA/">
+            小說 (10)
+          </a>
+        </li>
+      
+        <li class="mb-3">
+          <a class="link-primary-600 text-decoration-none" href="/categories/%E8%81%B7%E5%A0%B4%E6%BA%9D%E9%80%9A/">
+            職場溝通 (2)
+          </a>
+        </li>
+      
+    </ul>
+  </div>
+  
+  <div class="mb-7 p-7 bg-primary-100 rounded-4">
+    <h3 class="mb-4 text-primary-700">標籤</h3>
+    <div class="d-flex flex-wrap gap-2">
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/AI%E5%B7%A5%E5%85%B7/">
+          AI工具 (108)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/ChatGPT/">
+          ChatGPT (22)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E5%95%86%E6%A5%AD%E7%AD%96%E7%95%A5/">
+          商業策略 (46)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/AI%E8%87%AA%E5%8B%95%E5%8C%96/">
+          AI自動化 (110)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/AI-Agent/">
+          AI Agent (58)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/SEO/">
+          SEO (13)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/AEO/">
+          AEO (8)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E5%85%A7%E5%AE%B9%E8%A1%8C%E9%8A%B7/">
+          內容行銷 (37)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Cursor/">
+          Cursor (2)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Vibe-Coding/">
+          Vibe Coding (50)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E8%81%B7%E5%A0%B4%E6%BA%9D%E9%80%9A/">
+          職場溝通 (4)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Codex/">
+          Codex (18)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/MCP/">
+          MCP (3)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E5%BD%B1%E9%9F%B3%E8%A1%8C%E9%8A%B7/">
+          影音行銷 (73)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Gemini/">
+          Gemini (12)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/AI-Coding/">
+          AI Coding (2)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Meta-Ads/">
+          Meta Ads (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Higgsfield/">
+          Higgsfield (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/AI%E9%A2%A8%E9%9A%AA%E6%8E%A7%E7%AE%A1/">
+          AI風險控管 (5)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/NotebookLM/">
+          NotebookLM (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/GEO/">
+          GEO (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/AI%E4%B8%BB%E6%AC%8A/">
+          AI主權 (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/AI%E7%B9%AA%E5%9C%96/">
+          AI繪圖 (9)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/n8n/">
+          n8n (29)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/API%E4%B8%B2%E6%8E%A5/">
+          API串接 (13)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E7%A4%BE%E7%BE%A4%E8%A1%8C%E9%8A%B7/">
+          社群行銷 (4)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E8%87%AA%E5%8B%95%E5%8C%96%E8%AC%9B%E5%B8%AB%E6%87%89%E7%94%A8/">
+          自動化講師應用 (6)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E7%A4%BE%E7%BE%A4%E8%87%AA%E5%8B%95%E5%8C%96/">
+          社群自動化 (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Facebook%E6%A9%9F%E5%99%A8%E4%BA%BA/">
+          Facebook機器人 (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/RAG/">
+          RAG (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/VLM/">
+          VLM (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E5%90%91%E9%87%8F%E8%B3%87%E6%96%99%E5%BA%AB/">
+          向量資料庫 (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Cloudflare/">
+          Cloudflare (6)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Claude/">
+          Claude (6)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Claude-API/">
+          Claude API (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/AI%E5%89%B5%E6%A5%AD/">
+          AI創業 (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E5%B7%A5%E4%BD%9C%E6%B5%81/">
+          工作流 (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E4%BA%AB%E5%93%A5%E5%AE%87%E5%AE%99/">
+          享哥宇宙 (10)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E7%A7%91%E5%B9%BB%E5%96%9C%E5%8A%87/">
+          科幻喜劇 (8)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/AI%E6%95%85%E4%BA%8B/">
+          AI故事 (8)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Seedance/">
+          Seedance (2)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E6%8A%80%E8%A1%93%E9%81%B8%E5%9E%8B/">
+          技術選型 (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Electron/">
+          Electron (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Tauri/">
+          Tauri (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E5%A5%87%E5%B9%BB%E5%96%9C%E5%8A%87/">
+          奇幻喜劇 (2)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E5%8F%B0%E7%81%A3%E6%B0%91%E9%96%93%E4%BF%A1%E4%BB%B0/">
+          台灣民間信仰 (2)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Git/">
+          Git (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E7%9F%A5%E8%AD%98%E8%AE%8A%E7%8F%BE/">
+          知識變現 (4)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Google-Colab/">
+          Google Colab (2)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Google/">
+          Google (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Google-Vids/">
+          Google Vids (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/GSAP/">
+          GSAP (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/n8n%E6%96%B0%E6%89%8B%E6%95%99%E5%AD%B8/">
+          n8n新手教學 (11)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Zeabur/">
+          Zeabur (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Remotion/">
+          Remotion (2)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Antigravity/">
+          Antigravity (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E5%89%8D%E7%AB%AF%E6%9E%B6%E6%A7%8B/">
+          前端架構 (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/PWA/">
+          PWA (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E8%B3%87%E6%96%99%E8%99%95%E7%90%86/">
+          資料處理 (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E5%80%8B%E4%BA%BA%E5%93%81%E7%89%8C/">
+          個人品牌 (2)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E7%94%9F%E6%88%90%E5%BC%8FAI/">
+          生成式AI (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Power-Automate/">
+          Power Automate (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/Playwright/">
+          Playwright (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/LINE/">
+          LINE (1)
+        </a>
+      
+        <a class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4 text-decoration-none" href="/tags/%E9%9B%B2%E7%AB%AF%E9%83%A8%E7%BD%B2/">
+          雲端部署 (1)
+        </a>
+      
+    </div>
+  </div>
+
+</div>
+      </div>
+      <article class="article-container col-12 col-lg-8 mt-9 mt-lg-0 mb-0 pt-9 pt-lg-0 text-primary-700" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+        <nav class="mb-3 mb-lg-7" aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            
+              <li class="breadcrumb-item text-primary-500">
+                <a class="text-primary-500 text-decoration-none" href="/tags/AI-Agent/" rel="tag">AI Agent</a>
+
+              </li>
+            
+            <li class="breadcrumb-item text-primary-500 active" aria-current="page">2026/12/18 發佈</li>
+          </ol>
+        </nav>
+        <h1 class="mb-3 mb-lg-4 fs-2 text-center">OpenAI Skydive 一天內出現兩款開源替代品，軟體護城河還剩什麼？</h1>
+        
+          <h4 class="mb-4 mb-lg-9 text-center fw-normal">- 從 Freefall 與 Opensky 看企業如何選擇電腦操作代理 -</h4>
+        
+        <p>OpenAI 在 2026 年 12 月 15 日（臺灣時間）推出新一代電腦操作代理 Skydive，讓 AI 可以即時聽你說話、觀看你的螢幕，甚至直接接手操作電腦。</p>
+<p>不到 24 小時，開源社群就出現了兩款替代方案。根據 <a target="_blank" rel="noopener" href="https://logicfoundry.app/2026/12/16/freefall-and-opensky-follow-skydive-with-two-ways-to-speed-up-voice-controlled-desktops/">Logic Foundry 的報導</a>，兩位開發者分別分享了初版的製作時間。</p>
+<ul>
+<li>Freefall：開發者表示花了 30 分鐘完成初版。</li>
+<li>Opensky：開發者表示花了 90 分鐘完成桌面程式、測試與跨平台安裝版本。</li>
+</ul>
+<p>更有趣的是，Freefall 的開發者甚至利用 Skydive 本身協助研究與開發。</p>
+<p>相當於讓 AI 親手打造自己的競爭對手。</p>
+<p>當然，這並不代表 OpenAI 的核心模型已經被破解，而是開發者利用現有技術，快速重現了相近的產品功能與使用體驗。</p>
+<p>但這件事背後所代表的產業變化，遠比一款新工具更值得關注。</p>
+<h2 id="Skydive-到底厲害在哪裡？"><a href="#Skydive-到底厲害在哪裡？" class="headerlink" title="Skydive 到底厲害在哪裡？"></a>Skydive 到底厲害在哪裡？</h2><p>過去的 Computer Use（電腦操作代理），基本上採用以下工作流程：</p>
+<p>擷取螢幕 → AI 分析 → 決定操作 → 點擊滑鼠 → 再次擷取螢幕。</p>
+<p>每執行一次操作，就可能需要重新進行一次模型推論。</p>
+<p>這也是為什麼我們看著 AI 操作電腦時，常常覺得它動作很慢，明明只是點幾個按鈕，卻要等待好幾秒。</p>
+<p>Skydive 改變了這個模式。</p>
+<p>Skydive 持續接收桌面畫面與語音。比方說，選單剛展開，你就能接著說「選第二個」。畫面串流的幀率和模型每秒能判斷幾次，是兩個不同的數字。</p>
+<p>OpenAI 用同一個模型，比較 Skydive 和既有 ChatGPT 電腦操作功能（Fast 模式）看到新資訊後做出點擊的速度。</p>
+<ul>
+<li>Default 模式的視覺反應速度提升約 17 倍。</li>
+<li>Fastest 模式的視覺反應速度提升約 26 倍。</li>
+</ul>
+<p>另一項 OSWorld 2.1 測試衡量整個任務的完成時間。平均耗時從約 11 分鐘縮短至 2 分鐘。</p>
+<p>Logic Foundry 也引述工程師 Christian Sparks 的測試。雖然桌面串流每秒傳送 30 幀，快速閃過的數字仍有漏讀。在另一項測試裡，從圓點變綠到 Skydive 點下去，花了約 502 毫秒。這測的是視覺反應，和下文從說完指令開始計時的語音測試不能直接比較。</p>
+<p>不過，目前 Skydive 的使用成本仍然不低。</p>
+<p>以發表時每月 100 美元的 Pro 100 方案為例，如果將相關可用額度全部投入 Skydive，Default 模式每週約可使用 5 小時。</p>
+<p>這也讓開源替代方案有了發展空間。</p>
+<h2 id="Freefall：讓每個-AI-Agent-都能擁有操作電腦的能力"><a href="#Freefall：讓每個-AI-Agent-都能擁有操作電腦的能力" class="headerlink" title="Freefall：讓每個 AI Agent 都能擁有操作電腦的能力"></a>Freefall：讓每個 AI Agent 都能擁有操作電腦的能力</h2><p>Freefall 是一款採用 MIT 授權的開源電腦操作代理。</p>
+<p>它最吸引我的地方，不是可以免費下載，而是它試圖將電腦操作能力從單一 AI 平台中解放出來。</p>
+<p>主要特色包括：</p>
+<ul>
+<li>支援不同 AI 模型與服務商。</li>
+<li>可以透過 Ollama 使用本機模型。</li>
+<li>支援語音與視覺操作。</li>
+<li>利用 Accessibility API 進行背景操作。</li>
+<li>在支援的情境下，不需要與使用者搶滑鼠。</li>
+<li>提供 MCP Server，讓其他 AI Agent 呼叫電腦操作能力。</li>
+</ul>
+<p>其中，我最看好的是 MCP Server。</p>
+<p>因為這代表未來我們不一定需要每一款 AI Agent 都自行開發 Computer Use。</p>
+<p>只要透過 MCP，就有機會讓 Claude Code、Codex、Cursor 或其他 Agent 共用同一套電腦操作能力。</p>
+<p>例如：</p>
+<p>你可以讓 AI Agent 協助操作沒有提供 API 的網站、整理桌面檔案、使用傳統企業軟體，甚至協助執行影音製作流程。</p>
+<p>當然，實際支援程度仍取決於軟體介面、系統權限與 MCP 客戶端的相容性。</p>
+<p>但這個發展方向非常值得關注。</p>
+<p>如果 AI 模型是大腦，Computer Use 就是手腳，而 MCP 則是連接大腦與手腳的神經系統。</p>
+<h2 id="Opensky：能用程式碼解決的問題，就不要浪費-AI"><a href="#Opensky：能用程式碼解決的問題，就不要浪費-AI" class="headerlink" title="Opensky：能用程式碼解決的問題，就不要浪費 AI"></a>Opensky：能用程式碼解決的問題，就不要浪費 AI</h2><p>另一款開源替代方案 Opensky，則提供了一個非常值得 AI 開發者學習的設計思維。</p>
+<p>它的核心原則是：</p>
+<p>「能不看畫面的指令，就不要交給視覺模型。」</p>
+<p>假設你對 AI 說：</p>
+<p>「往下捲動。」</p>
+<p>這個指令需要 最強的大模型 思考嗎？</p>
+<p>需要把整個螢幕截圖傳送給 AI 嗎？</p>
+<p>完全不需要。</p>
+<p>只要透過語音辨識取得文字，再呼叫系統內建函式，就可以直接完成操作。</p>
+<p>但如果你說：</p>
+<p>「幫我找到畫面右上角的靜音按鈕。」</p>
+<p>這時候才需要視覺模型理解畫面、辨識元件位置並執行操作。</p>
+<p>Opensky 開發者公布的測試結果相當有趣：</p>
+<p>在開發者的 Mac 上，語音指令結束到頁面實際開始捲動，延遲中位數約為 <strong>266 毫秒</strong>。</p>
+<p>另一項測試要求模型找出畫面上的介面元件，開發者記錄的定位時間如下。</p>
+<ul>
+<li>Qwen3-VL 2B：約 1.14 秒。</li>
+<li>Qwen3-VL 4B：約 2.33 秒。</li>
+<li>Qwen3-VL 8B：約 4.94 秒。</li>
+</ul>
+<p>在七個介面元件的定位測試中，Qwen3-VL 2B 甚至全部正確辨識。</p>
+<p>當然，這只是小規模測試，不能代表所有電腦操作情境，也不能直接與 Skydive 的反應時間比較。</p>
+<p>但它提醒我們一件事：</p>
+<p>模型越大，不一定越適合你的工作。</p>
+<p>真正優秀的 AI Agent，不是每件事情都使用最強的模型，而是知道什麼時候該使用大模型、小模型，甚至完全不需要使用 AI。</p>
+<h2 id="實戰教學：如何開始體驗開源電腦操作代理？"><a href="#實戰教學：如何開始體驗開源電腦操作代理？" class="headerlink" title="實戰教學：如何開始體驗開源電腦操作代理？"></a>實戰教學：如何開始體驗開源電腦操作代理？</h2><p>如果你也想研究這類工具，可以從以下五個步驟開始。</p>
+<h3 id="第一步-選擇適合自己的工具"><a href="#第一步-選擇適合自己的工具" class="headerlink" title="第一步　選擇適合自己的工具"></a>第一步　選擇適合自己的工具</h3><p>如果你想研究 MCP、多 Agent 協作與背景操作，優先研究 Freefall。</p>
+<p>如果你想研究跨平台桌面控制、語音指令與本機模型，則可以研究 Opensky。</p>
+<p>兩款工具的 GitHub 網址，我放在文章最後。</p>
+<h3 id="第二步-準備-AI-模型"><a href="#第二步-準備-AI-模型" class="headerlink" title="第二步　準備 AI 模型"></a>第二步　準備 AI 模型</h3><p>你可以依照專案目前支援的方式，選擇雲端模型或透過 Ollama 使用本機模型。</p>
+<p>如果是 Apple Silicon Mac，可以先嘗試 Qwen3-VL 2B 等小型視覺模型。</p>
+<p>安裝 Ollama 後，可透過終端機下載並啟動模型。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">ollama pull qwen3-vl:2b</span><br><span class="line">ollama run qwen3-vl:2b</span><br></pre></td></tr></table></figure>
+
+<p>確認模型可以正常執行後，再依照 Freefall 或 Opensky 的官方文件設定模型連線。</p>
+<p>不需要一開始就追求最大、最貴的模型。</p>
+<h3 id="第三步-設定系統操作權限"><a href="#第三步-設定系統操作權限" class="headerlink" title="第三步　設定系統操作權限"></a>第三步　設定系統操作權限</h3><p>以 macOS 為例，這類工具通常需要依照功能開啟相關權限：</p>
+<ul>
+<li>輔助使用。</li>
+<li>螢幕錄製。</li>
+<li>麥克風。</li>
+<li>必要的自動化權限。</li>
+</ul>
+<p>建議先使用測試環境，確認工具實際會存取哪些資訊，再決定是否用於正式工作。</p>
+<h3 id="第四步-從簡單任務開始測試"><a href="#第四步-從簡單任務開始測試" class="headerlink" title="第四步　從簡單任務開始測試"></a>第四步　從簡單任務開始測試</h3><p>不要一開始就要求 AI 自動管理整間公司。</p>
+<p>可以先測試以下任務：</p>
+<ul>
+<li>開啟瀏覽器並搜尋指定資料。</li>
+<li>切換應用程式與視窗。</li>
+<li>找到畫面中的指定按鈕。</li>
+<li>將下載的檔案分類整理。</li>
+<li>操作測試網站中的表單。</li>
+<li>開啟指定軟體並完成簡單操作。</li>
+</ul>
+<p>除了觀察速度，也要記錄成功率、錯誤率、模型成本，以及需要人工介入的次數。</p>
+<p>能夠成功一次叫做展示，能夠穩定成功一百次，才有機會成為真正的工作流程。</p>
+<h3 id="第五步-整合自己的-AI-Agent"><a href="#第五步-整合自己的-AI-Agent" class="headerlink" title="第五步　整合自己的 AI Agent"></a>第五步　整合自己的 AI Agent</h3><p>進階使用者可以研究 Freefall 提供的 MCP Server，嘗試將電腦操作能力整合至現有的 AI Agent。</p>
+<p>例如：</p>
+<p>LINE 接收任務 → Orca Bots 分派工作 → Claude Code 或 Codex 規劃任務 → 透過 MCP 呼叫電腦操作工具 → 執行工作 → 驗收成果並回傳 LINE</p>
+<p>這是一個值得實驗的整合架構，並非已經完成相容性驗證的一鍵安裝方案。</p>
+<p>如果這套架構能夠穩定運作，你就不再只是使用一個 AI 聊天機器人，而是在建立自己的數位員工系統。</p>
+<h2 id="企業導入-AI-Agent，千萬不要什麼都靠-Computer-Use"><a href="#企業導入-AI-Agent，千萬不要什麼都靠-Computer-Use" class="headerlink" title="企業導入 AI Agent，千萬不要什麼都靠 Computer Use"></a>企業導入 AI Agent，千萬不要什麼都靠 Computer Use</h2><p>雖然 Computer Use 越來越強，但我並不建議企業所有自動化工作都透過 AI 看螢幕、點滑鼠來完成。</p>
+<p>我認為比較理想的企業 AI Agent 架構，應該分成三層。</p>
+<h3 id="第一層-API／MCP"><a href="#第一層-API／MCP" class="headerlink" title="第一層　API／MCP"></a>第一層　API／MCP</h3><p>能夠直接操作資料與服務，就優先使用 API 或提供相關能力的 MCP 工具。</p>
+<h3 id="第二層-CLI／DOM／Accessibility"><a href="#第二層-CLI／DOM／Accessibility" class="headerlink" title="第二層　CLI／DOM／Accessibility"></a>第二層　CLI／DOM／Accessibility</h3><p>沒有適合的 API，就透過程式碼、網頁結構或作業系統提供的介面執行。</p>
+<h3 id="第三層-Visual-Computer-Use"><a href="#第三層-Visual-Computer-Use" class="headerlink" title="第三層　Visual Computer Use"></a>第三層　Visual Computer Use</h3><p>當前面的方法都不可行時，才讓 AI 像人類一樣觀看螢幕、操作滑鼠與鍵盤。</p>
+<p>舉例來說，公司有一套使用了 15 年的 ERP 系統，沒有 API，也沒有完整的技術文件。</p>
+<p>過去想要自動化，可能需要花費大量時間撰寫 RPA 腳本。</p>
+<p>假設要把訂單輸入 ERP，我會先拿三筆測試資料試跑，一筆正常、一筆缺客戶編號、一筆訂單號碼重複。第一筆要能存檔並回讀核對，第二筆要停下來請人補資料，第三筆要能找到原單，避免重複建單。</p>
+<p>客戶願意付費的理由，往往就藏在後面兩筆。</p>
+<p>可以先讓 AI 理解人類的操作流程，再將其中穩定、重複的部分轉化成程式碼或 Skill。</p>
+<p>如此一來，就有機會同時兼顧執行效率、成本與穩定性。</p>
+<p>AI 自動化的最高境界，不是讓 AI 做所有事情，而是讓每一件事情都交給最適合的方法處理。</p>
+<h2 id="30-分鐘做出來的軟體，是-AI-垃圾還是-AI-黃金？"><a href="#30-分鐘做出來的軟體，是-AI-垃圾還是-AI-黃金？" class="headerlink" title="30 分鐘做出來的軟體，是 AI 垃圾還是 AI 黃金？"></a>30 分鐘做出來的軟體，是 AI 垃圾還是 AI 黃金？</h2><p>這也讓我想到，我在課堂上經常討論的一個問題：</p>
+<p>AI 產出的東西，到底是 AI 垃圾，還是 AI 黃金？</p>
+<p>Freefall 的開發者表示花了 30 分鐘完成初版，Opensky 則花了 90 分鐘。</p>
+<p>這在過去幾乎是難以想像的開發速度。</p>
+<p>但我們不能因為開發速度快，就認為這些產品沒有價值；也不能因為 GitHub 上有大量星標，就認為它們已經具備商業級產品的品質。</p>
+<p>真正的判斷標準應該是：</p>
+<ul>
+<li>能不能解決真實問題？</li>
+<li>能不能穩定執行？</li>
+<li>能不能持續維護？</li>
+<li>能不能控制成本？</li>
+<li>能不能創造商業價值？</li>
+</ul>
+<p>30 分鐘可以做出 MVP，但不代表 30 分鐘就能完成資安、權限管理、錯誤處理、跨平台相容性與長期維護。</p>
+<p>AI 降低的是實現想法的成本，而不是產品需要承擔的責任。</p>
+<p><strong>AI 讓建立軟體變得廉價，但讓軟體值得信任，依然昂貴。</strong></p>
+<h2 id="未來的軟體公司，可能不能再只靠功能收費"><a href="#未來的軟體公司，可能不能再只靠功能收費" class="headerlink" title="未來的軟體公司，可能不能再只靠功能收費"></a>未來的軟體公司，可能不能再只靠功能收費</h2><p>有人看到 Skydive 不到一天就出現開源替代品，直接宣告：</p>
+<p>「軟體已經死了，沒有任何護城河了。」</p>
+<p>我不完全認同。</p>
+<p>真正受到挑戰的，是那些只依靠功能差異與開發門檻建立起來的商業模式。</p>
+<p>尤其是將現有 AI API 包裝成漂亮介面，卻沒有獨特資料、產業知識、客戶關係與完整工作流的產品。</p>
+<p>當競爭對手可以在一天內做出相近的功能，你還能提供什麼價值？</p>
+<p>未來真正的軟體護城河，可能來自：</p>
+<ul>
+<li>獨特的資料資產。</li>
+<li>深度的產業知識。</li>
+<li>成熟且穩定的工作流程。</li>
+<li>客戶信任與服務體系。</li>
+<li>持續迭代的產品能力。</li>
+<li>難以複製的底層技術。</li>
+<li>可以被量化的商業成果。</li>
+</ul>
+<p>就像 Freefall 和 Opensky 可以快速重現 Skydive 的部分功能，但 OpenAI 底層的即時多模態模型、低延遲推論與整體系統整合能力，仍然不是一天就能完整複製的。</p>
+<p>以前軟體公司賣的是功能，未來軟體公司必須賣成果。</p>
+<h2 id="個人-AI-主權，將成為下一個重要議題"><a href="#個人-AI-主權，將成為下一個重要議題" class="headerlink" title="個人 AI 主權，將成為下一個重要議題"></a>個人 AI 主權，將成為下一個重要議題</h2><p>最近我一直在思考，當 AI Agent 越來越多，我們到底應該把自己的工作流程建立在哪裡？</p>
+<p>今天使用 OpenAI，明天使用 Claude，後天可能又出現更強的 AI Agent。</p>
+<p>如果每換一款工具，就要重新建立記憶、重新設定工作流程、重新整合所有服務，那麼我們其實只是從一個平台搬到另一個平台。</p>
+<p>因此，我認為可以用以下五個縮寫，提醒自己盤點哪些選擇權握在手上。這是我在本文採用的用法。</p>
+<ul>
+<li>BYOK：自己選擇 API Key。</li>
+<li>BYOM：自己選擇 AI 模型。</li>
+<li>BYOD：自己掌握資料。</li>
+<li>BYOA：自己選擇 AI Agent。</li>
+<li>BYOC：自己掌握運算環境。</li>
+</ul>
+<p>把自己的資料、知識庫、工作流程、Skills 與操作能力，建立成可以跨平台移轉的資產。</p>
+<p>模型可以更換，Agent 可以更換，但累積下來的能力不應該跟著消失。</p>
+<p>Freefall 和 Opensky 的價值，也正在於它們提供了另一種可能性。</p>
+<p>當然，開源不代表完全免費，也不代表資料一定留在本機。如果使用雲端模型，仍然需要確認資料傳輸與服務商的使用政策。</p>
+<p>真正的 AI 主權，不是堅持所有東西都在本機執行，而是你有權決定自己的資料、模型與工作流程應該如何被使用。</p>
+<h2 id="未來最有價值的能力，可能是管理-AI，而不是操作-AI"><a href="#未來最有價值的能力，可能是管理-AI，而不是操作-AI" class="headerlink" title="未來最有價值的能力，可能是管理 AI，而不是操作 AI"></a>未來最有價值的能力，可能是管理 AI，而不是操作 AI</h2><p>當 AI 可以寫程式、操作電腦、生成圖片、製作影片、整理資料，甚至協調其他 AI Agent 工作時，人類的角色也會逐漸改變。</p>
+<p>過去，我們學習如何操作軟體。</p>
+<p>現在，我們學習如何使用 AI。</p>
+<p>未來，我們更需要學習如何管理一群 AI。</p>
+<ul>
+<li>你能不能定義目標？</li>
+<li>你能不能拆解任務？</li>
+<li>你能不能設計工作流程？</li>
+<li>你能不能驗收成果？</li>
+<li>你能不能控制成本？</li>
+<li>你能不能找到真正值得解決的問題？</li>
+</ul>
+<p>這些能力，其實就是企業經營與管理能力。</p>
+<p>當一個人可以同時管理十個、二十個，甚至上百個 AI Agent 時，一人企業的瓶頸就不再只是人力，而是管理能力與商業判斷。</p>
+<p>這也是為什麼，我認為未來的 AI 教育不能只教工具、提示詞與軟體操作，更應該教工作流設計、任務管理、品質驗收與商業應用。</p>
+<h2 id="護城河沒有消失，只是換了位置"><a href="#護城河沒有消失，只是換了位置" class="headerlink" title="護城河沒有消失，只是換了位置"></a>護城河沒有消失，只是換了位置</h2><p>Skydive 推出不到一天，就出現兩款開源替代品。</p>
+<p>這不是軟體產業的終點，而是軟體產業價值重組的開始。</p>
+<p>當人人都能快速開發軟體，擁有軟體就不再是競爭優勢。</p>
+<p>當人人都能使用 AI，會使用 AI 就不再是競爭優勢。</p>
+<p>當人人都能建立 AI Agent，真正的競爭力就會變成如何組織這些 Agent，讓它們持續創造價值。</p>
+<p>過去的護城河，是別人做不出你的產品。</p>
+<p>未來的護城河，是別人即使做出了跟你一樣的產品，也無法取代你所創造的價值。</p>
+<p><strong>AI 時代最稀缺的，可能不再是執行工作的人，而是知道哪些工作值得執行的人。</strong></p>
+<h2 id="相關工具與研究資料"><a href="#相關工具與研究資料" class="headerlink" title="相關工具與研究資料"></a>相關工具與研究資料</h2><ul>
+<li><p><a target="_blank" rel="noopener" href="https://openai.com/index/meet-skydive/">OpenAI Skydive 官方介紹</a></p>
+</li>
+<li><p><a target="_blank" rel="noopener" href="https://github.com/walidboulanouar/freefall">Freefall 開源專案</a></p>
+</li>
+<li><p><a target="_blank" rel="noopener" href="https://freefall.run/">Freefall 官方網站</a></p>
+</li>
+<li><p><a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky">Opensky 開源專案</a></p>
+</li>
+<li><p><a target="_blank" rel="noopener" href="https://saadkamal.github.io/opensky/inside-opensky/">Opensky 技術架構解析</a></p>
+</li>
+<li><p><a target="_blank" rel="noopener" href="https://ollama.com/">Ollama</a></p>
+</li>
+</ul>
+<p>研究說明：本文依據官方公告、開源專案說明、開發者公開測試及相關報導整理。開發工時為開發者自述，效能數字來自不同測試環境，尚未進行三款工具的同環境實測。文中的企業整合架構與產業發展方向，為個人分析與應用構想。</p>
+<h2 id="常見問答-FAQ"><a href="#常見問答-FAQ" class="headerlink" title="常見問答 (FAQ)"></a>常見問答 (FAQ)</h2><h3 id="Q1：Freefall-和-Opensky-能完全取代-Skydive-嗎？"><a href="#Q1：Freefall-和-Opensky-能完全取代-Skydive-嗎？" class="headerlink" title="Q1：Freefall 和 Opensky 能完全取代 Skydive 嗎？"></a>Q1：Freefall 和 Opensky 能完全取代 Skydive 嗎？</h3><p>兩者能重現部分語音與桌面操作體驗。要判斷能否替代，請用相同的應用程式和任務，比較完成率、耗時、費用及人工接手次數。單次點擊速度無法代表整套流程的表現。</p>
+<h3 id="Q2：用-Ollama-執行本機模型，螢幕畫面和聲音就一定留在電腦上嗎？"><a href="#Q2：用-Ollama-執行本機模型，螢幕畫面和聲音就一定留在電腦上嗎？" class="headerlink" title="Q2：用 Ollama 執行本機模型，螢幕畫面和聲音就一定留在電腦上嗎？"></a>Q2：用 Ollama 執行本機模型，螢幕畫面和聲音就一定留在電腦上嗎？</h3><p>本機模型只決定該次模型推論在哪裡執行。語音辨識、畫面分析與其他工具可能各自連到不同服務。測試前應逐項確認服務設定與資料流向。</p>
+<h3 id="Q3：企業的舊系統沒有-API，該直接用-AI-看螢幕操作嗎？"><a href="#Q3：企業的舊系統沒有-API，該直接用-AI-看螢幕操作嗎？" class="headerlink" title="Q3：企業的舊系統沒有 API，該直接用 AI 看螢幕操作嗎？"></a>Q3：企業的舊系統沒有 API，該直接用 AI 看螢幕操作嗎？</h3><p>先檢查是否有匯入功能、命令列、網頁結構或輔助使用介面可用。只有畫面可操作的步驟，再交給視覺模型。涉及寫入資料時，還要測試缺漏、重複送單及失敗後重試的處理方式。</p>
+
+
+        
+      </article>
+    </div>
+  </section>
+
+  <section class="container px-6 px-lg-0 pt-7 pb-7 pb-lg-9 mt-lg-7 mb-7 mb-lg-9 border-top border-primary-400">
+    <h3 class="mb-7 text-center text-lg-start text-primary-700">相關文章</h3>
+    <div class="row row-gap-5">
+      
+
+      
+        
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card border-0">
+              <img src="/images/cover273.webp" class="img-fluid card-img-top rounded-3" alt="我不再尋找最強 AI 影片平台，而是打造自己的 AI 劇組">
+              <div class="card-body">
+                <h5 class="card-title mb-3 text-primary-700">我不再尋找最強 AI 影片平台，而是打造自己的 AI 劇組</h5>
+                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">AI工具</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">AI Agent</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">影音行銷</span>
+                  
+                  <p class="card-text fs-6 text-primary-600"><small class="text-body-secondary">2026/12/16</small></p>
+                </div>
+                <a class="stretched-link" href="/posts/ai-video-production-team/"></a>
+              </div>
+            </div>
+          </div>
+        
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card border-0">
+              <img src="/images/cover272.webp" class="img-fluid card-img-top rounded-3" alt="AI 時代，你真的還需要花錢找老師嗎？從知識付費走向能力交付！">
+              <div class="card-body">
+                <h5 class="card-title mb-3 text-primary-700">AI 時代，你真的還需要花錢找老師嗎？從知識付費走向能力交付！</h5>
+                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">AI工具</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">商業策略</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">內容行銷</span>
+                  
+                  <p class="card-text fs-6 text-primary-600"><small class="text-body-secondary">2026/12/15</small></p>
+                </div>
+                <a class="stretched-link" href="/posts/ai-self-learning-vs-teachers/"></a>
+              </div>
+            </div>
+          </div>
+        
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card border-0">
+              <img src="/images/cover269.webp" class="img-fluid card-img-top rounded-3" alt="中華汽車退訂千萬 CRM！AI 時代，企業為什麼還要花錢買不適合自己的系統？">
+              <div class="card-body">
+                <h5 class="card-title mb-3 text-primary-700">中華汽車退訂千萬 CRM！AI 時代，企業為什麼還要花錢買不適合自己的系統？</h5>
+                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">商業策略</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">AI Agent</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">Vibe Coding</span>
+                  
+                  <p class="card-text fs-6 text-primary-600"><small class="text-body-secondary">2026/12/09</small></p>
+                </div>
+                <a class="stretched-link" href="/posts/china-motor-ai-crm/"></a>
+              </div>
+            </div>
+          </div>
+        
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card border-0">
+              <img src="/images/cover268.webp" class="img-fluid card-img-top rounded-3" alt="HappyWan 一次生成 45 秒，2027 年台灣有哪些 AI 商業影像商機？">
+              <div class="card-body">
+                <h5 class="card-title mb-3 text-primary-700">HappyWan 一次生成 45 秒，2027 年台灣有哪些 AI 商業影像商機？</h5>
+                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">商業策略</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">AI自動化</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">影音行銷</span>
+                  
+                  <p class="card-text fs-6 text-primary-600"><small class="text-body-secondary">2026/12/09</small></p>
+                </div>
+                <a class="stretched-link" href="/posts/taiwan-ai-video-business/"></a>
+              </div>
+            </div>
+          </div>
+        
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card border-0">
+              <img src="/images/cover267.webp" class="img-fluid card-img-top rounded-3" alt="HappyWan 一次能生成 45 秒？從 Wan 3.0 看 AI 短影音如何走向導演工程">
+              <div class="card-body">
+                <h5 class="card-title mb-3 text-primary-700">HappyWan 一次能生成 45 秒？從 Wan 3.0 看 AI 短影音如何走向導演工程</h5>
+                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">AI工具</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">AI自動化</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">影音行銷</span>
+                  
+                  <p class="card-text fs-6 text-primary-600"><small class="text-body-secondary">2026/12/07</small></p>
+                </div>
+                <a class="stretched-link" href="/posts/happywan-ai-video/"></a>
+              </div>
+            </div>
+          </div>
+        
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card border-0">
+              <img src="/images/cover266.webp" class="img-fluid card-img-top rounded-3" alt="你沒辦法禁止數學，但你可以壟斷算力！AI 時代真正的戰爭，可能不是美國與中國">
+              <div class="card-body">
+                <h5 class="card-title mb-3 text-primary-700">你沒辦法禁止數學，但你可以壟斷算力！AI 時代真正的戰爭，可能不是美國與中國</h5>
+                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">商業策略</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">AI Agent</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">AI主權</span>
+                  
+                  <p class="card-text fs-6 text-primary-600"><small class="text-body-secondary">2026/12/06</small></p>
+                </div>
+                <a class="stretched-link" href="/posts/ai-sovereignty-and-compute/"></a>
+              </div>
+            </div>
+          </div>
+        
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card border-0">
+              <img src="/images/cover265.webp" class="img-fluid card-img-top rounded-3" alt="Google AI Pro 每月 200 個 Colab 運算單元怎麼用？用 ComfyUI × AI Agent 打造一人影音工廠">
+              <div class="card-body">
+                <h5 class="card-title mb-3 text-primary-700">Google AI Pro 每月 200 個 Colab 運算單元怎麼用？用 ComfyUI × AI Agent 打造一人影音工廠</h5>
+                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">AI自動化</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">影音行銷</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">Google Colab</span>
+                  
+                  <p class="card-text fs-6 text-primary-600"><small class="text-body-secondary">2026/12/04</small></p>
+                </div>
+                <a class="stretched-link" href="/posts/google-ai-pro-colab-comfyui/"></a>
+              </div>
+            </div>
+          </div>
+        
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card border-0">
+              <img src="/images/cover264.webp" class="img-fluid card-img-top rounded-3" alt="AI 短劇大洗牌：當人人都能量產影片，原創 IP 為什麼更值錢？">
+              <div class="card-body">
+                <h5 class="card-title mb-3 text-primary-700">AI 短劇大洗牌：當人人都能量產影片，原創 IP 為什麼更值錢？</h5>
+                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">商業策略</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">AI自動化</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">影音行銷</span>
+                  
+                  <p class="card-text fs-6 text-primary-600"><small class="text-body-secondary">2026/12/04</small></p>
+                </div>
+                <a class="stretched-link" href="/posts/ai-short-drama-original-ip/"></a>
+              </div>
+            </div>
+          </div>
+        
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card border-0">
+              <img src="/images/cover263.webp" class="img-fluid card-img-top rounded-3" alt="後 AI 時代，還能靠本事吃飯嗎？從《黑神話：悟空》製作人馮驥的長文，看智力資本化與普通人的生存策略">
+              <div class="card-body">
+                <h5 class="card-title mb-3 text-primary-700">後 AI 時代，還能靠本事吃飯嗎？從《黑神話：悟空》製作人馮驥的長文，看智力資本化與普通人的生存策略</h5>
+                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">商業策略</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">AI Agent</span>
+                  
+                    <span class="badge fs-6 lh-base fw-normal text-primary-700 bg-primary-200 rounded-4">生成式AI</span>
+                  
+                  <p class="card-text fs-6 text-primary-600"><small class="text-body-secondary">2026/11/30</small></p>
+                </div>
+                <a class="stretched-link" href="/posts/post-ai-intelligence-as-capital/"></a>
+              </div>
+            </div>
+          </div>
+        
+      
+    </div>
+
+  </section>
+</main>
+
+
+  
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div class="site-footer__identity">
+        <a class="site-brand site-brand--inverse mb-4" href="/" aria-label="回到徐享 AI 工作流顧問首頁">
+          <img class="site-brand__logo" src="/images/site-v1/brand-lockup-v2.svg" width="420" height="80" alt="徐享 AI WORKFLOW STUDIO">
+        </a>
+        <p class="mb-0">把目前卡住的流程帶來，從問題盤點開始，一起整理成能執行的下一步。</p>
+      </div>
+      <div class="site-footer__action">
+        <p class="site-footer__kicker mb-3">START WITH THE PROBLEM</p>
+        <h2 class="mb-4">準備好把流程整理好了嗎？</h2>
+        <a class="site-button site-button--signal" href="https://lin.ee/epeTR8o" target="_blank" rel="noopener noreferrer" data-track-event="contact_cta_click" data-track-method="line" data-track-placement="footer">
+          LINE 先聊聊
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span>
+        </a>
+      </div>
+    </div>
+    <div class="site-footer__meta">
+      <address>
+        <strong>徐享 | AI 應用規劃師</strong>
+        <span>Email：<a href="mailto:seanhsu1313@gmail.com" data-track-event="contact_cta_click" data-track-method="email" data-track-placement="footer">seanhsu1313@gmail.com</a></span>
+        <span>新北市中和捷運站步行五分鐘</span>
+      </address>
+      <div class="site-footer__socials" aria-label="社群連結">
+        <a href="https://www.instagram.com/skypassion2013/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.facebook.com/HsiangPMKT?locale=zh_TW" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a href="https://www.youtube.com/channel/UC8f4hKwj7P4ca_lcaDFoxiQ" target="_blank" rel="noopener noreferrer">YouTube</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+  
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.js" integrity="sha256-mF8SJMDu7JnTZ6nbNeWORLIefrnORYMbFbTBCOQf2X8=" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  
+<script src="/js/swiper.js"></script>
+
+  
+<script src="/js/site-v1.js"></script>
+
+  
+<script src="/js/conversion-tracking.js"></script>
+
+  <script
+    src="/avatar/embed.js"
+    data-widget="/avatar/widget.html"
+    data-open="false">
+  </script>
+</body>
+</html>
