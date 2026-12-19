@@ -12,9 +12,9 @@
   </url>
   
   <url>
-    <loc>https://blog.es2idea.com/posts/skydive-open-source-alternatives/</loc>
+    <loc>https://blog.es2idea.com/posts/ai-digital-products/</loc>
     
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-20</lastmod>
     
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -35,14 +35,14 @@
   </url>
   
   <url>
-    <loc>https://blog.es2idea.com/works/</loc>
+    <loc>https://blog.es2idea.com/service/</loc>
     
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   
   <url>
-    <loc>https://blog.es2idea.com/service/</loc>
+    <loc>https://blog.es2idea.com/works/</loc>
     
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -64,6 +64,15 @@
   
   <url>
     <loc>https://blog.es2idea.com/ai-agent/</loc>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blog.es2idea.com/posts/skydive-open-source-alternatives/</loc>
+    
+    <lastmod>2026-12-18</lastmod>
     
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -2561,12 +2570,6 @@
   </url>
   
   <url>
-    <loc>https://blog.es2idea.com/tags/%E8%81%B7%E5%A0%B4%E6%BA%9D%E9%80%9A/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>https://blog.es2idea.com/tags/Codex/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -2574,6 +2577,12 @@
   
   <url>
     <loc>https://blog.es2idea.com/tags/MCP/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://blog.es2idea.com/tags/%E8%81%B7%E5%A0%B4%E6%BA%9D%E9%80%9A/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
@@ -2693,13 +2702,13 @@
   </url>
   
   <url>
-    <loc>https://blog.es2idea.com/tags/Cloudflare/</loc>
+    <loc>https://blog.es2idea.com/tags/Claude/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://blog.es2idea.com/tags/Claude/</loc>
+    <loc>https://blog.es2idea.com/tags/Cloudflare/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
@@ -2765,6 +2774,12 @@
   </url>
   
   <url>
+    <loc>https://blog.es2idea.com/tags/Git/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
     <loc>https://blog.es2idea.com/tags/%E5%A5%87%E5%B9%BB%E5%96%9C%E5%8A%87/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -2777,25 +2792,19 @@
   </url>
   
   <url>
-    <loc>https://blog.es2idea.com/tags/Git/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>https://blog.es2idea.com/tags/%E7%9F%A5%E8%AD%98%E8%AE%8A%E7%8F%BE/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://blog.es2idea.com/tags/Google-Colab/</loc>
+    <loc>https://blog.es2idea.com/tags/Google/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://blog.es2idea.com/tags/Google/</loc>
+    <loc>https://blog.es2idea.com/tags/Google-Colab/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
@@ -2879,13 +2888,13 @@
   </url>
   
   <url>
-    <loc>https://blog.es2idea.com/tags/LINE/</loc>
+    <loc>https://blog.es2idea.com/tags/%E9%9B%B2%E7%AB%AF%E9%83%A8%E7%BD%B2/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://blog.es2idea.com/tags/%E9%9B%B2%E7%AB%AF%E9%83%A8%E7%BD%B2/</loc>
+    <loc>https://blog.es2idea.com/tags/LINE/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
