@@ -36,6 +36,18 @@
 
 ## 最新文章
 
+- 投資分析師也快沒工作了？Anthropic Financial Services 開源的不是 AI 工具，而是金融業的工作方法！
+  網址：https://blog.es2idea.com/posts/anthropic-financial-services-ai-agents/
+  日期：2026-12-22
+  摘要：Anthropic Financial Services 公開 10 種金融 AI Agent 模板，從財報分析到月底結帳都能協作。當初階工作交給 AI，企業要怎麼培養下一代分析師？從權限、人工審核到 Skills，看看台灣中小企業能學到什麼。
+  主題：商業策略、AI自動化
+
+- 免費公開 126 個 AI 影音提示詞！別只會複製 Prompt，教你建立自己的 AI 導演知識庫
+  網址：https://blog.es2idea.com/posts/ai-director-skill-guide/
+  日期：2026-12-22
+  摘要：Muse AI Generator 免費公開 126 個 AI 影音提示詞。我用一支 15 秒的臺北雨夜短片，示範怎麼拆解運鏡、表演與聲音，再用 Codex 把 GitHub 資料集整理成自己的 AI 導演知識庫，附完整任務提示詞與生成成本試算。
+  主題：AI自動化、Codex、影音行銷
+
 - 當每個人都能擁有一支 AI 團隊，你有能力當主管了嗎？
   網址：https://blog.es2idea.com/posts/ai-team-leadership/
   日期：2026-12-22
@@ -46,7 +58,7 @@
   網址：https://blog.es2idea.com/posts/ai-digital-products/
   日期：2026-12-20
   摘要：接案時反覆遇到的問題，能變成什麼 AI 數位商品？我用 AI 影片製作經驗拆解技能包、工作流與會員訂閱，比較六個海外平台的上架條件，列出 2027 年值得測試的十大商品方向與售價。
-  主題：商業策略、內容行銷、AI自動化
+  主題：商業策略、AI自動化、內容行銷
 
 - OpenAI Skydive 一天內出現兩款開源替代品，軟體護城河還剩什麼？
   網址：https://blog.es2idea.com/posts/skydive-open-source-alternatives/
@@ -95,18 +107,6 @@
   日期：2026-12-09
   摘要：HappyWan 最長可生成 45 秒影片，這對台灣的中小企業和影像創作者有什麼影響？從八個潛在市場、API 成本與品牌內容月費試算，談一人公司如何結合企業培訓、商業製片和自有角色 IP，建立可持續的影像生意。
   主題：商業策略、AI自動化、影音行銷
-
-- HappyWan 一次能生成 45 秒？從 Wan 3.0 看 AI 短影音如何走向導演工程
-  網址：https://blog.es2idea.com/posts/happywan-ai-video/
-  日期：2026-12-07
-  摘要：Wan 3.0 已能單次生成最長 30 秒，HappyWan 的第三方預覽則把上限推到 45 秒。從 Black Falcon 盲測消息出發，聊聊 AI 網紅、電商短影音與短劇的製作流程，為什麼角色一致性、局部修改和重做成本，比生成秒數更值得關心。
-  主題：AI工具、AI自動化、影音行銷
-
-- 你沒辦法禁止數學，但你可以壟斷算力！AI 時代真正的戰爭，可能不是美國與中國
-  網址：https://blog.es2idea.com/posts/ai-sovereignty-and-compute/
-  日期：2026-12-06
-  摘要：從美國眾議員馬西的「你沒辦法禁止數學」談起，看 AI 晶片與遠端算力管制、開放權重模型及免費 AI 背後的商業模式。當工具、資料和工作流程都放在雲端，個人與企業如何保有選擇權？
-  主題：商業策略、AI Agent、AI主權
 
 ## 語言
 - zh-TW
