@@ -36,6 +36,12 @@
 
 ## 最新文章
 
+- 我生的 AI，是黃金還是垃圾？
+  網址：https://blog.es2idea.com/posts/ai-gold-or-trash/
+  日期：2026-12-22
+  摘要：AI 幫你省了兩小時，卻得花三小時修改，算不算提升生產力？享哥從 AI 短劇、互動遊戲與企業估價單辨識談起，分享需求、品質、差異、效益與資產五大指標，帶你為自己的 AI 產出打分數。
+  主題：AI工具、內容行銷、Vibe Coding
+
 - 投資分析師也快沒工作了？Anthropic Financial Services 開源的不是 AI 工具，而是金融業的工作方法！
   網址：https://blog.es2idea.com/posts/anthropic-financial-services-ai-agents/
   日期：2026-12-22
@@ -101,12 +107,6 @@
   日期：2026-12-09
   摘要：中華汽車退訂年費約新臺幣 1,000 萬元的 CRM，由 5 名團隊成員搭配 12 個 AI Agent，約 10 週完成替代系統。從規格驅動開發、售後服務到總持有成本，拆解企業何時適合買套裝軟體、混合導入，或自行開發。
   主題：商業策略、AI Agent、Vibe Coding
-
-- HappyWan 一次生成 45 秒，2027 年台灣有哪些 AI 商業影像商機？
-  網址：https://blog.es2idea.com/posts/taiwan-ai-video-business/
-  日期：2026-12-09
-  摘要：HappyWan 最長可生成 45 秒影片，這對台灣的中小企業和影像創作者有什麼影響？從八個潛在市場、API 成本與品牌內容月費試算，談一人公司如何結合企業培訓、商業製片和自有角色 IP，建立可持續的影像生意。
-  主題：商業策略、AI自動化、影音行銷
 
 ## 語言
 - zh-TW
