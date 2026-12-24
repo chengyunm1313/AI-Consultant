@@ -12,9 +12,9 @@
   </url>
   
   <url>
-    <loc>https://blog.es2idea.com/posts/ai-music-business-models/</loc>
+    <loc>https://blog.es2idea.com/posts/ai-short-drama-ip-monetization/</loc>
     
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -35,6 +35,13 @@
   </url>
   
   <url>
+    <loc>https://blog.es2idea.com/service/</loc>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://blog.es2idea.com/works/</loc>
     
     <changefreq>monthly</changefreq>
@@ -42,7 +49,7 @@
   </url>
   
   <url>
-    <loc>https://blog.es2idea.com/service/</loc>
+    <loc>https://blog.es2idea.com/ai-agent/</loc>
     
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -63,7 +70,9 @@
   </url>
   
   <url>
-    <loc>https://blog.es2idea.com/ai-agent/</loc>
+    <loc>https://blog.es2idea.com/posts/ai-music-business-models/</loc>
+    
+    <lastmod>2026-12-23</lastmod>
     
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -2636,25 +2645,25 @@
   </url>
   
   <url>
-    <loc>https://blog.es2idea.com/tags/%E5%BD%B1%E9%9F%B3%E8%A1%8C%E9%8A%B7/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>https://blog.es2idea.com/tags/%E8%81%B7%E5%A0%B4%E6%BA%9D%E9%80%9A/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://blog.es2idea.com/tags/AI-Coding/</loc>
+    <loc>https://blog.es2idea.com/tags/%E5%BD%B1%E9%9F%B3%E8%A1%8C%E9%8A%B7/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
     <loc>https://blog.es2idea.com/tags/Gemini/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://blog.es2idea.com/tags/AI-Coding/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
@@ -2979,13 +2988,13 @@
   </url>
   
   <url>
-    <loc>https://blog.es2idea.com/categories/AI%E5%B7%A5%E5%85%B7/</loc>
+    <loc>https://blog.es2idea.com/categories/%E5%95%86%E6%A5%AD%E7%AD%96%E7%95%A5/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://blog.es2idea.com/categories/%E5%95%86%E6%A5%AD%E7%AD%96%E7%95%A5/</loc>
+    <loc>https://blog.es2idea.com/categories/AI%E5%B7%A5%E5%85%B7/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
