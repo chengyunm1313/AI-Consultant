@@ -12,9 +12,9 @@
   </url>
   
   <url>
-    <loc>https://blog.es2idea.com/posts/ai-short-drama-ip-monetization/</loc>
+    <loc>https://blog.es2idea.com/posts/xqc-ai-game-clone/</loc>
     
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-26</lastmod>
     
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -49,13 +49,6 @@
   </url>
   
   <url>
-    <loc>https://blog.es2idea.com/ai-agent/</loc>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://blog.es2idea.com/collection/</loc>
     
     <changefreq>monthly</changefreq>
@@ -64,6 +57,22 @@
   
   <url>
     <loc>https://blog.es2idea.com/contact/</loc>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blog.es2idea.com/ai-agent/</loc>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blog.es2idea.com/posts/ai-short-drama-ip-monetization/</loc>
+    
+    <lastmod>2026-12-24</lastmod>
     
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -2843,6 +2852,12 @@
   </url>
   
   <url>
+    <loc>https://blog.es2idea.com/tags/%E7%9F%A5%E8%AD%98%E8%AE%8A%E7%8F%BE/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
     <loc>https://blog.es2idea.com/tags/%E5%A5%87%E5%B9%BB%E5%96%9C%E5%8A%87/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -2850,12 +2865,6 @@
   
   <url>
     <loc>https://blog.es2idea.com/tags/%E5%8F%B0%E7%81%A3%E6%B0%91%E9%96%93%E4%BF%A1%E4%BB%B0/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://blog.es2idea.com/tags/%E7%9F%A5%E8%AD%98%E8%AE%8A%E7%8F%BE/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
