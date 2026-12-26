@@ -4,6 +4,7 @@ const trailer = videos.find(video => video.id === "PaqPkgKqLtc") || videos[0];
 const latest = podcasts[0];
 const { email, same_as } = site.data.aeo.business;
 const line = same_as.find(url => url.startsWith('https://lin.ee/'));
+const training = 'https://course.es2idea.com/corporate-training';
 const media = { videos, podcasts, courses: seanverse_courses() };
 %>
 <a href="#main-content" class="skip">跳到主要內容</a>
@@ -15,7 +16,7 @@ const media = { videos, podcasts, courses: seanverse_courses() };
 <button data-go="2">課程與資源</button>
 <a href="/blog/">部落格</a>
 <a data-track-event="course_click" data-track-placement="seanverse" href="https://course.es2idea.com/">線上學院 ↗</a></nav>
-<button class="invite" data-go="3">邀請享哥授課 ↓</button>
+<a class="invite" href="<%= training %>">邀請享哥授課 ↗</a>
 <button id="menu" aria-label="選單" aria-expanded="false">☰</button></header>
 <main id="main-content">
 <div class="stage">
@@ -27,7 +28,7 @@ const media = { videos, podcasts, courses: seanverse_courses() };
 <h1>一個人，<br><em>無限宇宙。</em></h1>
 <p>從 AI 短劇到個人品牌 IP，<br>跟著享哥，把第一個角色拍成一部戲。</p>
 <noscript>
-  <p><a href="/blog/">閱讀文章</a>　<a href="/contact/">邀請授課</a>　<a href="https://course.es2idea.com/">線上學院</a></p>
+  <p><a href="/blog/">閱讀文章</a>　<a href="<%= training %>">邀請授課</a>　<a href="https://course.es2idea.com/">線上學院</a></p>
 </noscript>
 <div class="actions premiere">
   <% if (trailer) { %>
@@ -61,7 +62,7 @@ const media = { videos, podcasts, courses: seanverse_courses() };
 <h2>你想用 AI 做什麼？</h2>
 <div class="links">
 <a data-track-event="course_click" data-track-placement="seanverse" href="https://course.es2idea.com/ai-short-video">製作第一支 AI 短片<span>免費試學 ↗</span></a>
-<a data-track-event="contact_cta_click" data-track-method="email" data-track-placement="seanverse" href="mailto:<%= email %>?subject=AI%20個人品牌%20IP%20工作坊洽詢">打造個人品牌 IP<span>洽詢工作坊 ↗</span></a>
+<a data-track-event="contact_cta_click" data-track-method="training" data-track-placement="seanverse" href="<%= training %>#brand">打造個人品牌 IP<span>查看工作坊 ↗</span></a>
 <a href="/posts/ai-gold-or-trash/">判斷 AI 案例能否賺錢<span>讀黃金五力 ↗</span></a>
 <a href="/blog/">找免費教學與提示詞<span>逛部落格 ↗</span></a></div><% if (latest) { %>
   <a class="podcast" href="https://www.youtube.com/watch?v=<%= latest.id %>" data-media="<%= latest.id %>" data-track-event="podcast_open" data-track-placement="<%= latest.id %>">
@@ -76,7 +77,8 @@ const media = { videos, podcasts, courses: seanverse_courses() };
 <h2>這次，換你打造<br><em>自己的宇宙。</em></h2>
 <p>我是徐享，朋友都叫我享哥。<br>在工作坊裡，我帶你從角色設定、寫劇本到分鏡，做出自己的 AI 短劇與品牌故事。</p>
 <div class="actions">
-<a class="cta" data-track-event="contact_cta_click" data-track-method="line" data-track-placement="seanverse" href="<%= line %>">LINE 邀課 ↗</a>
+<a class="cta" href="<%= training %>">企業內訓與講座 ↗</a>
+<a data-track-event="contact_cta_click" data-track-method="line" data-track-placement="seanverse" href="<%= line %>">LINE 邀課 ↗</a>
 <a data-track-event="contact_cta_click" data-track-method="email" data-track-placement="seanverse" href="mailto:<%= email %>?subject=企業內訓與講座邀約">Email 邀課 ↗</a>
 <a data-track-event="course_click" data-track-placement="seanverse" href="https://course.es2idea.com/courses">線上學院選課 ↗</a></div>
 <button id="helpOpen">常見問題與其他服務 →</button></div></article>
@@ -104,7 +106,7 @@ const media = { videos, podcasts, courses: seanverse_courses() };
 <hr>
 <div class="label">我也想學</div><p id="lesson"></p>
 <a class="cta" id="learn" data-track-event="course_click" target="_blank" rel="noopener"></a>
-<a id="ask" data-track-method="line" data-track-event="contact_cta_click" href="<%= line %>" target="_blank" rel="noopener">LINE 洽詢團體授課 ↗</a></div></div></dialog>
+<a id="ask" data-training="<%= training %>" data-track-method="training" data-track-event="contact_cta_click" href="<%= training %>" target="_blank" rel="noopener">查看企業內訓與講座 ↗</a></div></div></dialog>
 
 <dialog id="help" aria-labelledby="helpTitle">
   <div class="bar"><h2 id="helpTitle">常見問題與其他服務</h2><button id="helpClose" aria-label="關閉常見問題">✕</button></div>
