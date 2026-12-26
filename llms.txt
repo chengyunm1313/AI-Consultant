@@ -46,7 +46,7 @@
   網址：https://blog.es2idea.com/posts/opengame-gui-godot-mcp/
   日期：2026-12-27
   摘要：用 Codex 做遊戲，血條、耐力條都畫好了，玩家卻不知道為什麼閃不掉？享哥用 AI 短劇改編的橋上 Boss 戰，示範如何用 OpenGame GUI 找介面參考、規劃 Godot MCP 測試，並拆解免費素材與開發成本。
-  主題：AI工具、Codex、Vibe Coding
+  主題：AI工具、Vibe Coding、Codex
 
 - 【AI 黃金還是垃圾？】當內容生成不再稀缺，IP 授權可能成為 AI 時代的新黃金！
   網址：https://blog.es2idea.com/posts/ai-ip-licensing/

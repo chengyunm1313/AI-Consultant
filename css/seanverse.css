@@ -880,3 +880,102 @@ article[inert] {
     letter-spacing: -0.3px;
   }
 }
+
+/* 首幕預告與試學 */
+header .invite,
+.premiere .trailer {
+  background: linear-gradient(115deg, #ffe7b6, #ffc364);
+  color: #11192e;
+  font-weight: 700;
+}
+#a .premiere {
+  gap: 14px;
+  flex-wrap: nowrap;
+  width: max-content;
+  font-size: 16px;
+}
+.premiere a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 66px;
+  padding: 0 18px;
+  border-radius: 7px;
+  white-space: nowrap;
+  transition: filter .2s, border-color .2s;
+}
+.premiere .trailer {
+  padding-left: 4px;
+}
+.poster {
+  display: grid;
+  place-items: center;
+  width: 78px;
+  height: calc(100% - 8px);
+  border-radius: 4px;
+  background: linear-gradient(90deg, transparent, #02081970), url('/images/seanverse/heroes.webp') 11% 42% / 285% auto;
+}
+.poster svg {
+  margin-left: 46%;
+}
+.trailer small {
+  display: block;
+  margin-top: 3px;
+  font-size: .76em;
+  letter-spacing: .12em;
+}
+.premiere .trial {
+  border: 1px solid #f5dfb77a;
+  background: #051129bf;
+  font-weight: 600;
+}
+.trial span {
+  color: var(--gold);
+}
+.premiere a:hover,
+header .invite:hover {
+  filter: brightness(1.12);
+  border-color: var(--gold);
+}
+@media (max-width: 980px), (max-height: 600px) {
+  #a .premiere {
+    font-size: clamp(12px, 3.45vw, 14px);
+    gap: 2vw;
+  }
+  .premiere a {
+    height: 52px;
+    padding: 0 10px;
+    gap: 6px;
+  }
+  .poster {
+    width: 52px;
+  }
+  .poster svg {
+    width: 23px;
+  }
+}
+@media (max-width: 360px), (max-height: 440px) {
+  .premiere a {
+    height: 44px;
+    gap: 4px;
+    padding: 0 6px;
+  }
+  .poster {
+    width: 42px;
+  }
+  .poster svg {
+    margin: 0;
+  }
+}
+@media (max-width: 374px) {
+  .dots button {
+    width: 13px;
+  }
+  .dots {
+    gap: 2px;
+  }
+  #a .premiere {
+    gap: 4px;
+  }
+}
