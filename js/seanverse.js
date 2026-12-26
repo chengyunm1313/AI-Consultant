@@ -46,6 +46,8 @@
       (podcast ? 'podcast' : 'portfolio') +
       '&utm_content=' +
       id;
+    const ask = $('#ask');
+    ask.href = ask.dataset.training + (podcast ? '#gold' : id === 'SfiRZCCfl08' ? '#brand' : '#video');
     for (const button of [$('#learn'), $('#ask')]) button.dataset.trackPlacement = id;
     $('#related').hidden = !item.article;
     $('#clip').hidden = !item.clip;
