@@ -36,6 +36,12 @@
 
 ## 最新文章
 
+- 【AI 黃金還是垃圾？】當內容生成不再稀缺，IP 授權可能成為 AI 時代的新黃金！
+  網址：https://blog.es2idea.com/posts/ai-ip-licensing/
+  日期：2026-12-26
+  摘要：《刃牙》開放符合指南的二創影片營利，創作者就能用 AI 把漫畫拍成短劇嗎？享哥整理 KADOKAWA 的登記與合作管道，用 AI 黃金五力拆解授權成本、頻道收益與改編權利，談談為什麼這門生意拿到 81 分，仍有兩道關卡要過。
+  主題：內容行銷、影音行銷
+
 - 【AI 黃金還是垃圾？】三隻不存在的貓，卻讓 Prada 願意掏錢合作！
   網址：https://blog.es2idea.com/posts/maoqi-ai-cats-prada/
   日期：2026-12-26
@@ -82,7 +88,7 @@
   網址：https://blog.es2idea.com/posts/ai-director-skill-guide/
   日期：2026-12-22
   摘要：Muse AI Generator 免費公開 126 個 AI 影音提示詞。我用一支 15 秒的臺北雨夜短片，示範怎麼拆解運鏡、表演與聲音，再用 Codex 把 GitHub 資料集整理成自己的 AI 導演知識庫，附完整任務提示詞與生成成本試算。
-  主題：AI自動化、Codex、影音行銷
+  主題：AI自動化、影音行銷、Codex
 
 - 當每個人都能擁有一支 AI 團隊，你有能力當主管了嗎？
   網址：https://blog.es2idea.com/posts/ai-team-leadership/
@@ -101,12 +107,6 @@
   日期：2026-12-18
   摘要：Freefall 與 Opensky 快速重現 Skydive 的部分功能，軟體公司還能靠什麼收費？從 MCP 到舊版 ERP 自動化，看企業如何選工具、驗收成果。
   主題：商業策略、AI自動化、AI Agent
-
-- Kling 4.5 動作動畫提示詞教學：用日系原畫張力告別 PPT 式僵硬感
-  網址：https://blog.es2idea.com/posts/kling-anime-action-prompt-guide/
-  日期：2026-12-16
-  摘要：Kling 4.5 Preview 支援最長 45 秒影片與 480p 草稿流程。本文整理日系動作動畫的首幀選擇、極端透視、塗抹幀、環境聯動與衝擊幀提示詞，附可複製的打鬥範例與驗收步驟。
-  主題：AI工具、影音行銷
 
 ## 語言
 - zh-TW
