@@ -12,6 +12,15 @@
   </url>
   
   <url>
+    <loc>https://blog.es2idea.com/posts/ai-software-singularity/</loc>
+    
+    <lastmod>2026-12-27</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://blog.es2idea.com/posts/opengame-gui-godot-mcp/</loc>
     
     <lastmod>2026-12-27</lastmod>
@@ -30,20 +39,6 @@
   </url>
   
   <url>
-    <loc>https://blog.es2idea.com/service/</loc>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blog.es2idea.com/works/</loc>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://blog.es2idea.com/n8n-automation/</loc>
     
     <changefreq>monthly</changefreq>
@@ -52,6 +47,20 @@
   
   <url>
     <loc>https://blog.es2idea.com/sean-verse/</loc>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blog.es2idea.com/service/</loc>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blog.es2idea.com/works/</loc>
     
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -2609,7 +2618,7 @@
   
   
   <url>
-    <loc>https://blog.es2idea.com/tags/AI%E8%87%AA%E5%8B%95%E5%8C%96/</loc>
+    <loc>https://blog.es2idea.com/tags/%E5%95%86%E6%A5%AD%E7%AD%96%E7%95%A5/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
@@ -2621,7 +2630,13 @@
   </url>
   
   <url>
-    <loc>https://blog.es2idea.com/tags/%E5%95%86%E6%A5%AD%E7%AD%96%E7%95%A5/</loc>
+    <loc>https://blog.es2idea.com/tags/ChatGPT/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://blog.es2idea.com/tags/AI%E8%87%AA%E5%8B%95%E5%8C%96/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
@@ -2657,18 +2672,6 @@
   </url>
   
   <url>
-    <loc>https://blog.es2idea.com/tags/ChatGPT/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://blog.es2idea.com/tags/Vibe-Coding/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>https://blog.es2idea.com/tags/Codex/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -2676,6 +2679,12 @@
   
   <url>
     <loc>https://blog.es2idea.com/tags/MCP/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://blog.es2idea.com/tags/Vibe-Coding/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
@@ -2693,13 +2702,13 @@
   </url>
   
   <url>
-    <loc>https://blog.es2idea.com/tags/Gemini/</loc>
+    <loc>https://blog.es2idea.com/tags/AI-Coding/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://blog.es2idea.com/tags/AI-Coding/</loc>
+    <loc>https://blog.es2idea.com/tags/Gemini/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
@@ -2801,13 +2810,13 @@
   </url>
   
   <url>
-    <loc>https://blog.es2idea.com/tags/Claude/</loc>
+    <loc>https://blog.es2idea.com/tags/Cloudflare/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://blog.es2idea.com/tags/Cloudflare/</loc>
+    <loc>https://blog.es2idea.com/tags/Claude/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
@@ -2831,12 +2840,6 @@
   </url>
   
   <url>
-    <loc>https://blog.es2idea.com/tags/Seedance/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>https://blog.es2idea.com/tags/%E4%BA%AB%E5%93%A5%E5%AE%87%E5%AE%99/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -2850,6 +2853,12 @@
   
   <url>
     <loc>https://blog.es2idea.com/tags/AI%E6%95%85%E4%BA%8B/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://blog.es2idea.com/tags/Seedance/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
@@ -2873,6 +2882,12 @@
   </url>
   
   <url>
+    <loc>https://blog.es2idea.com/tags/Git/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
     <loc>https://blog.es2idea.com/tags/%E5%A5%87%E5%B9%BB%E5%96%9C%E5%8A%87/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -2880,12 +2895,6 @@
   
   <url>
     <loc>https://blog.es2idea.com/tags/%E5%8F%B0%E7%81%A3%E6%B0%91%E9%96%93%E4%BF%A1%E4%BB%B0/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://blog.es2idea.com/tags/Git/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
@@ -2969,13 +2978,13 @@
   </url>
   
   <url>
-    <loc>https://blog.es2idea.com/tags/%E7%94%9F%E6%88%90%E5%BC%8FAI/</loc>
+    <loc>https://blog.es2idea.com/tags/Power-Automate/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://blog.es2idea.com/tags/Power-Automate/</loc>
+    <loc>https://blog.es2idea.com/tags/%E7%94%9F%E6%88%90%E5%BC%8FAI/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
@@ -3000,25 +3009,25 @@
   
   
   <url>
-    <loc>https://blog.es2idea.com/categories/AI%E8%87%AA%E5%8B%95%E5%8C%96/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>https://blog.es2idea.com/categories/%E7%B6%B2%E8%B7%AF%E8%A1%8C%E9%8A%B7/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://blog.es2idea.com/categories/AEO/</loc>
+    <loc>https://blog.es2idea.com/categories/%E7%94%9F%E6%88%90%E5%BC%8FAI%E6%87%89%E7%94%A8/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://blog.es2idea.com/categories/%E7%94%9F%E6%88%90%E5%BC%8FAI%E6%87%89%E7%94%A8/</loc>
+    <loc>https://blog.es2idea.com/categories/AI%E8%87%AA%E5%8B%95%E5%8C%96/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://blog.es2idea.com/categories/AEO/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
