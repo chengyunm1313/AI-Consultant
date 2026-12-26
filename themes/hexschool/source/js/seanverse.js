@@ -203,7 +203,7 @@
       $('.jump b').textContent = '0' + (n + 1);
       all('.dots button').forEach((b, i) => b.setAttribute('aria-current', i === n));
       $('#next').innerHTML =
-        ['往下滑', '找課程與資源', '邀課與選課', '回到總部'][n] +
+        ['探索享哥宇宙', '找課程與資源', '邀課與選課', '回到總部'][n] +
         ' <i>' +
         (n === 3 ? '↑' : '↓') +
         '</i>';
