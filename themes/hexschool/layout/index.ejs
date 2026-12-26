@@ -1,3 +1,6 @@
+<% if (is_home_first_page()) { %>
+  <%- partial('_partial/seanverse') %>
+<% } else { -%>
 <%
 const homeAeo = site.data.aeo && site.data.aeo.pages ? site.data.aeo.pages.home || {} : {};
 const businessAeo = site.data.aeo && site.data.aeo.business ? site.data.aeo.business || {} : {};
@@ -272,3 +275,4 @@ function localUrl(value) {
     </div>
   </section>
 </main>
+<% } -%>

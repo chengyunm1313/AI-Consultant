@@ -617,13 +617,15 @@ function buildBlogPostingEntity() {
 }
 
 if (is_home()) {
-  const homeFaq = pages.home && pages.home.faq ? pages.home.faq : [];
+  const homeFaq = is_home_first_page() ? aeo.seanverse.faq : pages.home && pages.home.faq ? pages.home.faq : [];
   const homeGraph = [
     buildWebsiteEntity(),
     buildOrganizationEntity(),
     buildPersonEntity(),
     buildProfessionalServiceEntity(),
-    buildWebPageEntity('WebPage', '首頁', pageDescription(page)),
+    is_home_first_page()
+      ? buildWebPageEntity('WebPage', aeo.seanverse.title, aeo.seanverse.description)
+      : buildWebPageEntity('WebPage', '首頁', pageDescription(page)),
     buildBreadcrumbEntity([
       {name: '首頁', item: absoluteUrl('/')}
     ])

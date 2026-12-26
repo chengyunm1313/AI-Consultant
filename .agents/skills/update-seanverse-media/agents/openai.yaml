@@ -1,0 +1,4 @@
+interface:
+  display_name: "更新享哥宇宙作品與 Podcast"
+  short_description: "在 Hexo 首頁新增或更新 YouTube 作品與 Podcast，檢查文章及課程連結"
+  default_prompt: "使用 $update-seanverse-media 將我提供的 YouTube 連結加入首頁並在本機預覽。"

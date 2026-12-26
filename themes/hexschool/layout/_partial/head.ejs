@@ -47,6 +47,11 @@
   }
 
   var shareImage = page.og_image || page.cover || theme.og_image || config.og_image;
+  if (is_home_first_page()) {
+    title = aeo.seanverse.title;
+    metaDescription = aeo.seanverse.description;
+    shareImage = '/images/seanverse/heroes.webp';
+  }
   %>
   <title><% if (title){ %><%= title %> | <% } %><%= config.title %></title>
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
@@ -61,7 +66,7 @@
   %>
   <link rel="canonical" href="<%= canonicalUrl %>">
   <link rel="llms-txt" href="<%= (aeoBusiness.url || config.url || '').replace(/\/$/, '') %><%= aeo.llms && aeo.llms.path ? aeo.llms.path : '/llms.txt' %>">
-  <%- open_graph({description: metaDescription, image: shareImage, twitter_image: shareImage, twitter_id: theme.twitter, fb_admins: theme.fb_admins, fb_app_id: theme.fb_app_id}) %>
+  <%- open_graph({...(is_home_first_page() ? {title} : {}), description: metaDescription, image: shareImage, twitter_image: shareImage, twitter_id: theme.twitter, fb_admins: theme.fb_admins, fb_app_id: theme.fb_app_id}) %>
   <% if (config.feed) { %>
     <%- feed_tag() %>
   <% } else if (theme.rss) { %>
@@ -70,6 +75,9 @@
   <% if (theme.favicon){ %>
     <%- favicon_tag(theme.favicon) %>
   <% } %>
+<% if (is_home_first_page()) { %>
+  <%- css('css/seanverse.css') %>
+  <% } else { -%>
   <% if (config.highlight.enable){ %>
     <%- css('https://cdn.jsdelivr.net/npm/typeface-source-code-pro@0.0.71/index.min.css') %>
   <% } %>
@@ -89,5 +97,6 @@
   <link rel="stylesheet" href="<%= url_for('/css/site-v1.css') %>?v=<%= siteV1CssVersion %>">
   
   <script src="<%= config.root %>js/copy-code.js"></script>
+<% } -%>
   <%- partial('structured-data') %>
 </head>

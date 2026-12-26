@@ -1,0 +1,115 @@
+<%
+const { videos, podcasts } = site.data.seanverse;
+const latest = podcasts[0];
+const { email, same_as } = site.data.aeo.business;
+const line = same_as.find(url => url.startsWith('https://lin.ee/'));
+const media = { videos, podcasts, courses: seanverse_courses() };
+%>
+<a href="#main-content" class="skip">跳到主要內容</a>
+<header>
+<button class="brand" data-go="0" aria-label="回到享哥宇宙總部"><svg viewBox="0 0 48 42" aria-hidden="true"><path fill="#ff5151" d="M1 3H14L45 39H32Z"/><path fill="#fff" d="M46 3H33L23 15L29 22ZM1 39H14L23 28L17 21Z"/><ellipse cx="24" cy="21" rx="25" ry="6" transform="rotate(-24 24 21)" stroke="#ffda90" stroke-width="1.6" fill="none"/></svg>SEANVERSE</button>
+<nav>
+<button data-go="1">創作作品</button>
+<a href="/posts/ai-gold-or-trash/">AI 黃金五力</a>
+<button data-go="2">課程與資源</button>
+<a href="/blog/">部落格</a>
+<a data-track-event="course_click" data-track-placement="seanverse" href="https://course.es2idea.com/">線上學院 ↗</a></nav>
+<button class="invite" data-go="3">邀請授課 ↓</button>
+<button id="menu" aria-label="選單" aria-expanded="false">☰</button></header>
+<main id="main-content">
+<div class="stage">
+<article id="a"><img class="art" src="/images/seanverse/headquarters.webp" alt="超人享哥眺望臺北上空的紅色 X 科技總部">
+<div class="shade"></div>
+
+<div class="copy">
+<div class="label">徐享 ｜ AI 創作實驗室</div>
+<h1>一個人，<br><em>無限宇宙。</em></h1>
+<p>從 AI 短劇到個人品牌 IP，<br>跟著享哥，把第一個角色拍成一部戲。</p>
+<noscript>
+  <p><a href="/blog/">閱讀文章</a>　<a href="/contact/">邀請授課</a>　<a href="https://course.es2idea.com/">線上學院</a></p>
+</noscript>
+<div class="actions">
+<button class="cta" data-go="1">看我的 AI 作品　↓</button>
+<button data-go="2">我想學 AI 創作 →</button></div></div></article>
+<article id="b" inert><img class="art" src="/images/seanverse/heroes.webp" alt="超人、怪盜、道士與陰陽師享哥集結">
+<div class="shade"></div>
+
+<div class="copy">
+<div class="label">享哥宇宙 ｜ 英雄集結</div>
+<h2>從一個角色，到一整季短劇。</h2>
+<p>選一部作品，看看角色設定、分鏡和剪輯怎麼用在故事裡。</p>
+<div class="movies">
+  <% videos.slice(0, 3).forEach(work => { %>
+    <a data-media="<%= work.id %>" href="https://www.youtube.com/watch?v=<%= work.id %>" data-track-event="video_open" data-track-placement="<%= work.id %>">▶　<%= work.title %></a>
+  <% }) %>
+</div>
+<% if (videos.length > 3) { %>
+  <button class="more" data-media="<%= videos[3].id %>">更多作品（共 <%= videos.length %> 部） →</button>
+<% } %></div></article>
+<article id="c" inert><img class="art" src="/images/seanverse/command.webp" alt="怪盜享哥在全息地球儀前操作指揮台">
+<div class="shade"></div>
+
+<div class="copy">
+<div class="label">宇宙指揮中心</div>
+<h2>你想用 AI 做什麼？</h2>
+<div class="links">
+<a data-track-event="course_click" data-track-placement="seanverse" href="https://course.es2idea.com/ai-short-video">製作第一支 AI 短片<span>免費試學 ↗</span></a>
+<a data-track-event="contact_cta_click" data-track-method="email" data-track-placement="seanverse" href="mailto:<%= email %>?subject=AI%20個人品牌%20IP%20工作坊洽詢">打造個人品牌 IP<span>洽詢工作坊 ↗</span></a>
+<a href="/posts/ai-gold-or-trash/">判斷 AI 案例能否賺錢<span>讀黃金五力 ↗</span></a>
+<a href="/blog/">找免費教學與提示詞<span>逛部落格 ↗</span></a></div><% if (latest) { %>
+  <a class="podcast" href="https://www.youtube.com/watch?v=<%= latest.id %>" data-media="<%= latest.id %>" data-track-event="podcast_open" data-track-placement="<%= latest.id %>">
+    ▶ Podcast ｜ EP<%= latest.number %>　<%= latest.title %>
+  </a>
+<% } else { %>
+  <small>《AI 是黃金還是垃圾？》Podcast 籌備中，先讀案例專欄。</small>
+<% } %></div></article>
+<article id="d" inert><img src="/images/hsu-hsiang.jpg" alt="講師徐享">
+<div class="copy">
+<div class="label">徐享 ｜ SEAN HSU</div>
+<h2>這次，換你打造<br><em>自己的宇宙。</em></h2>
+<p>我是徐享，朋友都叫我享哥。<br>在工作坊裡，我帶你從角色設定、寫劇本到分鏡，做出自己的 AI 短劇與品牌故事。</p>
+<div class="actions">
+<a class="cta" data-track-event="contact_cta_click" data-track-method="line" data-track-placement="seanverse" href="<%= line %>">LINE 邀課 ↗</a>
+<a data-track-event="contact_cta_click" data-track-method="email" data-track-placement="seanverse" href="mailto:<%= email %>?subject=企業內訓與講座邀約">Email 邀課 ↗</a>
+<a data-track-event="course_click" data-track-placement="seanverse" href="https://course.es2idea.com/courses">線上學院選課 ↗</a></div>
+<button id="helpOpen">常見問題與其他服務 →</button></div></article>
+<div id="gate"></div></div></main>
+<footer>
+<div class="jump"><b>01</b>
+<div class="dots">
+<button data-go="0" aria-label="總部"></button>
+<button data-go="1" aria-label="英雄集結"></button>
+<button data-go="2" aria-label="指揮中心"></button>
+<button data-go="3" aria-label="講師"></button></div></div>
+<button id="next"></button>
+<button id="play">▶　自動導覽</button></footer>
+<dialog id="player" aria-labelledby="movieTitle">
+<div class="bar"><span>SEANVERSE　／　<span id="room">作品放映室</span></span>
+<button id="close" aria-label="關閉播放器">✕</button></div>
+<div class="watch">
+<div id="screen"></div>
+<div class="info"><select id="playlist" aria-label="切換作品或節目"></select>
+<h2 id="movieTitle"></h2>
+<div id="episode"></div>
+<a id="external" target="_blank" rel="noopener">在 YouTube 觀看 ↗</a>
+<a id="related" hidden>閱讀完整案例 →</a>
+<a id="clip" target="_blank" rel="noopener" hidden>看一分鐘精華 ↗</a>
+<hr>
+<div class="label">我也想學</div><p id="lesson"></p>
+<a class="cta" id="learn" data-track-event="course_click" target="_blank" rel="noopener"></a>
+<a id="ask" data-track-method="line" data-track-event="contact_cta_click" href="<%= line %>" target="_blank" rel="noopener">LINE 洽詢團體授課 ↗</a></div></div></dialog>
+
+<dialog id="help" aria-labelledby="helpTitle">
+  <div class="bar"><h2 id="helpTitle">常見問題與其他服務</h2><button id="helpClose" aria-label="關閉常見問題">✕</button></div>
+  <div class="info">
+    <% site.data.aeo.seanverse.faq.forEach(item => { %>
+      <h3><%= item.question %></h3>
+      <p><%= item.answer %></p>
+    <% }) %>
+    <div class="actions">
+      <a href="/service/">完整服務</a><a href="/works/">作品集</a><a href="/collection/">講師經歷</a>
+      <a href="/sean-verse/">享哥宇宙故事</a><a href="/contact/">合作洽詢</a>
+    </div>
+  </div>
+</dialog>
+<script type="application/json" id="seanverse-data"><%- JSON.stringify(media).replace(/</g, '\\u003c') %></script>

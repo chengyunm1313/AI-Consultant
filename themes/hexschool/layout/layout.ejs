@@ -6,6 +6,14 @@ const htmlLang = Array.isArray(config.language)
 %>
 <html lang="<%= htmlLang %>">
 <%- partial('_partial/head') %>
+<% if (is_home_first_page()) { %>
+<body>
+  <%- body %>
+  <%- js('js/conversion-tracking.js') %>
+  <%- js('js/seanverse.js') %>
+</body>
+</html>
+<% } else { -%>
 <body class="site-v1">
   <a class="site-skip-link" href="#main-content">跳到主要內容</a>
   <%- partial('_partial/header') %>
@@ -26,3 +34,4 @@ const htmlLang = Array.isArray(config.language)
   </script>
 </body>
 </html>
+<% } -%>
