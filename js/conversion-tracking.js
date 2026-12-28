@@ -1,6 +1,17 @@
 (function () {
   'use strict';
 
+  // 只帶來源分類，不轉送搜尋字詞、完整網址或任意查詢內容。
+  function articleChannel() {
+    var source = new URLSearchParams(location.search).get('utm_source');
+    var host = source || (document.referrer && new URL(document.referrer).hostname);
+    if (!host) return 'direct';
+    if (/(^|\.)google(\.com(\.tw)?|\.tw)?$/i.test(host)) return 'google';
+    if (/(^|\.)(youtube(\.com)?|youtu\.be)$/i.test(host)) return 'youtube';
+    if (/(^|\.)(facebook(\.com)?|fb)$/i.test(host)) return 'facebook';
+    if (/(^|\.)line(\.me)?$/i.test(host)) return 'line';
+    return host === location.hostname ? 'internal' : 'other';
+  }
   var trackedData = [
     ['trackPlacement', 'placement'],
     ['trackArticle', 'article_path'],
@@ -47,8 +58,19 @@
 
   document.addEventListener('click', trackLinkClick);
 
+  function passChannel() {
+    var channel = articleChannel();
+    block.querySelectorAll('a[data-track-article]').forEach(function (link) {
+      var url = new URL(link.href);
+      if (!url.searchParams.has('from_article')) return;
+      url.searchParams.set('article_channel', channel);
+      link.href = url.href;
+    });
+  }
+
   // 同一次載入只計一次曝光，區分閱讀文章與實際看見推薦。
   var block = document.getElementById('learn-next');
+  if (block) passChannel();
   if (block && 'IntersectionObserver' in window) {
     var observer = new IntersectionObserver(function (entries) {
       if (entries.some(function (entry) { return entry.intersectionRatio >= 0.5; })) {
