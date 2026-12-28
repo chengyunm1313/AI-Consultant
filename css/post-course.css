@@ -1,0 +1,74 @@
+.site-v1 .post-learn {
+  margin: 3rem 0 0;
+  scroll-margin-top: 1rem;
+  border: 1px solid var(--sv1-rule);
+  border-radius: var(--sv1-radius);
+  background: var(--sv1-white);
+  overflow: hidden;
+}
+.site-v1 .post-learn a { text-decoration: none; }
+.site-v1 .post-learn a:focus-visible { outline: 3px solid #459cf7; outline-offset: -4px; }
+.site-v1 .post-learn-main {
+  display: flex;
+  align-items: stretch;
+  color: var(--sv1-paper);
+  background: var(--sv1-ink);
+}
+.site-v1 .post-learn-main img {
+  width: 37%;
+  flex: none;
+  min-height: 100%;
+  object-fit: cover;
+  margin: 0;
+  border-radius: 0;
+}
+.post-learn-copy { padding: clamp(1.25rem, 2.4vw, 2rem); }
+.post-learn-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .4rem .75rem;
+  color: var(--sv1-signal);
+  font-size: .82rem;
+  font-weight: 700;
+}
+.post-learn-meta span { color: #c4cbbf; font-weight: 400; }
+.site-v1 .post-learn h2 {
+  color: white;
+  font-size: clamp(1.36rem, 2vw, 1.75rem);
+  line-height: 1.4;
+  text-wrap: balance;
+  margin: .65rem 0;
+  font-weight: 800;
+}
+.site-v1 .post-learn p { color: #d2d9d1; font-size: .98rem; line-height: 1.7; margin: 0; }
+.post-learn-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.3rem;
+  border-radius: 2rem;
+  background: var(--sv1-signal);
+  color: var(--sv1-ink);
+  font-size: .96rem;
+  padding: .65rem 1.2rem;
+  font-weight: 700;
+}
+.post-learn-main:hover .post-learn-button { background: white; }
+.post-learn-links { display: grid; grid-template-columns: 1fr 1fr; }
+.site-v1 .post-learn-links a {
+  color: var(--sv1-ink);
+  padding: 1rem .5rem;
+  text-align: center;
+  font-size: .94rem;
+  font-weight: 700;
+}
+.post-learn-links a + a { border-left: 1px solid var(--sv1-rule); }
+.post-learn-links a:hover { background: var(--sv1-paper-deep); }
+@media (max-width: 680px) {
+  .site-v1 .post-learn-main { display: block; }
+  .site-v1 .post-learn-main img { width: 100%; height: auto; aspect-ratio: 2 / 1; }
+  .post-learn-links { grid-template-columns: 1fr; }
+  .post-learn-links a + a { border-left: none; border-top: 1px solid var(--sv1-rule); }
+}
+.site-v1 .post-learn[data-recommendation="training"] img { object-position: 50% 12%; }
