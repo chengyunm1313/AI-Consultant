@@ -44,13 +44,13 @@ hexo.extend.helper.register('post_course', function (post) {
   const link = (item, placement, label) => {
     const internal = item === overview;
     const query = new URLSearchParams({
-      utm_source: 'blog', utm_medium: 'referral', utm_campaign: 'post_courses',
+      from_article: post.slug, utm_source: 'blog', utm_medium: 'referral', utm_campaign: 'post_courses',
       utm_content: post.slug + '_' + placement + '_' + item.id
     });
     return {
       id: item.id, placement: 'post_' + placement, label,
       event: internal ? 'course_catalog_click' : item === training ? 'training_click' : 'course_click',
-      url: internal ? this.url_for('/courses/') :
+      url: internal ? this.url_for('/courses/') + '?from_article=' + encodeURIComponent(post.slug) :
         'https://course.es2idea.com' + item.path + '?' + query + (item.trial ? '#trial' : '')
     };
   };
