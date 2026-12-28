@@ -3,6 +3,7 @@
 
   var trackedData = [
     ['trackPlacement', 'placement'],
+    ['trackArticle', 'article_path'],
     ['trackMethod', 'contact_method']
   ];
 

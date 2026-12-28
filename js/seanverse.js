@@ -98,7 +98,7 @@
     span,
     geometry;
   function measure() {
-    span = (document.documentElement.scrollHeight - innerHeight) / 3;
+    span = ($('.reel').offsetHeight - $('.stage').offsetHeight) / 3;
     geometry = art.map((im, i) => {
       const w = im.offsetWidth,
         h = im.offsetHeight,
@@ -134,6 +134,7 @@
     draw();
   }
   function draw() {
+    $('header').classList.toggle('reading', scrollY > 3 * span + 1);
     let t = shown,
       k = Math.min(2, Math.floor(t)),
       u = clamp((t - k - 0.115) / 0.77);
@@ -205,10 +206,8 @@
       $('.jump b').textContent = '0' + (n + 1);
       all('.dots button').forEach((b, i) => b.setAttribute('aria-current', i === n));
       $('#next').innerHTML =
-        ['探索享哥宇宙', '找課程與資源', '邀課與選課', '回到總部'][n] +
-        ' <i>' +
-        (n === 3 ? '↑' : '↓') +
-        '</i>';
+        ['探索享哥宇宙', '找課程與資源', '邀課與選課', '讀實戰筆記'][n] +
+        ' <i>↓</i>';
     }
   }
   function stop() {
@@ -219,6 +218,10 @@
   function go(i, auto = false) {
     stop();
     menu(false);
+    if (scrollY > 3 * span + 1) {
+      scrollTo({ top: i * span, behavior: reduce.matches ? 'instant' : 'smooth' });
+      return;
+    }
     let start = shown;
     if (auto && start > 2.95) start = 0;
     const now = performance.now(),
@@ -244,7 +247,23 @@
   }
   $('#menu').onclick = () => menu(!$('nav').classList.contains('show'));
   all('[data-go]').forEach((b) => (b.onclick = () => go(+b.dataset.go)));
-  $('#next').onclick = () => go((current + 1) % 4);
+  $('#next').onclick = () => {
+    if (current < 3) return go(current + 1);
+    stop();
+    $('#notes').focus({ preventScroll: true });
+    $('#notes').scrollIntoView({ behavior: reduce.matches ? 'instant' : 'smooth' });
+  };
+  const filters = all('.note-topics button');
+  const list = $('#note-list');
+  const [featured, ...cards] = [...all('#note-list .note'), ...($('#more-notes')?.content.children || [])];
+  filters.forEach(button => {
+    button.onclick = () => {
+      filters.forEach(item => item.setAttribute('aria-pressed', item === button));
+      const selected = button.dataset.cards.split(' ').map(index => cards[index]);
+      selected.forEach(card => card.dataset.trackPlacement = 'home_' + button.textContent);
+      list.replaceChildren(featured, ...selected);
+    };
+  });
   $('#play').onclick = () => (anim ? stop() : go(3, true));
   for (const e of ['wheel', 'touchstart', 'keydown'])
     addEventListener(
