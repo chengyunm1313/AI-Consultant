@@ -9,14 +9,14 @@ const htmlLang = Array.isArray(config.language)
 <% if (page.layout === 'courses') { %>
 <body class="catalog">
   <%- body %>
-  <%- js('js/conversion-tracking.js') %>
-  <%- js('js/course-catalog.js') %>
+  <script src="<%= url_for('/js/conversion-tracking.js') %>?v=009a"></script>
+  <script src="<%= url_for('/js/course-catalog.js') %>?v=009a"></script>
 </body>
 </html>
 <% } else if (is_home_first_page()) { %>
 <body>
   <%- body %>
-  <%- js('js/conversion-tracking.js') %>
+  <script src="<%= url_for('/js/conversion-tracking.js') %>?v=009a"></script>
   <%- js('js/seanverse.js') %>
 </body>
 </html>
@@ -33,7 +33,7 @@ const htmlLang = Array.isArray(config.language)
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
   <%- js('js/swiper.js') %>
   <%- js('js/site-v1.js') %>
-  <%- js('js/conversion-tracking.js') %>
+  <script src="<%= url_for('/js/conversion-tracking.js') %>?v=009a"></script>
   <script
     src="<%= config.root %>avatar/embed.js"
     data-widget="<%= config.root %>avatar/widget.html"
