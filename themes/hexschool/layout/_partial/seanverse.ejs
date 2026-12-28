@@ -19,6 +19,7 @@ const media = { videos, podcasts, courses: seanverse_courses() };
 <a class="invite" href="<%= training %>">邀請享哥授課 ↗</a>
 <button id="menu" aria-label="選單" aria-expanded="false">☰</button></header>
 <main id="main-content">
+<div class="reel">
 <div class="stage">
 <article id="a"><img class="art" src="/images/seanverse/headquarters.webp" alt="超人享哥眺望臺北上空的紅色 X 科技總部">
 <div class="shade"></div>
@@ -82,8 +83,8 @@ const media = { videos, podcasts, courses: seanverse_courses() };
 <a data-track-event="contact_cta_click" data-track-method="email" data-track-placement="seanverse" href="mailto:<%= email %>?subject=企業內訓與講座邀約">Email 邀課 ↗</a>
 <a data-track-event="course_click" data-track-placement="seanverse" href="/courses/">查看所有課程 →</a></div>
 <button id="helpOpen">常見問題與其他服務 →</button></div></article>
-<div id="gate"></div></div></main>
-<footer>
+<div id="gate"></div>
+<div class="controls">
 <div class="jump"><b>01</b>
 <div class="dots">
 <button data-go="0" aria-label="總部"></button>
@@ -91,7 +92,16 @@ const media = { videos, podcasts, courses: seanverse_courses() };
 <button data-go="2" aria-label="指揮中心"></button>
 <button data-go="3" aria-label="講師"></button></div></div>
 <button id="next"></button>
-<button id="play">▶　自動導覽</button></footer>
+<button id="play">▶　自動導覽</button></div>
+</div></div>
+<%- partial('_partial/seanverse-notes') %>
+</main>
+<footer class="sv-end">
+  <div><strong>SEANVERSE</strong><br>© <%= date(new Date(), 'YYYY') %> 徐享 · 享哥宇宙</div>
+  <div><a href="/blog/">部落格</a><a href="/courses/">線上課程</a><a href="<%= training %>">企業邀課</a></div>
+  <div><a href="https://www.youtube.com/@seanhsu1313">YouTube ↗</a><a href="<%= line %>">LINE ↗</a><a href="mailto:<%= email %>">Email ↗</a></div>
+  <button data-go="0">回到頂端 ↑</button>
+</footer>
 <dialog id="player" aria-labelledby="movieTitle">
 <div class="bar"><span>SEANVERSE　／　<span id="room">作品放映室</span></span>
 <button id="close" aria-label="關閉播放器">✕</button></div>

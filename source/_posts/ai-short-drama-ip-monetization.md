@@ -2,6 +2,7 @@
 title: "【AI 黃金還是垃圾？】10 集 AI 短劇，竟然有機會創造千萬廣告收入？真正值錢的不是影片，而是 IP！"
 cover: /images/cover283.png
 toc: true
+homepage_featured: true
 categories:
   - 商業策略
 tags:

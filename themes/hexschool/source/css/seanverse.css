@@ -33,7 +33,7 @@ button:hover {
   outline-offset: 4px;
 }
 header,
-footer,
+.controls,
 .brand,
 nav,
 .actions,
@@ -43,7 +43,7 @@ nav,
   align-items: center;
 }
 header,
-footer {
+.controls {
   position: fixed;
   z-index: 10;
   width: 100%;
@@ -76,7 +76,8 @@ header a {
   padding: 10px 19px;
   border-radius: 4px;
 }
-footer {
+.controls {
+  position: absolute;
   bottom: 0;
   height: 80px;
   background: linear-gradient(transparent, #020715ed);
@@ -128,7 +129,7 @@ footer {
     transform: translateY(4px);
   }
 }
-main {
+.reel {
   height: 460svh;
 }
 .stage {
@@ -326,7 +327,7 @@ p {
   nav.show {
     display: flex;
   }
-  footer {
+  .controls {
     height: 58px;
     font-size: 12px;
   }
@@ -449,7 +450,7 @@ p {
   #c .links > * {
     padding: 5px 0;
   }
-  footer {
+  .controls {
     height: 43px;
   }
   header {
@@ -458,7 +459,7 @@ p {
 }
 @media (max-height: 600px) and (orientation: landscape) {
   header,
-  footer {
+  .controls {
     height: 46px;
     font-size: 12px;
   }
@@ -979,3 +980,191 @@ header .invite:hover {
     gap: 4px;
   }
 }
+
+/* 第四幕結束後，回到一般文流。 */
+.journal, .sv-end, .sv-study > div {
+  width: min(88%, 1260px);
+  margin: auto;
+}
+.journal {
+  padding: clamp(80px, 8vw, 130px) 0 72px;
+  outline: none;
+}
+.journal-head, .note-topics, .sv-end, .sv-end > div:not(:first-child) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.journal-head h2, .sv-study h2 {
+  font-size: clamp(26px, 3.5vw, 54px);
+  margin: 0;
+}
+.journal-head a, .notes-more, .sv-end button {
+  color: var(--gold);
+}
+.note-topics {
+  margin: 25px 0 32px;
+  justify-content: start;
+  border-bottom: 1px solid #273449;
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+.note-topics button {
+  color: #b6c3d9;
+  padding: 13px 0;
+  border-bottom: 2px solid transparent;
+}
+.note-topics button:is(:hover,[aria-pressed=true]) {
+  color: var(--gold);
+  border-color: currentColor;
+}
+.note-grid:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 32px;
+}
+.note {
+  display: block;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.note img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.note-info {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  color: var(--ice);
+  font-size: 14px;
+  margin-top: 18px;
+}
+.note time {
+  color: #acbdd4;
+  font: 13px monospace;
+}
+.note h3, .note p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.note h3 {
+  margin: 8px 0;
+  font-size: clamp(18px, 1.48vw, 23px);
+  line-height: 1.45;
+}
+.note p {
+  margin: 0;
+  color: #b4c3dc;
+  font-size: 15px;
+  line-height: 1.7;
+}
+.note:first-child {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: end;
+  overflow: hidden;
+  border-radius: 6px;
+  grid-column: span 2;
+  grid-row: span 2;
+  aspect-ratio: 16/9;
+  padding: 4%;
+}
+.note:first-child img, .note:first-child::before {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  z-index: -2;
+}
+.note:first-child::before {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(transparent 12%, #030917a8 48%, #030917fa);
+}
+.note:first-child .note-info {
+  color: var(--gold);
+  border-left: 3px solid;
+  padding-left: 10px;
+}
+.note:first-child h3 {
+  font-size: clamp(22px, 2vw, 32px);
+  -webkit-line-clamp: 3;
+  text-wrap: pretty;
+}
+.note:first-child p { color: #e3eafa; }
+.notes-more {
+  display: table;
+  padding: 12px 24px;
+  margin: 42px auto 0;
+  border: 1px solid #ffda9077;
+  border-radius: 4px;
+}
+.notes-more:hover { background: #ffda9014; }
+.sv-study {
+  padding: 70px 0;
+  background: linear-gradient(90deg,#09132a 28%,#060f20cc 50%,transparent),
+              url(/images/seanverse/heroes.webp) right 28% / 70% auto no-repeat #09132a;
+}
+.sv-study p { margin: 16px 0 24px; font-size: 16px; }
+.sv-end {
+  padding: 46px 0;
+  color: #b8c4db;
+  font-size: 14px;
+  line-height: 2;
+  flex-wrap: wrap;
+}
+.sv-end strong { font: italic 900 19px Arial; letter-spacing: 2px; color: white; }
+@media (min-width: 961px) {
+  .note:nth-child(2), .note:nth-child(3) {
+    display: grid;
+    align-content: center;
+    border-bottom: 1px solid #28354a;
+    padding-bottom: 16px;
+  }
+  .note:nth-child(2) img, .note:nth-child(3) img { display: none; }
+  .note:nth-child(2) .note-info, .note:nth-child(3) .note-info { margin: 0; }
+  .note h3 { -webkit-line-clamp: 3; }
+}
+@media (max-width: 960px) {
+  .note-grid:not([hidden]) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .sv-study { background-size: cover; }
+}
+@media (max-width: 640px) {
+  .journal-head a { display: none; }
+  .note-grid:not([hidden]) { display: block; }
+  .note, .note:first-child {
+    display: block;
+    margin-bottom: 26px;
+    aspect-ratio: auto;
+    padding: 0;
+  }
+  .note:first-child img { position: static; height: auto; }
+  .note:first-child::before { display: none; }
+  .note-topics { gap: 0 16px; font-size: 14px; margin: 12px 0 24px; }
+  .note:not(:first-child) {
+    display: grid;
+    grid-template-columns: 30% 1fr;
+    gap: 14px;
+    border-top: 1px solid #273449;
+    padding-top: 22px;
+  }
+  .note:not(:first-child) img { aspect-ratio: 1; }
+  .note:not(:first-child) .note-info { margin: 0; font-size: 12px; }
+  .note:not(:first-child) h3 { font-size: 16px; -webkit-line-clamp: 3; }
+  .note:not(:first-child) p { display: none; }
+  .sv-study {
+    background: linear-gradient(transparent,#081127 56%),
+                url(/images/seanverse/heroes.webp) center 20% / cover;
+    padding: 44vw 0 48px;
+  }
+  .sv-study .actions { gap: 16px; }
+  .sv-end { flex-direction: column; align-items: start; gap: 16px; }
+}
+header.reading { background: #030917f5; }

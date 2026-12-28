@@ -1,0 +1,55 @@
+<%
+const ordered = site.posts.sort('date', -1).toArray();
+const pick = ordered.find(post => post.homepage_featured === true) || ordered[0];
+const remaining = ordered.filter(post => post !== pick);
+const topics = ['最新文章', '影音創作', 'AI自動化', '商業策略', 'AI工具'].map((name, i) => ({
+  name,
+  posts: remaining.filter(post => {
+    if (!i) return true;
+    if (i === 1) return /短片|影片|短劇|影音|分鏡/.test(post.title);
+    return post.categories.toArray().some(category => category.name === name);
+  }).slice(0, 5)
+})).filter(group => group.posts.length);
+const cards = [...new Set(topics.flatMap(group => group.posts))];
+%>
+<% if (pick && topics.length) { %>
+<section class="journal" id="notes" tabindex="-1" aria-labelledby="notes-title">
+  <div class="journal-head">
+    <h2 id="notes-title">享哥 <em>AI 實戰筆記</em></h2>
+    <a href="/blog/">所有文章 →</a>
+  </div>
+  <div class="note-topics" role="group" aria-label="文章主題">
+    <% topics.forEach(({name}, i) => { %>
+      <button aria-controls="note-list" data-cards="<%= topics[i].posts.map(post => cards.indexOf(post)).join(' ') %>" aria-pressed="<%= i === 0 %>"><%= name %></button>
+    <% }) %>
+  </div>
+  <div class="note-grid" id="note-list">
+    <% [pick, ...cards].forEach((post, j) => { %>
+      <% if (j === topics[0].posts.length + 1) { %></div><template id="more-notes"><% } %>
+        <a class="note" href="<%= url_for(post.path) %>" data-track-event="article_click"
+          data-track-placement="<%= j ? 'home_最新文章' : 'home_featured' %>" data-track-article="<%= url_for(post.path) %>">
+          <img loading="lazy" src="<%= url_for(post.cover || '/images/default-cover.png') %>" alt="">
+          <div>
+            <div class="note-info"><%= j ? post.categories.toArray().map(c => c.name).join(' · ') : '享哥精選' %>
+              <time datetime="<%= date(post.date, 'YYYY-MM-DD') %>"><%= date(post.date, 'YYYY.MM.DD') %></time>
+            </div>
+            <h3><%= post.title.replace(/^【AI 黃金還是垃圾？】/, '') %></h3>
+            <p><%= post.description || post.subtitle || truncate(strip_html(post.content), {length: 90}) %></p>
+          </div>
+        </a>
+    <% }) %>
+  <% if (cards.length > topics[0].posts.length) { %></template><% } else { %></div><% } %>
+  <a class="notes-more" href="/blog/">瀏覽所有文章 →</a>
+</section>
+<% } %>
+<section class="sv-study">
+  <div>
+    <h2>想跟著享哥一起實作？</h2>
+    <p>從一支 AI 商品短片開始，學會把腳本和分鏡變成畫面。</p>
+    <div class="actions">
+      <a class="cta" data-track-event="course_click" data-track-placement="notes_trial"
+        href="https://course.es2idea.com/ai-short-video?utm_source=blog&amp;utm_medium=referral&amp;utm_campaign=seanverse_notes#trial">免費試學 ↗</a>
+      <a href="/courses/" data-track-event="course_click" data-track-placement="notes_catalog">查看所有課程 →</a>
+    </div>
+  </div>
+</section>
