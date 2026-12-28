@@ -6,7 +6,14 @@ const htmlLang = Array.isArray(config.language)
 %>
 <html lang="<%= htmlLang %>">
 <%- partial('_partial/head') %>
-<% if (is_home_first_page()) { %>
+<% if (page.layout === 'courses') { %>
+<body class="catalog">
+  <%- body %>
+  <%- js('js/conversion-tracking.js') %>
+  <%- js('js/course-catalog.js') %>
+</body>
+</html>
+<% } else if (is_home_first_page()) { %>
 <body>
   <%- body %>
   <%- js('js/conversion-tracking.js') %>

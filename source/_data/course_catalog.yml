@@ -1,0 +1,22 @@
+- id: product
+  category: AI 影音
+  title: 用 AI 模特拍出第一支帶貨短片
+  format: Google Flow · 3 堂實作
+  description: 準備角色、商品和場景三張圖，跟著示範做出一支 8 秒直式商品短片。第一段免登入。
+  image: product-film.webp
+  path: /ai-short-video
+  trial: true
+- id: drama
+  category: AI 影音
+  title: AI 短片進階實作
+  format: 自學工作坊 · 文字教學與範本
+  description: 已經會生成短片了？從角色設定、分鏡到剪輯，練習讓同一個角色在不同鏡頭裡保持一致，拍出系列短劇。
+  image: short-drama.webp
+  path: /courses/ai-short-video-advanced
+- id: line
+  category: 業務自動化
+  title: LINE 名片預約 CRM 工作坊
+  format: 2 小時直播實作 · 含回放
+  description: 讓客戶掃 LINE 就能看名片、預約服務，再用 n8n 把預約資料自動整理到 Google Sheets。
+  image: crm-system-v1.webp
+  path: /courses/line-namecard-booking-crm-workshop

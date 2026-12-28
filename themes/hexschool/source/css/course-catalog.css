@@ -1,0 +1,93 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{--gold:#ffda91;--line:#ffffff21;margin:0;background:#070d1b;color:#f7f9ff;font:16px/1.65 "PingFang TC","Microsoft JhengHei",sans-serif}
+.shell{width:min(1180px,89%);margin:auto}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;background:none;border:0;padding:0;color:inherit;font:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.skip{position:absolute;top:-90px;background:#080f20;padding:12px}
+.skip:focus{top:8px;z-index:1}
+header{background:#060b17;border-bottom:1px solid var(--line)}
+nav,.brand,.tools,#filters,.cta,.team,footer{display:flex;align-items:center}
+nav{min-height:73px;gap:34px;color:#d4dbea;font-size:15px}
+.brand{margin-right:auto;font:800 20px Arial,sans-serif;letter-spacing:1px;color:white;gap:10px}
+.brand svg{width:42px}
+.academy{border:1px solid #ffd49088;border-radius:7px;padding:8px 17px}
+nav a:hover,nav [aria-current],.academy,footer a:hover,h1 span,.cta,.eyebrow{color:var(--gold)}
+.hero{background:linear-gradient(90deg,#080f20 16%,#080f20ef 33%,#080f2088 52%,transparent 76%),linear-gradient(0deg,#070d1b7a,transparent 50%),url(/images/seanverse/command.webp) right 35% / max(67%,810px) auto no-repeat,#080f20;border-bottom:1px solid var(--line)}
+.hero .shell{padding:clamp(48px,4.4vw,78px) 0}
+.eyebrow{font:700 12px/1.5 Arial,sans-serif;letter-spacing:2.6px;display:flex;align-items:center;gap:13px}
+.eyebrow:before{content:"";width:34px;height:2px;background:currentColor}
+p,h1,h2{margin:0}
+h1{font-size:clamp(44px,4.5vw,70px);font-weight:800;line-height:1.3;margin:13px 0;letter-spacing:.015em}
+.hero p{font-size:clamp(16px,1.3vw,20px);color:#dbe4f4;line-height:1.8}
+.tools,.team,footer,.cta{justify-content:space-between}
+.tools{border-bottom:1px solid var(--line);margin:18px 0 27px;min-height:56px}
+#filters{gap:34px}
+#filters button{padding:14px 0 16px;font-weight:600;color:#abb8d1;position:relative}
+#filters button:hover,#filters button[aria-pressed=true]{color:var(--gold)}
+#filters button[aria-pressed=true]:after{content:"";position:absolute;bottom:-1px;left:0;width:100%;height:3px;background:currentColor}
+#total,footer{color:#a2b1cc;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:23px}
+.course{display:flex;flex-direction:column;border:1px solid #26344e;border-radius:16px;overflow:hidden;background:linear-gradient(145deg,#15213a,#0d1629);transition:transform .25s,border-color .25s}
+.cover{position:relative;aspect-ratio:1.86;overflow:hidden;background:#121d33}
+.cover img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:center 38%;transition:transform .4s}
+.badge{position:absolute;top:14px;left:14px;background:#081022e8;color:#fff;border:1px solid #ffffff36;font-size:13px;font-weight:650;border-radius:6px;padding:4px 11px}
+.trial{background:var(--gold);color:#151925}
+.info{display:flex;flex:1;flex-direction:column;padding:22px 23px 18px}
+.format{color:var(--gold);font-size:14px;font-weight:550}
+h2{font-size:clamp(20px,1.64vw,24px);line-height:1.4;font-weight:700;text-wrap:balance}
+.info h2{margin:8px 0 10px}
+.info p,.team p{font-size:15px;color:#bfcbdf;line-height:1.8}
+.info p{margin-bottom:22px}
+.cta{margin-top:auto;border-top:1px solid var(--line);padding-top:14px;font-weight:650}
+.cta span{font:22px Arial}
+.team{margin:40px 0 24px;border:1px solid #314663;padding:32px;border-radius:15px;background:linear-gradient(105deg,#12223e 40%,#09132199),url(/images/seanverse/headquarters.webp) 80% 61%/cover;gap:22px}
+.team p{margin-top:6px}
+.team a{border-radius:7px;background:linear-gradient(115deg,#ffe5af,#ffbc55);color:#151925;padding:11px 19px;font-weight:bold;white-space:nowrap}
+footer{padding:16px 0 38px}
+@media(hover:hover){
+.course:hover{transform:translateY(-5px);border-color:#ecbb6f}
+.course:hover img{transform:scale(1.045)}
+.team a:hover{filter:brightness(1.1)}
+}
+@media(max-width:1020px){
+.cards{gap:14px}
+.info{padding:16px}
+.hero{background-position:center,center,right 27%;background-size:auto,auto,75% auto}
+nav{gap:20px}
+}
+@media(max-width:850px){
+.shell{width:92%}
+.cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+nav a:nth-child(2){display:none}
+.hero .shell{padding:40px 0}
+.hero p{font-size:15px}
+}
+@media(max-width:650px){
+.shell{width:90%}
+nav{gap:14px;min-height:62px;font-size:14px}
+.brand{font-size:15px;gap:6px}
+.brand svg{width:32px}
+nav [aria-current]{display:none}
+.academy{padding:6px 9px}
+.hero{background:linear-gradient(0deg,#080f20 0 calc(100% - 58vw),transparent calc(100% - 22vw)),url(/images/seanverse/command.webp) center top/100% auto no-repeat,#080f20}
+.hero .shell{padding:45vw 0 24px}
+.eyebrow{font-size:10px}
+h1{font-size:clamp(31px,9vw,44px);margin:9px 0}
+.hero p{font-size:14px}
+.hero br{display:none}
+.tools{margin:5px 0 20px;min-height:50px}
+#filters{gap:17px;font-size:14px}
+#total{font-size:12px}
+.cards{grid-template-columns:1fr;gap:23px}
+.info{padding:20px}
+.team{align-items:flex-start;flex-direction:column;padding:23px;margin-top:28px}
+.team a{font-size:14px}
+}
+@media(max-width:375px){
+#filters{gap:12px;font-size:13px}
+nav{gap:10px;font-size:13px}
+.brand{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.course,.cover img{transition:none}}
