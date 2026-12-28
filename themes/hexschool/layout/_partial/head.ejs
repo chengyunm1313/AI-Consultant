@@ -98,6 +98,7 @@
   <%- css('css/custom.css') %>
   <link rel="stylesheet" href="<%= url_for('/css/site-v1.css') %>?v=<%= siteV1CssVersion %>">
   
+  <% if (is_post()) { %><%- css('css/post-course.css') %><% } %>
   <script src="<%= config.root %>js/copy-code.js"></script>
 <% } -%>
   <%- partial('structured-data') %>

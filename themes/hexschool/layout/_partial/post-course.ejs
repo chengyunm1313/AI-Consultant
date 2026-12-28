@@ -1,0 +1,24 @@
+<%
+const { course, image, main, links } = post_course(page);
+const path = url_for(page.path);
+%>
+<aside id="learn-next" class="post-learn" aria-labelledby="learn-heading" data-recommendation="<%= course.id %>">
+  <a class="post-learn-main" href="<%= main.url %>" data-track-event="<%= main.event %>"
+     data-track-placement="<%= main.placement %>" data-track-article="<%= path %>" data-track-course="<%= course.id %>">
+    <% if (image) { %>
+      <img src="<%= url_for(image) %>" loading="lazy" alt="">
+    <% } %>
+    <div class="post-learn-copy">
+      <span class="post-learn-meta"><%= image ? '延伸實作' : '享哥線上課程' %><% if (image) { %><span><%= course.format %></span><% } %></span>
+      <h2 id="learn-heading"><%= course.title %></h2>
+      <p><%= course.description %></p>
+      <span class="post-learn-button"><%= main.label %> <span aria-hidden="true"><%= image ? '↗' : '→' %></span></span>
+    </div>
+  </a>
+  <div class="post-learn-links">
+    <% links.forEach(link => { %>
+      <a href="<%= link.url %>" data-track-event="<%= link.event %>" data-track-placement="<%= link.placement %>"
+        data-track-article="<%= path %>" data-track-course="<%= link.id %>"><%= link.label %></a>
+    <% }) %>
+  </div>
+</aside>
