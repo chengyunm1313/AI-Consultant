@@ -91,3 +91,19 @@ nav{gap:10px;font-size:13px}
 .brand{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){.course,.cover img{transition:none}}
+
+/* 試學獨立一列，六門實體課可按主題篩選。 */
+.cover{aspect-ratio:16/9}
+.course:not(.free) .badge{display:none}
+@media(min-width:851px){
+  .course.free{grid-column:1/-1;display:grid;grid-template-columns:36% 1fr}
+  .free[hidden]{display:none}
+  .free .cover{height:100%;aspect-ratio:auto}
+  .free .info{padding:22px 30px}
+}
+@media(max-width:850px){
+  .tools{display:block;padding:6px 0 12px}
+  #filters{flex-wrap:wrap;gap:0 18px}
+  #filters button{padding:9px 0}
+  #total{display:block;margin-top:10px}
+}

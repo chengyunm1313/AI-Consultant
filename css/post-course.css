@@ -72,3 +72,6 @@
   .post-learn-links a + a { border-left: none; border-top: 1px solid var(--sv1-rule); }
 }
 .site-v1 .post-learn[data-recommendation="training"] img { object-position: 50% 12%; }
+
+/* 橫式封面保留標題和人物，避免小螢幕裁切。 */
+.site-v1 .post-learn-main img { object-fit: contain; align-self: center; min-height: 0; aspect-ratio: 16 / 9; }
