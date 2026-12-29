@@ -17,7 +17,7 @@ const htmlLang = Array.isArray(config.language)
 <body>
   <%- body %>
   <script src="<%= url_for('/js/conversion-tracking.js') %>?v=009a"></script>
-  <%- js('js/seanverse.js') %>
+  <script src="<%= url_for('/js/seanverse.js') %>?v=010"></script>
 </body>
 </html>
 <% } else { -%>

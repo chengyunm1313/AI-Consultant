@@ -1,290 +1,240 @@
 (() => {
-  'use strict';
+'use strict';
+const $ = selector => document.querySelector(selector)
+const all = selector => Array.from(document.querySelectorAll(selector))
+const scenes = all('.scene'), art = all('.scene .art'), copy = all('.scene .copy')
+const nav = $('nav'), menu = $('.menu'), next = $('#next'), stage = $('.pin')
+const controls = all('nav [data-go], .segment button')
+const reduce = matchMedia('(prefers-reduced-motion:reduce)')
+const narrow = matchMedia('(max-aspect-ratio:6/5)')
+const labels = ['人氣連載','遊戲世界','創作現場','課程邀約']
+const prompts = ['往下玩遊戲','走進幕後','探索課程與邀課','閱讀實戰筆記']
+const clamp = x => Math.min(1,Math.max(x,0))
+const ease = x => clamp(x)**2 * (3-2*clamp(x))
+let height, current = -1, frame, reading = false, target = null
+let wheelDistance=0, resting, touching = false, gestureStart = null, travel = 0
+const header = $('header'), glint = $('.glint')
+function setMenu(on) {
+  menu.setAttribute('aria-expanded', String(on))
+}
+function select(index) {
+  if (index === current) return
+  current = index
+  controls.forEach(b => {
+    if (+b.dataset.go === index) b.setAttribute('aria-current','step')
+    else b.removeAttribute('aria-current')
+  })
+  if(index===4){ scenes.forEach(s=>s.inert=true);return }
+  $('.chapters b').textContent = '0' + (index+1)
+  $('#now').textContent = labels[index]
+  $('#next span').textContent = prompts[index]
+  scenes.forEach((s,i) => s.inert = i !== index)
+}
+function paint() {
+  frame = 0
+  const raw = Math.max(0, scrollY / height)
+  reading = raw > 3.45
+  header.classList.toggle('reading-mode', raw > 3.08)
+  const pos = Math.min(3,raw)
+  const i = Math.min(2,Math.floor(pos))
+  let u = ease((pos-i-.1)/.8)
+  if (reduce.matches) u = Math.round(u)
+  const active = i + Math.round(u)
+  select(reading ? 4 : active)
+  const a = u === 1 ? i+1 : i
+  const turn = u>0 && u<1
+  scenes.forEach((s,k)=>{
+    const visible = turn ? k===i || k===i+1 : k===a
+    s.style.visibility = visible?'visible':'hidden'
+    if (!visible) return
+    const enter = k===i+1
+    const opacity = enter ? ease((u-.43)/.5) : 1-ease((u-.06)/.5)
+    copy[k].style.opacity = opacity
+    copy[k].style.translate = '0 '+((enter?1:-1)*(1-opacity)*28)+'px'
+    s.style.opacity = 1
+    s.style.transform = 'none'
+    s.style.zIndex = enter ? 2 : 1
+    art[k].style.scale = '1'
+  })
+  glint.style.opacity = 0
+  if(!turn) return
+  const out=scenes[i], incoming=scenes[i+1]
+  // 第一幕沿金光翻頁，第二幕把遊戲畫面收進工作室的螢幕。
+  if (i===0) {
+    art[i].style.scale = 1 + u*.09
+    incoming.style.opacity = ease((u-.08)/.8)
+    art[i+1].style.scale = 1 + (1-u)*.12
+    glint.style.transform = 'translateX('+((u-.5)*166)+'%)'
+    glint.style.opacity = .57*Math.sin(Math.PI*u)
+  } else if (i===1) {
+    const scale = 1 - .81*u
+    out.style.zIndex=3
+    out.style.transform = 'translate('+ (u*(narrow.matches?-21:12)) +'%, '+ (u*(narrow.matches?-29:-16)) +'%) scale('+scale+')'
+    out.style.opacity=1-ease((u-.23)/.61)
+    art[i+1].style.scale=1+(1-u)*.16
+  } else {
+    art[i].style.scale=1+u*.07
+    art[i+1].style.scale=1+(1-u)*.22
+    incoming.style.opacity=ease((u-.04)/.91)
+  }
+}
+function measure(){
+  const old=height
+  height=stage.getBoundingClientRect().height
+  if(old && height!==old && scrollY<=3*old+1) {
+    cancelTravel()
+    scrollTo(0,Math.round(scrollY/old)*height)
+  }
+  paint()
+}
+function go(index){
+  setMenu(false)
+  if ($('dialog[open]')) $('dialog[open]').close()
+  travelToScene(index)
+}
+// 手指和滾輪持續操作時由瀏覽器原生捲動，放手後才補完尚未走完的轉場。
+function cancelTravel(){
+  clearTimeout(resting)
+  if(travel) cancelAnimationFrame(travel)
+  travel=0
+  target=null
+}
+function travelToScene(index){
+  cancelTravel()
+  gestureStart=null
+  target=index
+  const from=scrollY
+  const to=index===4?$('#notes').getBoundingClientRect().top+scrollY-48:index*height
+  const start=performance.now()
+  const duration=reduce.matches?0:Math.min(1030,390+Math.abs(to-from)/height*310)
+  function step(time){
+    const u=duration?clamp((time-start)/duration):1
+    window.scrollTo(0,from+(to-from)*ease(u))
+    if(u<1) travel=requestAnimationFrame(step)
+    else {target=null;travel=0}
+  }
+  step(start)
+}
+function begin(){
+  cancelTravel()
+  if(gestureStart===null) gestureStart=scrollY
+}
+function settle(){
+  clearTimeout(resting)
+  if(touching || travel || gestureStart===null) return
+  resting=setTimeout(()=>{
+    const comingBack=gestureStart>3*height
+    const delta=wheelDistance || scrollY-gestureStart
+    wheelDistance=0
+    gestureStart=null
+    if(scrollY>=3*height || scrollY<=0 || !delta) return
+    const pos=scrollY/height
+    const nextIndex=comingBack&&pos>2.52?3:Math.abs(delta)<Math.min(52,height*.1)?Math.round(pos):
+      delta>0?Math.ceil(pos-.05):Math.floor(pos+.05)
+    if(Math.abs(pos-nextIndex)>.001) travelToScene(nextIndex)
+  },145)
+}
+window.addEventListener('wheel',event=>{
+  if(event.ctrlKey || $('dialog[open]') || Math.abs(event.deltaY)<=Math.abs(event.deltaX))return
+  if (gestureStart===null) wheelDistance=0
+  wheelDistance+=event.deltaY*(event.deltaMode===1?16:1)
+  begin()
+  settle()
+},{passive:true})
+window.addEventListener('touchstart',()=>{
+  if($('dialog[open]'))return
+  wheelDistance=0
+  touching=true
+  gestureStart=null
+  begin()
+},{passive:true})
+for(const type of ['touchend','touchcancel']) window.addEventListener(type,()=>{touching=false;settle()},{passive:true})
+window.addEventListener('pointerdown',()=>{if(travel)cancelTravel()},{passive:true})
+window.addEventListener('resize',measure)
+window.addEventListener('pageshow',measure)
+window.addEventListener('scroll',()=>{
+  if (!frame) frame=requestAnimationFrame(paint)
+  settle()
+},{passive:true})
 
-  const $ = (s) => document.querySelector(s),
-    all = (s) => [...document.querySelectorAll(s)],
-    scenes = all('article'),
-    art = all('.art'),
-    gate = $('#gate'),
-    reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const backdrop = $('#b .art').cloneNode();
-  backdrop.className = 'blur';
-  backdrop.alt = '';
-  $('#b').prepend(backdrop);
-  /* 放映室 */
-  const { videos, podcasts, courses } = JSON.parse($('#seanverse-data').textContent);
-  const modal = $('#player'),
-    screenEl = $('#screen'),
-    playlist = $('#playlist');
-  function play(id) {
-    const podcast = podcasts.some((item) => item.id === id);
-    const list = podcast ? podcasts : videos;
-    const item = list.find((entry) => entry.id === id);
-    if (!item) return;
-    stop();
-    menu(false);
-    $('#room').textContent = podcast ? 'AI 是黃金還是垃圾？' : '作品放映室';
-    playlist.replaceChildren(
-      ...list.map(
-        (entry) =>
-          new Option(
-            podcast ? 'EP' + entry.number + ' ｜ ' + entry.title : entry.title + ' ｜ ' + entry.episode,
-            entry.id,
-          ),
-      ),
-    );
-    playlist.value = id;
-    playlist.hidden = list.length < 2;
-    $('#movieTitle').textContent = (podcast ? 'EP' + item.number + ' ｜ ' : '') + item.title;
-    $('#episode').textContent = item.episode;
-    $('#lesson').textContent = item.lesson;
-    $('#external').href = 'https://www.youtube.com/watch?v=' + id;
-    $('#learn').textContent = item.cta + ' ↗';
-    $('#learn').href =
-      courses[item.course] +
-      '?utm_source=seanverse&utm_medium=' +
-      (podcast ? 'podcast' : 'portfolio') +
-      '&utm_content=' +
-      id;
-    const ask = $('#ask');
-    ask.href = ask.dataset.training + (podcast ? '#gold' : id === 'SfiRZCCfl08' ? '#brand' : '#video');
-    for (const button of [$('#learn'), $('#ask')]) button.dataset.trackPlacement = id;
-    $('#related').hidden = !item.article;
-    $('#clip').hidden = !item.clip;
-    if (item.article) $('#related').href = item.article;
-    if (item.clip) $('#clip').href = 'https://www.youtube.com/shorts/' + item.clip;
-    modal.classList.toggle('wide', item.format === 'wide');
-    if (!modal.open) modal.showModal();
-    modal.scrollTop = 0;
-    const frame = document.createElement('iframe');
-    frame.title = item.title + ' ' + item.episode;
-    frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-    frame.referrerPolicy = 'strict-origin-when-cross-origin';
-    frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&playsinline=1&rel=0';
-    screenEl.replaceChildren(frame);
+reduce.addEventListener('change',paint)
+all('[data-go]').forEach(el=>el.onclick=()=>go(+el.dataset.go))
+next.onclick=()=>go(Math.min(4,current+1))
+menu.onclick=()=>setMenu(menu.getAttribute('aria-expanded')!=='true')
+document.addEventListener('click',e=>{if(!header.contains(e.target)||e.target.closest('a'))setMenu(false)})
+document.addEventListener('keydown',e=>{
+  if($('dialog[open]')) return
+  if(e.key==='Escape' && menu.getAttribute('aria-expanded')==='true') {setMenu(false);menu.focus();return}
+  if(e.key==='Home'||e.key==='End'||e.key===' ')cancelTravel()
+  if(e.altKey||e.metaKey||e.ctrlKey||reading||e.repeat) return
+  const change = ['ArrowDown','ArrowRight','PageDown'].includes(e.key)?1:['ArrowUp','ArrowLeft','PageUp'].includes(e.key)?-1:0
+  if(change){
+    e.preventDefault()
+    go(Math.max(0,Math.min(4,(target??current)+change)))
   }
-  all('[data-media]').forEach((link) =>
-    link.addEventListener('click', (event) => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      play(link.dataset.media);
-    }),
-  );
-  playlist.onchange = () => play(playlist.value);
-  modal.onclose = () => {
-    if (!modal.open) screenEl.replaceChildren();
-  };
-  $('#helpOpen').onclick = () => {
-    stop();
-    $('#help').showModal();
-  };
-  for (const [dialog, button] of [
-    [modal, $('#close')],
-    [$('#help'), $('#helpClose')],
-  ]) {
-    button.onclick = () => dialog.close();
-    dialog.onclick = (event) => {
-      if (event.target === dialog) dialog.close();
-    };
-  }
+})
+measure()
+const player=$('#player'), video=$('#player select'), making=$('#making')
+const {videos,podcasts,courses} = JSON.parse($('#seanverse-data').textContent)
+function loadVideo(){
+  const id=video.value
+  const podcast=podcasts.find(item=>item.id===id)
+  const item=podcast || videos.find(item=>item.id===id)
+  $('#player-title').textContent=item.title
+  $('#series').hidden=!item.title.startsWith('穿成惡毒女配')
+  $('#lesson').textContent=item.lesson
+  const link=$('#lessonLink'),ask=$('#ask')
+  link.textContent=item.cta+' ↗'
+  link.href=courses[item.course]+'?utm_source=seanverse&utm_medium='+(podcast?'podcast':'portfolio')+'&utm_content='+id+(item.course==='trial'?'#trial':'')
+  ask.href=ask.dataset.training+(podcast?'#gold':id==='SfiRZCCfl08'?'#brand':'#video')
+  for (const button of [link,ask]) button.dataset.trackPlacement=id
+  $('#related').hidden=!item.article
+  $('#clip').hidden=!item.clip
+  if(item.article) $('#related').href=item.article
+  if(item.clip) $('#clip').href='https://www.youtube.com/shorts/'+item.clip
+  const f=document.createElement('iframe')
+  f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'
+  f.referrerPolicy='strict-origin-when-cross-origin'
+  f.title=video.selectedOptions[0].textContent
+  f.src='https://www.youtube-nocookie.com/embed/'+video.value+'?playsinline=1&rel=0&autoplay=1'
+  $('.screen').replaceChildren(f)
+  $('#yt').href='https://www.youtube.com/watch?v='+video.value
+}
+$('#helpOpen').onclick=()=>$('#help').showModal()
+all('[data-media]').forEach(link=>link.onclick=event=>{
+  if(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+  event.preventDefault()
+  if($('#help').open) $('#help').close()
+  video.value=link.dataset.media
+  player.showModal()
+  loadVideo()
+})
+video.onchange=()=>{
+  loadVideo()
+  const type=podcasts.some(item=>item.id===video.value)?'podcast_open':'video_open'
+  window.gtag?.('event',type,{placement:video.value,page_path:location.pathname,link_url:$('#yt').href})
+}
+player.onclose=()=>$('.screen').replaceChildren()
+$('#behind').onclick=()=>{making.showModal();making.scrollTop=0}
+all('dialog').forEach(dialog=>{
+  dialog.querySelector('.close').onclick=()=>dialog.close()
+  dialog.addEventListener('click',e=>{
+    const r=dialog.getBoundingClientRect()
+    if(e.target===dialog&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)) dialog.close()
+  })
+})
+const list=$('#note-list'), filters=all('.note-topics button')
+const [featured,...cards]=[...list.children,...$('#more-notes').content.children]
+filters.forEach(button=>button.onclick=()=>{
+  filters.forEach(item=>item.setAttribute('aria-pressed',String(item===button)))
+  list.replaceChildren(featured,...button.dataset.cards.split(' ').map(index=>cards[index]))
+})
 
-  const clamp = (x) => Math.max(0, Math.min(1, x)),
-    smooth = (x) => x * x * (3 - 2 * x);
-  let shown = 0,
-    lastTime = 0;
-  let current = -1,
-    frame = 0,
-    anim = 0,
-    span,
-    geometry;
-  function measure() {
-    span = ($('.reel').offsetHeight - $('.stage').offsetHeight) / 3;
-    geometry = art.map((im, i) => {
-      const w = im.offsetWidth,
-        h = im.offsetHeight,
-        r = Math.max(w / 1672, h / 941),
-        pos = getComputedStyle(im)
-          .objectPosition.split(' ')
-          .map((v) => parseFloat(v) / 100);
-      return [
-        w,
-        h,
-        im.offsetTop,
-        (w - 1672 * r) * pos[0] + (i === 0 ? 1024 : 834) * r,
-        (h - 941 * r) * pos[1] + (i === 0 ? 160 : 348) * r,
-      ];
-    });
-    cancelAnimationFrame(frame);
-    frame = 0;
-    shown = target();
-    draw();
-  }
-  function target() {
-    return Math.min(3, Math.max(0, scrollY / span || 0));
-  }
-  // 保留原生捲動，讓鏡頭依時間追上滾輪的離散位移。
-  function follow(now) {
-    frame = 0;
-    const goal = target(),
-      dt = Math.max(1, Math.min(40, now - lastTime));
-    lastTime = now;
-    shown += (goal - shown) * (1 - Math.exp(-dt / 92));
-    if (reduce.matches || anim || Math.abs(goal - shown) < 0.00045) shown = goal;
-    else frame = requestAnimationFrame(follow);
-    draw();
-  }
-  function draw() {
-    $('header').classList.toggle('reading', scrollY > 3 * span + 1);
-    let t = shown,
-      k = Math.min(2, Math.floor(t)),
-      u = clamp((t - k - 0.115) / 0.77);
-    if (reduce.matches) u = Math.round(u);
-    const a = scenes[k],
-      b = scenes[k + 1],
-      p = smooth(u),
-      n = k + (p >= 0.5 ? 1 : 0);
-    scenes.forEach((s, i) => {
-      s.style.zIndex = i === k + 1 ? 2 : 0;
-      const show = (i === k && p < 1) || (i === k + 1 && p > 0);
-      s.style.visibility = show ? 'visible' : 'hidden';
-      if (show) {
-        s.style.clipPath = 'none';
-        s.style.opacity = 1;
-        s.querySelector('.copy').style.opacity = 1;
-        if (i < 3) art[i].style.transform = 'none';
-      }
-    });
-    gate.style.display = 'none';
-    if (p > 0 && p < 1) {
-      a.querySelector('.copy').style.opacity = smooth(clamp(1 - u * 2.3));
-      b.querySelector('.copy').style.opacity = smooth(clamp(1 - (1 - u) * 2.3));
-      if (k === 2) {
-        b.style.opacity = p;
-        art[2].style.transform = 'scale(' + (1 + 0.1 * p) + ')';
-      } else {
-        let [w, h, top, x, y] = geometry[k === 0 ? 0 : 2];
-        x = x + (w / 2 - x) * p;
-        y = y + top + (innerHeight / 2 - y) * p;
-        const r = p * Math.hypot(Math.max(x, w - x), Math.max(y, innerHeight - y)) + 1;
-        const origin = x + 'px ' + y + 'px';
-        art[k].style.transformOrigin = x + 'px ' + (y - geometry[k][2]) + 'px';
-        art[k].style.transform = 'scale(' + (1 + 0.3 * p) + ')';
-        art[k + 1].style.transformOrigin = '50% 46%';
-        art[k + 1].style.transform = 'scale(' + (1 + 0.19 * (1 - p)) + ')';
-        gate.className = k ? 'ring' : 'rift';
-        gate.style.transform = 'none';
-        if (k === 0) {
-          const shape = (d) => {
-            let pts = [];
-            for (let j = 0; j < 32; j++) {
-              const angle = (j * Math.PI) / 16 + u * 0.35,
-                rad = r * (1 + (1 - p) * 0.41 * Math.cos(4 * angle - Math.PI)) + d;
-              pts.push(x + rad * Math.cos(angle) + 'px ' + (y + rad * Math.sin(angle)) + 'px');
-            }
-            return 'polygon(' + pts.join(',') + ')';
-          };
-          b.style.clipPath = shape(0);
-          gate.style.clipPath = shape(4);
-          gate.style.zIndex = 1;
-          b.style.zIndex = 2;
-        } else {
-          b.style.clipPath = 'circle(' + r + 'px at ' + origin + ')';
-          gate.style.clipPath = 'none';
-          gate.style.zIndex = 5;
-          gate.style.transform =
-            'translate3d(' + (x - r) + 'px,' + (y - r) + 'px,0) scale(' + r / 400 + ')';
-        }
-        gate.style.display = 'block';
-        gate.style.opacity = Math.min(1, Math.sin(u * Math.PI) * 2);
-      }
-    }
-    a.querySelector('.copy').style.pointerEvents = u > 0.27 ? 'none' : '';
-    b.querySelector('.copy').style.pointerEvents = u < 0.73 ? 'none' : '';
-    if (n !== current) {
-      current = n;
-      scenes.forEach((s, i) => (s.inert = i !== n));
-      $('.jump b').textContent = '0' + (n + 1);
-      all('.dots button').forEach((b, i) => b.setAttribute('aria-current', i === n));
-      $('#next').innerHTML =
-        ['探索享哥宇宙', '找課程與資源', '邀課與選課', '讀實戰筆記'][n] +
-        ' <i>↓</i>';
-    }
-  }
-  function stop() {
-    cancelAnimationFrame(anim);
-    anim = 0;
-    $('#play').textContent = '▶　自動導覽';
-  }
-  function go(i, auto = false) {
-    stop();
-    menu(false);
-    if (scrollY > 3 * span + 1) {
-      scrollTo({ top: i * span, behavior: reduce.matches ? 'instant' : 'smooth' });
-      return;
-    }
-    let start = shown;
-    if (auto && start > 2.95) start = 0;
-    const now = performance.now(),
-      len = Math.abs(i - start) * (auto ? 5300 : 1480);
-    function step(time) {
-      let f = clamp((time - now) / len),
-        v = start + (i - start) * (auto ? f : smooth(f));
-      scrollTo(0, Math.round(v * span));
-      shown = target();
-      draw();
-      if (f < 1) anim = requestAnimationFrame(step);
-      else stop();
-    }
-    if (len < 1 || (reduce.matches && !auto)) scrollTo(0, i * span);
-    else {
-      anim = requestAnimationFrame(step);
-      $('#play').textContent = 'Ⅱ　暫停';
-    }
-  }
-  function menu(on) {
-    $('nav').classList.toggle('show', on);
-    $('#menu').setAttribute('aria-expanded', on);
-  }
-  $('#menu').onclick = () => menu(!$('nav').classList.contains('show'));
-  all('[data-go]').forEach((b) => (b.onclick = () => go(+b.dataset.go)));
-  $('#next').onclick = () => {
-    if (current < 3) return go(current + 1);
-    stop();
-    $('#notes').focus({ preventScroll: true });
-    $('#notes').scrollIntoView({ behavior: reduce.matches ? 'instant' : 'smooth' });
-  };
-  const filters = all('.note-topics button');
-  const list = $('#note-list');
-  const [featured, ...cards] = [...all('#note-list .note'), ...($('#more-notes')?.content.children || [])];
-  filters.forEach(button => {
-    button.onclick = () => {
-      filters.forEach(item => item.setAttribute('aria-pressed', item === button));
-      const selected = button.dataset.cards.split(' ').map(index => cards[index]);
-      selected.forEach(card => card.dataset.trackPlacement = 'home_' + button.textContent);
-      list.replaceChildren(featured, ...selected);
-    };
-  });
-  $('#play').onclick = () => (anim ? stop() : go(3, true));
-  for (const e of ['wheel', 'touchstart', 'keydown'])
-    addEventListener(
-      e,
-      (ev) => {
-        if (e === 'touchstart' && ev.target.closest('button')) return;
-        stop();
-        if (ev.key === 'Escape') menu(false);
-      },
-      { passive: true },
-    );
-  addEventListener(
-    'scroll',
-    () => {
-      if (!anim && !frame) {
-        lastTime = performance.now() - 12;
-        frame = requestAnimationFrame(follow);
-      }
-    },
-    { passive: true },
-  );
-  addEventListener('resize', measure);
-  measure();
-})();
+// 保留舊首頁的四幕錨點。
+function openChapter(){
+  const index=['#a','#b','#c','#d'].indexOf(location.hash)
+  if(index>=0) go(index)
+}
+window.addEventListener('hashchange',openChapter)
+openChapter()
+})()

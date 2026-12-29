@@ -50,11 +50,11 @@
   if (is_home_first_page()) {
     title = aeo.seanverse.title;
     metaDescription = aeo.seanverse.description;
-    shareImage = '/images/seanverse/heroes.webp';
+    shareImage = '/images/seanverse/v010/A.webp';
   }
   %>
   <title><% if (title){ %><%= title %> | <% } %><%= config.title %></title>
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no<%= is_home_first_page() ? ", viewport-fit=cover" : "" %>">
   <% if (config.author) { %>
     <meta name="author" content="<%= config.author %>">
   <% } %>
@@ -78,7 +78,8 @@
 <% if (page.layout === 'courses') { %>
   <%- css('css/course-catalog.css') %>
 <% } else if (is_home_first_page()) { %>
-  <%- css('css/seanverse.css') %>
+  <link rel="preload" as="image" href="<%= url_for('/images/seanverse/v010/A.webp') %>">
+  <link rel="stylesheet" href="<%= url_for('/css/seanverse.css') %>?v=010">
   <% } else { -%>
   <% if (config.highlight.enable){ %>
     <%- css('https://cdn.jsdelivr.net/npm/typeface-source-code-pro@0.0.71/index.min.css') %>
