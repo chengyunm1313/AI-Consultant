@@ -70,7 +70,7 @@
   網址：https://blog.es2idea.com/posts/ai-software-singularity/
   日期：2026-12-27
   摘要：當客戶也能用 AI 開發軟體，為什麼還要買你的產品？享哥從 Boris Cherny 提出的軟體奇點談起，分享用 Codex 開發遊戲、規劃錄影工具的經驗，用 AI 黃金五力檢視工程師的專業與軟體的商業價值。
-  主題：AI自動化、AI工具、Vibe Coding
+  主題：AI工具、AI自動化、Vibe Coding
 
 - OpenGame GUI 與 Godot MCP 怎麼用？從 AI 短劇到一場可玩的 Boss 戰
   網址：https://blog.es2idea.com/posts/opengame-gui-godot-mcp/
