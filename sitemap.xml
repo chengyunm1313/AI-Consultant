@@ -2706,6 +2706,12 @@
   </url>
   
   <url>
+    <loc>https://blog.es2idea.com/tags/Vibe-Coding/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
     <loc>https://blog.es2idea.com/tags/Codex/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -2713,12 +2719,6 @@
   
   <url>
     <loc>https://blog.es2idea.com/tags/MCP/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://blog.es2idea.com/tags/Vibe-Coding/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
@@ -2958,13 +2958,13 @@
   </url>
   
   <url>
-    <loc>https://blog.es2idea.com/tags/Google/</loc>
+    <loc>https://blog.es2idea.com/tags/Google-Colab/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://blog.es2idea.com/tags/Google-Colab/</loc>
+    <loc>https://blog.es2idea.com/tags/Google/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
