@@ -4,7 +4,7 @@ const list = site.data.course_catalog;
 const categories = ['全部課程', ...new Set(list.map(c => c.category))];
 const graph = {
   '@context':'https://schema.org', '@type':'ItemList',
-  name:'享哥的線上課程',
+  name:'享哥 AI 課程總覽',
   itemListElement:list.map((c,i) => ({
     '@type':'ListItem', position:i+1, name:c.title, url:academy+c.path
   }))
@@ -14,15 +14,15 @@ const graph = {
 <a class="skip" href="#main-content">跳到課程</a>
 <header><nav class="shell" aria-label="主要導覽">
   <a class="brand" href="/" aria-label="回到享哥宇宙"><svg viewBox="0 0 48 42" aria-hidden="true"><path fill="#ff5151" d="M1 3H14L45 39H32Z"/><path fill="#fff" d="M46 3H33L23 15L29 22ZM1 39H14L23 28L17 21Z"/><ellipse cx="24" cy="21" rx="25" ry="6" transform="rotate(-24 24 21)" stroke="#ffda90" stroke-width="1.6" fill="none"/></svg>SEANVERSE</a>
-  <a href="/">享哥宇宙</a><a href="/blog/">部落格</a><a href="/courses/" aria-current="page">線上課程</a>
-  <a class="academy" href="<%= academy %>/">線上學院 ↗</a>
+  <a href="/">享哥宇宙</a><a href="/blog/">部落格</a><a href="/courses/" aria-current="page">課程總覽</a>
+  <a class="academy" href="<%= academy %>/?utm_source=blog&amp;utm_medium=referral&amp;utm_campaign=course_catalog">線上學院 ↗</a>
 </nav></header>
 <main id="main-content">
   <section class="hero">
     <div class="shell">
       <div class="eyebrow">SEAN HSU　 /　 COURSES</div>
-      <h1>享哥的<span>線上課程</span></h1>
-      <p>從第一支 AI 短片，到能自動整理預約的 LINE 系統。<br>選一門課，跟著我把它做出來。</p>
+      <h1>享哥的<span>課程總覽</span></h1>
+      <p>先免費試做一支商品短片，再選一門實體工作坊。<br>六門實體課各 6 小時，時間與地點待公布。</p>
     </div>
   </section>
   <div class="shell">
@@ -36,15 +36,15 @@ const graph = {
     </div>
     <section class="cards" aria-label="課程列表">
       <% list.forEach(c => { %>
-      <a class="course" data-category="<%= c.category %>" href="<%= academy + c.path %>?utm_source=blog&amp;utm_medium=referral&amp;utm_campaign=course_catalog&amp;utm_content=<%= c.id %><%= c.trial ? '#trial' : '' %>" data-track-event="course_click" data-track-placement="catalog_<%= c.id %>">
+      <a class="course<%= c.trial ? ' free' : '' %>" data-category="<%= c.category %>" href="<%= academy + c.path %>?utm_source=blog&amp;utm_medium=referral&amp;utm_campaign=course_catalog&amp;utm_content=<%= c.id %><%= c.trial ? '#trial' : '' %>" data-track-event="course_click" data-track-placement="catalog_<%= c.id %>">
         <div class="cover"><img src="/images/courses/<%= c.image %>" alt="">
-          <span class="badge<%= c.trial ? ' trial' : '' %>"><%= c.trial ? '免費試學' : '付費課程' %></span>
+          <span class="badge<%= c.trial ? ' trial' : '' %>"><%= c.trial ? '免費試學' : '實體工作坊' %></span>
         </div>
         <div class="info">
-          <div class="format"><%= c.format %></div>
+          <div class="format"><%= c.format || '6 小時實體班 · 等候開放報名' %></div>
           <h2><%= c.title %></h2>
           <p><%= c.description %></p>
-          <div class="cta"><%= c.trial ? '開始免費試學' : '查看課綱與報名' %><span aria-hidden="true">↗</span></div>
+          <div class="cta"><%= c.trial ? '開始免費試學' : '查看實體課綱' %><span aria-hidden="true">↗</span></div>
         </div>
       </a>
       <% }) %>

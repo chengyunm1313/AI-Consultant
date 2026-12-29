@@ -1,22 +1,44 @@
 - id: product
-  category: AI 影音
+  category: 免費試學
   title: 用 AI 模特拍出第一支帶貨短片
-  format: Google Flow · 3 堂實作
-  description: 準備角色、商品和場景三張圖，跟著示範做出一支 8 秒直式商品短片。第一段免登入。
+  format: Google Flow · 線上免費體驗
+  description: 準備角色、商品和場景三張圖，跟著示範拍出 8 秒直式廣告。第一段免登入，開始實作後可領取提示詞。
   image: product-film.webp
   path: /ai-short-video
   trial: true
-- id: drama
-  category: AI 影音
-  title: AI 短片進階實作
-  format: 自學工作坊 · 文字教學與範本
-  description: 已經會生成短片了？從角色設定、分鏡到剪輯，練習讓同一個角色在不同鏡頭裡保持一致，拍出系列短劇。
-  image: short-drama.webp
-  path: /courses/ai-short-video-advanced
-- id: line
-  category: 業務自動化
-  title: LINE 名片預約 CRM 工作坊
-  format: 2 小時直播實作 · 含回放
-  description: 讓客戶掃 LINE 就能看名片、預約服務，再用 n8n 把預約資料自動整理到 Google Sheets。
-  image: crm-system-v1.webp
-  path: /courses/line-namecard-booking-crm-workshop
+- id: brand
+  category: 品牌行銷
+  title: 【初階】AI 打造品牌 IP｜一人搞定行政文書、社群行銷與短影音廣告
+  description: 把同一份產品資料寫成提案、社群圖卡與廣告腳本，再用 Google Flow 做出第一支短片。
+  image: rei-brand-ip-v1.webp
+  path: /courses/ai-brand-ip-basic
+- id: commerce
+  category: 品牌行銷
+  title: 【初階】AI 打造品牌 IP｜商業定位與認知＋AI 網紅電商實戰課
+  description: 從客群和選品出發，為 AI 網紅定妝、換裝，製作商品代言圖與帶貨影片，練習聯盟行銷。
+  image: rei-influencer-05a-v1.webp
+  path: /courses/ai-influencer-commerce
+- id: filming
+  category: 短影音
+  title: 真人實拍 × AI 特效｜自媒體短影音工作坊
+  description: 用手機拍攝真人帶看，透過首尾幀讓空屋瞬間變裝潢，再用 Codex 和 Remotion 協助剪輯。
+  image: rei-short-video-v1.webp
+  path: /courses/ai-short-video-filming-editing
+- id: agent
+  category: 辦公自動化
+  title: AI Agent 辦公自動化實戰｜一日實體工作坊
+  description: 讓 AI 整理散落的文件、照片和試算表，做成週報、送審信與客戶跟進清單。
+  image: rei-agent-office-v1.webp
+  path: /courses/ai-agent-office-workshop
+- id: gas
+  category: 辦公自動化
+  title: Google App Script 企業行政流程自動化
+  description: 串起 Google 表單、試算表與 Gemini API，練習自動建立報表、寄出通知，做出自己的行政操作介面。
+  image: rei-gas-admin-v1.webp
+  path: /courses/gas-admin-workshop
+- id: web
+  category: 商業網站
+  title: Vibe Coding 實戰｜從個人形象網站、銷售頁到綠界金流
+  description: 先寫網站規格，再用 AI 建立銷售頁和訂單管理功能，走完綠界測試付款與確認信流程。
+  image: rei-vibe-coding-v1.webp
+  path: /courses/vibe-coding-brand-sales-sdd

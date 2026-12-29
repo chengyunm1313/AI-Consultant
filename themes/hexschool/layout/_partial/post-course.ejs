@@ -9,7 +9,7 @@ const path = url_for(page.path);
       <img src="<%= url_for(image) %>" loading="lazy" alt="">
     <% } %>
     <div class="post-learn-copy">
-      <span class="post-learn-meta"><%= image ? '延伸實作' : '享哥線上課程' %><% if (image) { %><span><%= course.format %></span><% } %></span>
+      <span class="post-learn-meta"><%= image ? '延伸實作' : '享哥 AI 課程' %><% if (image) { %><span><%= course.format || '6 小時實體班 · 等候開放報名' %></span><% } %></span>
       <h2 id="learn-heading"><%= course.title %></h2>
       <p><%= course.description %></p>
       <span class="post-learn-button"><%= main.label %> <span aria-hidden="true"><%= image ? '↗' : '→' %></span></span>
