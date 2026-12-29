@@ -1,5 +1,6 @@
 <%
 const { videos, podcasts } = site.data.seanverse;
+const games = site.data.seanverse_games;
 const trailer = videos.find(video => video.id === "mq9tYjDckV4") || videos[0];
 const latest = podcasts[0];
 const { email, same_as } = site.data.aeo.business;
@@ -24,7 +25,7 @@ const media = { videos, podcasts, courses: seanverse_courses() };
 <div class="eyebrow">SEANVERSE ORIGINAL</div>
 <h1 id="drama-title">穿成惡毒女配，<br>霸總卻不肯離婚</h1>
 <p>她只想離婚拿錢走人。<br>偏偏，他聽得見她的心聲。</p>
-<div class="facts"><a href="https://www.facebook.com/share/v/1CRNBqyFzT/" target="_blank" rel="noopener" aria-label="前往 Facebook 看首集原文，瀏覽超過 30 萬">Facebook 首集 <b>30 萬＋</b>瀏覽</a><i></i>連載至 EP29<i></i>2 款衍生遊戲</div>
+<div class="facts"><a href="https://www.facebook.com/share/v/1CRNBqyFzT/" target="_blank" rel="noopener" aria-label="前往 Facebook 看首集原文，瀏覽超過 30 萬">Facebook 首集 <b>30 萬＋</b>瀏覽</a><i></i>連載至 EP29<i></i><%= games.length %> 款衍生遊戲</div>
 <div class="actions"><a class="cta" id="watch" aria-haspopup="dialog" href="https://www.youtube.com/watch?v=<%= trailer.id %>" data-media="<%= trailer.id %>" data-track-event="video_open" data-track-placement="hero_trailer"><svg width="15" height="17" viewBox="0 0 14 16" aria-hidden="true"><path d="M1 1L13 8 1 15Z" fill="currentColor"/></svg>從第一集開始</a><button class="textlink" data-go="1">探索故事宇宙 <span>→</span></button></div>
 </div></section>
 <section class="scene" id="games" aria-labelledby="games-title" inert>
@@ -32,8 +33,11 @@ const media = { videos, podcasts, courses: seanverse_courses() };
 <div class="copy">
 <h2 id="games-title">這次，換你改寫結局。</h2>
 <div class="paths">
-<a data-track-event="game_click" data-track-placement="mahjong" href="https://boss-mahjong.es2idea.com/" target="_blank" rel="noopener"><div><h3>麻將番外篇</h3><p>跟晚晚、景深打臺灣十六張</p></div><span>↗</span></a>
-<a data-track-event="game_click" data-track-placement="duanyun" href="https://reborn-villainess.es2idea.com/" target="_blank" rel="noopener"><div><h3>斷雲橋</h3><p>你救到的是人，還是鴨子？</p></div><span>↗</span></a>
+<% games.forEach(game => { %>
+  <a data-track-event="game_click" data-track-placement="<%= game.placement %>" href="<%= game.url %>" target="_blank" rel="noopener">
+    <div><h3><%= game.title %></h3><p><%= game.description %></p></div><span aria-hidden="true">↗</span>
+  </a>
+<% }) %>
 </div></div></section>
 <section class="scene" id="studio" aria-labelledby="studio-title" inert>
 <div class="art"><img src="/images/seanverse/v010/C.webp" alt="徐享在剪輯室，雙螢幕上是蘇晚晚與傅景深的短劇和遊戲"></div>
@@ -90,9 +94,10 @@ const media = { videos, podcasts, courses: seanverse_courses() };
 </dialog>
 <dialog id="making" aria-labelledby="making-title">
 <div class="bar"><h2 id="making-title">享哥的創作手記</h2><button class="close" aria-label="關閉幕後創作">×</button></div>
-<div class="making-content"><img alt="一部短劇延伸出兩款遊戲" src="/images/seanverse/v010/B.webp">
+<div class="making-content"><img alt="晚晚和景深身旁的小說書頁化為麻將桌與斷雲橋" src="/images/seanverse/v010/B.webp">
 <h3>先讓觀眾聽見晚晚的心聲</h3><p>她想拿錢離婚，他偏偏有讀心術。拍兩人對戲，最有趣的是讓晚晚說完一句場面話，再切到景深忍笑的表情。觀眾就知道，他又聽見了。</p>
 <h3>把劇情裡的選擇交給玩家</h3><p>麻將番外篇把兩人的鬥嘴搬上牌桌。《斷雲橋》則把晚晚救人的那一刻留給玩家。如果換成你，會照著系統的命令做嗎？</p>
+<h3>把離婚協議寫成賽道</h3><p>在《賽車番外・第 99 次起跑》裡，晚晚把離婚協議寫成了賽道。跑完六關，翻開未公開的手稿，最後那一頁就交給你用金筆寫下結局。</p>
 <div class="reading"><a href="/posts/world-apart-ai-drama-game/" target="_blank" rel="noopener">讀短劇與遊戲案例 ↗</a><a href="/posts/ai-short-drama-ip-monetization/" target="_blank" rel="noopener">讀 IP 經營解析 ↗</a></div>
 <button class="cta" data-go="3">查看課程與企業邀約 <span>→</span></button>
 </div></dialog>
