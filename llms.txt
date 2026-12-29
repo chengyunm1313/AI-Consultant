@@ -36,6 +36,12 @@
 
 ## 最新文章
 
+- 【AI 黃金還是垃圾？】當客戶自己也會用 AI，為什麼還要付錢給你？
+  網址：https://blog.es2idea.com/posts/ai-professional-value/
+  日期：2026-12-29
+  摘要：客戶自己用 Suno 就能生成一首歌，為什麼還要花錢找音樂人？從徐人崢視訊接案時的一段現場演奏，到我製作原創 AI 短劇的經驗，用 AI 黃金五力拆解專業判斷、服務體驗與成果責任如何讓客戶願意付費。
+  主題：生成式AI、商業模式、專業價值
+
 - 【AI 黃金還是垃圾？】日本超商模擬器爆紅，當玩家為了玩遊戲而主動學日文，AI 正在改寫教育產業
   網址：https://blog.es2idea.com/posts/ai-game-based-learning/
   日期：2026-12-27
@@ -100,12 +106,6 @@
   網址：https://blog.es2idea.com/posts/ai-gold-or-trash/
   日期：2026-12-22
   摘要：AI 幫你省了兩小時，卻得花三小時修改，算不算提升生產力？享哥從 AI 短劇、互動遊戲與企業估價單辨識談起，分享需求、品質、差異、效益與資產五大指標，帶你為自己的 AI 產出打分數。
-  主題：AI工具、內容行銷、Vibe Coding
-
-- OpenAI GPT-Ada 登場！小團隊用 AI 兩週做出 3D 遊戲原型，2027 年的遊戲產業會變成什麼樣子？
-  網址：https://blog.es2idea.com/posts/gpt-ada-game-development/
-  日期：2026-12-22
-  摘要：OpenAI 小團隊用 GPT-Ada 和 Unreal Engine，約兩週做出可下載的 3D 遊戲原型《CRITTERZ》。從我把 AI 短劇延伸成《斷雲橋》的經驗，聊聊 2027 年遊戲開發成本、玩家注意力與原創 IP 的價值。
   主題：AI工具、內容行銷、Vibe Coding
 
 ## 語言
