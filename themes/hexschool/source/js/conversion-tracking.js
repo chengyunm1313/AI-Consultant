@@ -47,6 +47,7 @@
       if (eventName !== 'post_course_view') params.link_url = link.href;
     }
 
+    window.seanV11?.click(eventName, params);
     if (typeof window.gtag === 'function') {
       window.gtag('event', eventName, params);
       return;
