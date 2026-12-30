@@ -66,317 +66,408 @@
   <script src="/js/copy-code.js"></script>
   
 
+  
+<link rel="stylesheet" href="/css/sv-nav.css">
+
+  
+    
+<link rel="stylesheet" href="/css/journal.css">
+
+    <script defer src="/js/journal.js"></script>
+  
 <meta name="generator" content="Hexo 8.1.2"></head>
 
-<body class="site-v1">
+<body class="site-v1 sv-journal">
   <a class="site-skip-link" href="#main-content">跳到主要內容</a>
   
-<header class="site-header" data-site-header>
-  <nav class="site-nav" aria-label="主要導覽">
-    <div class="container">
-      <div class="site-nav__bar">
-        <a class="site-brand" href="/" aria-label="回到徐享 AI 工作流顧問首頁">
-          <img class="site-brand__logo" src="/images/site-v1/brand-lockup-v2-inverse.svg" width="420" height="80" alt="徐享 AI WORKFLOW STUDIO">
-        </a>
-        <button class="site-nav__toggle navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#siteNavMenu" aria-controls="siteNavMenu" aria-expanded="false" aria-label="開啟導覽選單">
-          <span class="site-nav__toggle-label">選單</span>
-          <span class="material-symbols-outlined" aria-hidden="true">menu</span>
-        </button>
+<header class="sv-header" data-site-header>
+  <div class="sv-bar">
+    <a class="sv-logo" href="/" aria-label="享哥宇宙首頁" >
+      <svg viewBox="0 0 48 42" aria-hidden="true"><path fill="#ff5151" d="M1 3H14L45 39H32Z"/><path fill="#fff" d="M46 3H33L23 15L29 22ZM1 39H14L21 31L15 24Z"/><ellipse cx="24" cy="21" rx="25" ry="6" transform="rotate(-24 24 21)" stroke="#ffda90" stroke-width="1.6" fill="none"/></svg>SEANVERSE
+    </a>
+    <button type="button" class="sv-toggle" aria-label="導覽選單" aria-expanded="false" aria-controls="sv-menu"><i></i><i></i></button>
+    <div role="navigation" aria-label="主要導覽" id="sv-menu">
+      
+      <div class="sv-item">
+        <a href="/#a" 
+          
+          >原創作品</a>
+        
+          <button class="sv-expand" type="button" aria-label="展開原創作品" aria-expanded="false" aria-controls="sv-group-0"></button>
+          <div class="sv-drop" id="sv-group-0">
+            
+              <a href="/#a" 
+                >原創短劇</a>
+            
+              <a href="/#b" 
+                >衍生遊戲</a>
+            
+              <a href="/#c" 
+                >幕後創作</a>
+            
+              <a href="/sean-verse/" 
+                >原創小說</a>
+            
+          </div>
+        
       </div>
+      
+      <div class="sv-item sv-current">
+        <a href="/blog/" 
+          
+          >AI 實戰筆記</a>
+        
+      </div>
+      
+      <div class="sv-item">
+        <a href="/courses/" 
+          
+          data-track-event="course_catalog_click" data-track-placement="navigation"
+            
+          >課程總覽</a>
+        
+      </div>
+      
+      <div class="sv-item">
+        <a href="/service/" 
+          
+          >企業服務</a>
+        
+          <button class="sv-expand" type="button" aria-label="展開企業服務" aria-expanded="false" aria-controls="sv-group-3"></button>
+          <div class="sv-drop" id="sv-group-3">
+            
+              <a href="/service/" 
+                >顧問服務</a>
+            
+              <a href="/works/" 
+                >技術案例</a>
+            
+              <a href="/contact/" 
+                data-track-event="contact_page_click" data-track-placement="navigation">合作洽詢</a>
+            
+          </div>
+        
+      </div>
+      
+      <div class="sv-item">
+        <a href="/collection/" 
+          
+          >關於享哥</a>
+        
+      </div>
+      
+      <button class="sv-assistant" type="button" hidden>開啟享哥 AI 助理</button>
+    </div>
+    <a class="sv-invite" href="https://course.es2idea.com/corporate-training?utm_source=blog&amp;utm_medium=referral&amp;utm_campaign=navigation" target="_blank" rel="noopener"
+      data-track-event="contact_cta_click" data-track-placement="navigation" data-track-method="training"
+      >企業邀課 ↗</a>
+  </div>
+  
+</header>
+<script defer src="/js/sv-nav.js?v=012"></script>
 
-      <div class="collapse navbar-collapse" id="siteNavMenu">
-        <div class="site-nav__groups">
+
+  
+<main class="jr" id="main-content">
+  <div class="jr-mast">
+    <div>
+      <div class="jr-label"><a href="/blog/">Seanverse　/　Journal</a></div>
+      <h1>文章歸檔</h1>
+    </div>
+    <form class="jr-search" role="search" action="/blog/">
+      <button aria-label="搜尋全部文章"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
+      <input type="search" name="q" aria-label="搜尋全部文章或標籤" placeholder="搜尋文章或標籤">
+    </form>
+  </div>
+  
+  <section id="jr-results" data-index="/blog/articles.json" data-size="10" aria-label="文章列表">
+    <div class="jr-tools">
+      <a href="/blog/">← 所有文章</a>
+      <div class="jr-options">
+        
+        <select aria-label="依分類瀏覽">
+          <option value="/blog/">所有分類</option>
           
-            <div class="site-nav__group">
-              <span class="site-nav__group-label">服務</span>
-              <div class="site-nav__group-links">
-                
-                  <a
-                    class="site-nav__link"
-                    href="/service"
-                    
-                    
-                  >
-                    <span>完整服務</span>
-                    
-                  </a>
-                
-                  <a
-                    class="site-nav__link site-nav__link--cta"
-                    href="/contact"
-                    
-                    data-track-event="contact_page_click" data-track-placement="navigation"
-                  >
-                    <span>合作洽詢</span>
-                    <span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span>
-                  </a>
-                
-              </div>
-            </div>
+            <option value="/categories/AEO/" >AEO</option>
           
-            <div class="site-nav__group">
-              <span class="site-nav__group-label">案例</span>
-              <div class="site-nav__group-links">
-                
-                  <a
-                    class="site-nav__link"
-                    href="/works"
-                    
-                    
-                  >
-                    <span>作品集</span>
-                    
-                  </a>
-                
-                  <a
-                    class="site-nav__link"
-                    href="/ai-agent"
-                    
-                    
-                  >
-                    <span>AI Agent</span>
-                    
-                  </a>
-                
-                  <a
-                    class="site-nav__link"
-                    href="/n8n-automation"
-                    
-                    
-                  >
-                    <span>n8n 自動化</span>
-                    
-                  </a>
-                
-              </div>
-            </div>
+            <option value="/categories/AI%E5%B7%A5%E5%85%B7/" >AI工具</option>
           
-            <div class="site-nav__group">
-              <span class="site-nav__group-label">知識</span>
-              <div class="site-nav__group-links">
-                
-                  <a
-                    class="site-nav__link"
-                    href="/courses/"
-                    
-                    
-                  >
-                    <span>線上課程</span>
-                    
-                  </a>
-                
-                  <a
-                    class="site-nav__link"
-                    href="/blog"
-                    
-                    
-                  >
-                    <span>部落格</span>
-                    
-                  </a>
-                
-              </div>
-            </div>
+            <option value="/categories/AI%E8%87%AA%E5%8B%95%E5%8C%96/" >AI自動化</option>
           
-            <div class="site-nav__group">
-              <span class="site-nav__group-label">創作</span>
-              <div class="site-nav__group-links">
-                
-                  <a
-                    class="site-nav__link"
-                    href="/sean-verse"
-                    
-                    
-                  >
-                    <span>享哥宇宙</span>
-                    
-                  </a>
-                
-              </div>
-            </div>
+            <option value="/categories/SEO/" >SEO</option>
           
-            <div class="site-nav__group">
-              <span class="site-nav__group-label">關於</span>
-              <div class="site-nav__group-links">
-                
-                  <a
-                    class="site-nav__link"
-                    href="/collection"
-                    
-                    
-                  >
-                    <span>關於享哥</span>
-                    
-                  </a>
-                
-              </div>
-            </div>
+            <option value="/categories/Vibe-Coding/" >Vibe Coding</option>
           
-        </div>
+            <option value="/categories/%E5%80%8B%E4%BA%BA%E8%B3%87%E6%96%99%E4%BF%9D%E8%AD%B7/" >個人資料保護</option>
+          
+            <option value="/categories/%E5%89%B5%E6%A5%AD%E6%80%9D%E7%B6%AD/" >創業思維</option>
+          
+            <option value="/categories/%E5%95%86%E6%A5%AD%E7%AD%96%E7%95%A5/" >商業策略</option>
+          
+            <option value="/categories/%E5%B0%8F%E8%AA%AA/" >小說</option>
+          
+            <option value="/categories/%E6%95%B8%E4%BD%8D%E8%BD%89%E5%9E%8B/" >數位轉型</option>
+          
+            <option value="/categories/%E7%94%9F%E6%88%90%E5%BC%8FAI%E6%87%89%E7%94%A8/" >生成式AI應用</option>
+          
+            <option value="/categories/%E7%B6%B2%E8%B7%AF%E8%A1%8C%E9%8A%B7/" >網路行銷</option>
+          
+            <option value="/categories/%E8%81%B7%E5%A0%B4%E6%BA%9D%E9%80%9A/" >職場溝通</option>
+          
+            <option value="/categories/%E8%BB%9F%E9%AB%94%E9%96%8B%E7%99%BC/" >軟體開發</option>
+          
+        </select>
+        
+        <select aria-label="依標籤瀏覽">
+          <option value="/blog/">所有標籤</option>
+          
+            <option value="/tags/AEO/" >AEO</option>
+          
+            <option value="/tags/AI-Agent/" >AI Agent</option>
+          
+            <option value="/tags/AI-Coding/" >AI Coding</option>
+          
+            <option value="/tags/AI%E4%B8%BB%E6%AC%8A/" >AI主權</option>
+          
+            <option value="/tags/AI%E5%89%B5%E6%A5%AD/" >AI創業</option>
+          
+            <option value="/tags/AI%E5%B7%A5%E5%85%B7/" >AI工具</option>
+          
+            <option value="/tags/AI%E6%95%85%E4%BA%8B/" >AI故事</option>
+          
+            <option value="/tags/AI%E7%B9%AA%E5%9C%96/" >AI繪圖</option>
+          
+            <option value="/tags/AI%E8%87%AA%E5%8B%95%E5%8C%96/" >AI自動化</option>
+          
+            <option value="/tags/AI%E9%A2%A8%E9%9A%AA%E6%8E%A7%E7%AE%A1/" >AI風險控管</option>
+          
+            <option value="/tags/API%E4%B8%B2%E6%8E%A5/" >API串接</option>
+          
+            <option value="/tags/Antigravity/" >Antigravity</option>
+          
+            <option value="/tags/ChatGPT/" >ChatGPT</option>
+          
+            <option value="/tags/Claude/" >Claude</option>
+          
+            <option value="/tags/Claude-API/" >Claude API</option>
+          
+            <option value="/tags/Cloudflare/" >Cloudflare</option>
+          
+            <option value="/tags/Codex/" >Codex</option>
+          
+            <option value="/tags/Cursor/" >Cursor</option>
+          
+            <option value="/tags/Electron/" >Electron</option>
+          
+            <option value="/tags/Facebook%E6%A9%9F%E5%99%A8%E4%BA%BA/" >Facebook機器人</option>
+          
+            <option value="/tags/GEO/" >GEO</option>
+          
+            <option value="/tags/GSAP/" >GSAP</option>
+          
+            <option value="/tags/Gemini/" >Gemini</option>
+          
+            <option value="/tags/Git/" >Git</option>
+          
+            <option value="/tags/Google/" >Google</option>
+          
+            <option value="/tags/Google-Colab/" >Google Colab</option>
+          
+            <option value="/tags/Google-Vids/" >Google Vids</option>
+          
+            <option value="/tags/Higgsfield/" >Higgsfield</option>
+          
+            <option value="/tags/LINE/" >LINE</option>
+          
+            <option value="/tags/MCP/" >MCP</option>
+          
+            <option value="/tags/Meta-Ads/" >Meta Ads</option>
+          
+            <option value="/tags/NotebookLM/" >NotebookLM</option>
+          
+            <option value="/tags/PWA/" >PWA</option>
+          
+            <option value="/tags/Playwright/" >Playwright</option>
+          
+            <option value="/tags/Power-Automate/" >Power Automate</option>
+          
+            <option value="/tags/RAG/" >RAG</option>
+          
+            <option value="/tags/Remotion/" >Remotion</option>
+          
+            <option value="/tags/SEO/" >SEO</option>
+          
+            <option value="/tags/Seedance/" >Seedance</option>
+          
+            <option value="/tags/Tauri/" >Tauri</option>
+          
+            <option value="/tags/VLM/" >VLM</option>
+          
+            <option value="/tags/Vibe-Coding/" >Vibe Coding</option>
+          
+            <option value="/tags/Zeabur/" >Zeabur</option>
+          
+            <option value="/tags/n8n/" >n8n</option>
+          
+            <option value="/tags/n8n%E6%96%B0%E6%89%8B%E6%95%99%E5%AD%B8/" >n8n新手教學</option>
+          
+            <option value="/tags/%E4%BA%AB%E5%93%A5%E5%AE%87%E5%AE%99/" >享哥宇宙</option>
+          
+            <option value="/tags/%E4%BC%81%E6%A5%AD%E6%95%99%E8%82%B2%E8%A8%93%E7%B7%B4/" >企業教育訓練</option>
+          
+            <option value="/tags/%E5%80%8B%E4%BA%BA%E5%93%81%E7%89%8C/" >個人品牌</option>
+          
+            <option value="/tags/%E5%85%A7%E5%AE%B9%E8%A1%8C%E9%8A%B7/" >內容行銷</option>
+          
+            <option value="/tags/%E5%89%8D%E7%AB%AF%E6%9E%B6%E6%A7%8B/" >前端架構</option>
+          
+            <option value="/tags/%E5%8F%B0%E7%81%A3%E6%B0%91%E9%96%93%E4%BF%A1%E4%BB%B0/" >台灣民間信仰</option>
+          
+            <option value="/tags/%E5%90%91%E9%87%8F%E8%B3%87%E6%96%99%E5%BA%AB/" >向量資料庫</option>
+          
+            <option value="/tags/%E5%95%86%E6%A5%AD%E6%A8%A1%E5%BC%8F/" >商業模式</option>
+          
+            <option value="/tags/%E5%95%86%E6%A5%AD%E7%AD%96%E7%95%A5/" >商業策略</option>
+          
+            <option value="/tags/%E5%A5%87%E5%B9%BB%E5%96%9C%E5%8A%87/" >奇幻喜劇</option>
+          
+            <option value="/tags/%E5%B0%88%E6%A5%AD%E5%83%B9%E5%80%BC/" >專業價值</option>
+          
+            <option value="/tags/%E5%B7%A5%E4%BD%9C%E6%B5%81/" >工作流</option>
+          
+            <option value="/tags/%E5%BD%B1%E9%9F%B3%E8%A1%8C%E9%8A%B7/" >影音行銷</option>
+          
+            <option value="/tags/%E6%8A%80%E8%A1%93%E9%81%B8%E5%9E%8B/" >技術選型</option>
+          
+            <option value="/tags/%E7%94%9F%E6%88%90%E5%BC%8FAI/" >生成式AI</option>
+          
+            <option value="/tags/%E7%9F%A5%E8%AD%98%E8%AE%8A%E7%8F%BE/" >知識變現</option>
+          
+            <option value="/tags/%E7%A4%BE%E7%BE%A4%E8%87%AA%E5%8B%95%E5%8C%96/" >社群自動化</option>
+          
+            <option value="/tags/%E7%A4%BE%E7%BE%A4%E8%A1%8C%E9%8A%B7/" >社群行銷</option>
+          
+            <option value="/tags/%E7%A7%91%E5%B9%BB%E5%96%9C%E5%8A%87/" >科幻喜劇</option>
+          
+            <option value="/tags/%E8%81%B7%E5%A0%B4%E6%BA%9D%E9%80%9A/" >職場溝通</option>
+          
+            <option value="/tags/%E8%87%AA%E5%8B%95%E5%8C%96%E8%AC%9B%E5%B8%AB%E6%87%89%E7%94%A8/" >自動化講師應用</option>
+          
+            <option value="/tags/%E8%B3%87%E6%96%99%E8%99%95%E7%90%86/" >資料處理</option>
+          
+            <option value="/tags/%E9%81%8A%E6%88%B2%E5%BC%8F%E5%AD%B8%E7%BF%92/" >遊戲式學習</option>
+          
+            <option value="/tags/%E9%9B%B2%E7%AB%AF%E9%83%A8%E7%BD%B2/" >雲端部署</option>
+          
+        </select>
+        
+        <select aria-label="依月份歸檔">
+          <option value="/archives/">月份歸檔</option>
+          <option value="/archives/2026/12/" >2026/12</option><option value="/archives/2026/11/" >2026/11</option><option value="/archives/2026/10/" >2026/10</option><option value="/archives/2026/09/" >2026/09</option><option value="/archives/2026/08/" >2026/08</option><option value="/archives/2026/07/" >2026/07</option><option value="/archives/2026/05/" >2026/05</option><option value="/archives/2026/04/" >2026/04</option><option value="/archives/2026/03/" >2026/03</option><option value="/archives/2026/01/" >2026/01</option><option value="/archives/2025/12/" >2025/12</option><option value="/archives/2025/10/" >2025/10</option><option value="/archives/2025/09/" >2025/09</option><option value="/archives/2025/08/" >2025/08</option><option value="/archives/2025/07/" >2025/07</option><option value="/archives/2025/06/" >2025/06</option><option value="/archives/2025/05/" >2025/05</option><option value="/archives/2025/04/" >2025/04</option>
+        </select>
       </div>
     </div>
-  </nav>
-</header>
+    <div class="jr-status" role="status"></div>
+    <div class="jr-cards">
+      
+<a class="jr-card" href="/posts/365-free-ai-marketing-skills/">
+  <div class="jr-crop">
+    <img loading="lazy" src="/images/cover218.webp" style="object-position:center" alt="">
+  </div>
+  <div class="jr-meta"><span>生成式AI應用</span><time datetime="2026-10-11">2026.10.11</time></div>
+  <h3>365 個免費 AI 行銷 Skills 開源了！我用一個賣雞排的案例，帶你實際玩一次</h3>
+  <p>邱煜庭開源 365 個免費 AI 行銷 Skills！本文用雞排店的 5,000 元促銷預算示範，從上傳 INDEX.md、挑選方法包到核對貢獻毛利，搭配三組可直接使用的提示詞，練習讓 AI 協助判斷活動是否值…</p>
+</a>
 
+<a class="jr-card" href="/posts/ai-character-consistency-guide/">
+  <div class="jr-crop">
+    <img loading="lazy" src="/images/cover217.webp" style="object-position:center" alt="">
+  </div>
+  <div class="jr-meta"><span>生成式AI應用</span><time datetime="2026-10-11">2026.10.11</time></div>
+  <h3>AI 角色一致性實用教學：男生、女生設定與社群、電商、短影音中文提示詞</h3>
+  <p>想讓同一位 AI 人物出現在社群、電商與短影音？本篇從男性、女性與真人照片的主參考圖開始，教你拆分固定特徵與本次任務，提供課程宣傳、商品換裝、街舞起始畫面及局部修正的中文提示詞，並說明角色一致性的檢查方式與限制…</p>
+</a>
 
-  <main id="main-content" class="archive-page">
-  <section class="container py-9">
-  
-    
-    
-      
-      
-        
-        
-        <section class="container py-9">
-          <div class="archive-year text-center text-primary-500 fs-3 mb-7">
-            2026
-          </div>
-          <div class="row row-gap-6 archive-posts">
-      
-      <div class="col-12 col-md-6">
-        <div class="card shadow-sm p-5 rounded-4 h-100">
-          <div class="text-primary-400 fs-6 mb-2">10月11日</div>
-          <h3 class="h5 mb-0">
-            <a href="/posts/365-free-ai-marketing-skills/" class="text-primary-700 text-decoration-none">
-              365 個免費 AI 行銷 Skills 開源了！我用一個賣雞排的案例，帶你實際玩一次
-            </a>
-          </h3>
-        </div>
-      </div>
-    
-      
-      
-      <div class="col-12 col-md-6">
-        <div class="card shadow-sm p-5 rounded-4 h-100">
-          <div class="text-primary-400 fs-6 mb-2">10月11日</div>
-          <h3 class="h5 mb-0">
-            <a href="/posts/ai-character-consistency-guide/" class="text-primary-700 text-decoration-none">
-              AI 角色一致性實用教學：男生、女生設定與社群、電商、短影音中文提示詞
-            </a>
-          </h3>
-        </div>
-      </div>
-    
-      
-      
-      <div class="col-12 col-md-6">
-        <div class="card shadow-sm p-5 rounded-4 h-100">
-          <div class="text-primary-400 fs-6 mb-2">10月11日</div>
-          <h3 class="h5 mb-0">
-            <a href="/posts/doubao-dance-mg-four-part-prompts/" class="text-primary-700 text-decoration-none">
-              豆包街舞 × MG 四段提示詞教學：讓舞者推開畫框，做出 40 秒雙版本合輯
-            </a>
-          </h3>
-        </div>
-      </div>
-    
-      
-      
-      <div class="col-12 col-md-6">
-        <div class="card shadow-sm p-5 rounded-4 h-100">
-          <div class="text-primary-400 fs-6 mb-2">10月11日</div>
-          <h3 class="h5 mb-0">
-            <a href="/posts/yaml-image-deck-codex-guide/" class="text-primary-700 text-decoration-none">
-              用 Codex 製作風格一致的 AI 簡報：YAML Image Deck 實作教學
-            </a>
-          </h3>
-        </div>
-      </div>
-    
-      
-      
-      <div class="col-12 col-md-6">
-        <div class="card shadow-sm p-5 rounded-4 h-100">
-          <div class="text-primary-400 fs-6 mb-2">10月10日</div>
-          <h3 class="h5 mb-0">
-            <a href="/posts/doubao-seedance-mg-dance-video/" class="text-primary-700 text-decoration-none">
-              豆包 AI 跳舞影片完整教學：從角色生圖、中文提示詞到 10 秒 K-pop 街舞＋MG 動態特效
-            </a>
-          </h3>
-        </div>
-      </div>
-    
-      
-      
-      <div class="col-12 col-md-6">
-        <div class="card shadow-sm p-5 rounded-4 h-100">
-          <div class="text-primary-400 fs-6 mb-2">10月9日</div>
-          <h3 class="h5 mb-0">
-            <a href="/posts/doubao-seedance-dance-video-tutorial/" class="text-primary-700 text-decoration-none">
-              零基礎 AI 跳舞影片教學：用豆包寫專業舞蹈提示詞，10 秒也能跳出節奏感
-            </a>
-          </h3>
-        </div>
-      </div>
-    
-      
-      
-      <div class="col-12 col-md-6">
-        <div class="card shadow-sm p-5 rounded-4 h-100">
-          <div class="text-primary-400 fs-6 mb-2">10月9日</div>
-          <h3 class="h5 mb-0">
-            <a href="/posts/ai-motion-graphics-video-tutorial/" class="text-primary-700 text-decoration-none">
-              不會剪片也能做 MG 動畫：用 Codex、Claude、Canvas 與 FFmpeg 從零入門
-            </a>
-          </h3>
-        </div>
-      </div>
-    
-      
-      
-      <div class="col-12 col-md-6">
-        <div class="card shadow-sm p-5 rounded-4 h-100">
-          <div class="text-primary-400 fs-6 mb-2">10月8日</div>
-          <h3 class="h5 mb-0">
-            <a href="/posts/claude-startups-team-api-credits/" class="text-primary-700 text-decoration-none">
-              Claude for Startups 申請指南：一年 Claude Team 與 1,000 美元 API 額度
-            </a>
-          </h3>
-        </div>
-      </div>
-    
-      
-      
-      <div class="col-12 col-md-6">
-        <div class="card shadow-sm p-5 rounded-4 h-100">
-          <div class="text-primary-400 fs-6 mb-2">10月8日</div>
-          <h3 class="h5 mb-0">
-            <a href="/posts/artcraft-adobe-alternatives/" class="text-primary-700 text-decoration-none">
-              【Adobe 全家桶替代品來了？7 套開源創作工具開始為 AI Agent 設計】
-            </a>
-          </h3>
-        </div>
-      </div>
-    
-      
-      
-      <div class="col-12 col-md-6">
-        <div class="card shadow-sm p-5 rounded-4 h-100">
-          <div class="text-primary-400 fs-6 mb-2">10月4日</div>
-          <h3 class="h5 mb-0">
-            <a href="/posts/automate-later-build-better-agents/" class="text-primary-700 text-decoration-none">
-              AI 不會讓你的工作更輕鬆，只會讓你有能力接下更大的工作
-            </a>
-          </h3>
-        </div>
-      </div>
-    
-    
-        </div></section>
-    
-  
+<a class="jr-card" href="/posts/doubao-dance-mg-four-part-prompts/">
+  <div class="jr-crop">
+    <img loading="lazy" src="/images/cover216.webp" style="object-position:center" alt="">
+  </div>
+  <div class="jr-meta"><span>生成式AI應用</span><time datetime="2026-10-11">2026.10.11</time></div>
+  <h3>豆包街舞 × MG 四段提示詞教學：讓舞者推開畫框，做出 40 秒雙版本合輯</h3>
+  <p>從舞步觸發黑色畫框，到雙手推框、立體文字與乾淨收尾，拆解豆包街舞 × MG 的四段各 10 秒中文提示詞。附逐秒參考圖、完整提示詞下載包、局部修正方法，以及雙版本合輯與連續 40 秒的接續差異。</p>
+</a>
 
-  
-    <nav id="page-nav" class="text-center mt-7">
-      
-      <a class="extend prev" rel="prev" href="/archives/page/7/">&laquo; 上一頁</a><a class="page-number" href="/archives/">1</a><span class="space">&hellip;</span><a class="page-number" href="/archives/page/6/">6</a><a class="page-number" href="/archives/page/7/">7</a><span class="page-number current">8</span><a class="page-number" href="/archives/page/9/">9</a><a class="page-number" href="/archives/page/10/">10</a><span class="space">&hellip;</span><a class="page-number" href="/archives/page/29/">29</a><a class="extend next" rel="next" href="/archives/page/9/">下一頁 &raquo;</a>
+<a class="jr-card" href="/posts/yaml-image-deck-codex-guide/">
+  <div class="jr-crop">
+    <img loading="lazy" src="/images/cover215.webp" style="object-position:center" alt="">
+  </div>
+  <div class="jr-meta"><span>生成式AI應用</span><time datetime="2026-10-11">2026.10.11</time></div>
+  <h3>用 Codex 製作風格一致的 AI 簡報：YAML Image Deck 實作教學</h3>
+  <p>不用先學 YAML，也能讓 Codex 製作風格一致的 AI 簡報。本文以 8 頁小店社群教學為例，帶你準備教材、建立規格、確認黃金樣張、分批生圖與組裝可編輯 PPTX，附各階段提示詞及練習素材包。</p>
+</a>
+
+<a class="jr-card" href="/posts/doubao-seedance-mg-dance-video/">
+  <div class="jr-crop">
+    <img loading="lazy" src="/images/cover214.webp" style="object-position:center" alt="">
+  </div>
+  <div class="jr-meta"><span>生成式AI應用</span><time datetime="2026-10-10">2026.10.10</time></div>
+  <h3>豆包 AI 跳舞影片完整教學：從角色生圖、中文提示詞到 10 秒 K-pop 街舞＋MG 動態特效</h3>
+  <p>從角色參考圖到 10 秒 K-pop 舞蹈 MV，帶你用豆包整理 Seedance 提示詞，安排腳步、運鏡與 Motion Graphics 觸發條件。附中英提示詞、角色圖流程、生成 QA 與常見問題，並說明模…</p>
+</a>
+
+<a class="jr-card" href="/posts/doubao-seedance-dance-video-tutorial/">
+  <div class="jr-crop">
+    <img loading="lazy" src="/images/cover210.webp" style="object-position:center" alt="">
+  </div>
+  <div class="jr-meta"><span>生成式AI應用</span><time datetime="2026-10-09">2026.10.09</time></div>
+  <h3>零基礎 AI 跳舞影片教學：用豆包寫專業舞蹈提示詞，10 秒也能跳出節奏感</h3>
+  <p>零基礎也能開始做 AI 跳舞影片。本文帶你用豆包規劃 10 秒舞蹈分鏡，描述動作、重心、表情與節奏，再交給 Seedance 生成；附可複製提示詞、三階段練習與常見問題，並說明版本與音樂授權限制。</p>
+</a>
+
+<a class="jr-card" href="/posts/ai-motion-graphics-video-tutorial/">
+  <div class="jr-crop">
+    <img loading="lazy" src="/images/cover209.webp" style="object-position:center" alt="">
+  </div>
+  <div class="jr-meta"><span>生成式AI應用</span><time datetime="2026-10-09">2026.10.09</time></div>
+  <h3>不會剪片也能做 MG 動畫：用 Codex、Claude、Canvas 與 FFmpeg 從零入門</h3>
+  <p>想用 AI 做 MG 動畫，卻卡在剪輯與輸出？本文從 Canvas、Playwright、FFmpeg 起步，帶你逐格渲染動畫、合成 MP4、加入旁白與驗收，再延伸成互動網站與教學素材。</p>
+</a>
+
+<a class="jr-card" href="/posts/claude-startups-team-api-credits/">
+  <div class="jr-crop">
+    <img loading="lazy" src="/images/cover208.webp" style="object-position:center" alt="">
+  </div>
+  <div class="jr-meta"><span>生成式AI應用</span><time datetime="2026-10-08">2026.10.08</time></div>
+  <h3>Claude for Startups 申請指南：一年 Claude Team 與 1,000 美元 API 額度</h3>
+  <p>Claude for Startups 提供一年 Claude Team、1,000 美元 API 額度及合作夥伴優惠。本文整理 2026 年官方資格、五席限制、額度期限與申請方式，帶你先判斷公司是否符合條件。</p>
+</a>
+
+<a class="jr-card" href="/posts/artcraft-adobe-alternatives/">
+  <div class="jr-crop">
+    <img loading="lazy" src="/images/cover207.webp" style="object-position:center" alt="">
+  </div>
+  <div class="jr-meta"><span>AI工具</span><time datetime="2026-10-08">2026.10.08</time></div>
+  <h3>【Adobe 全家桶替代品來了？7 套開源創作工具開始為 AI Agent 設計】</h3>
+  <p>ArtCraft Crafting Apps 公開七套 Rust 創作工具，涵蓋修圖、剪輯、特效與排版，並把 CLI、JSON Control Channel、MCP 納入操作架構。本文整理 FilmCraft…</p>
+</a>
+
+<a class="jr-card" href="/posts/automate-later-build-better-agents/">
+  <div class="jr-crop">
+    <img loading="lazy" src="/images/cover206.webp" style="object-position:center" alt="">
+  </div>
+  <div class="jr-meta"><span>AI自動化</span><time datetime="2026-10-04">2026.10.04</time></div>
+  <h3>AI 不會讓你的工作更輕鬆，只會讓你有能力接下更大的工作</h3>
+  <p>AI 不一定讓工作變少，卻能放大一個人完成工作的能力。從手動、SOP、Skill 到 Agent，本文分享為何應該「最晚自動化」，以及如何透過脈絡設計、權限與驗收，打造可持續的 AI 工作流。</p>
+</a>
+
+    </div>
+    <nav class="jr-pages" aria-label="文章分頁">
+      <a class="extend prev" rel="prev" href="/archives/page/7/">←</a><a class="page-number" href="/archives/">1</a><span class="space">&hellip;</span><a class="page-number" href="/archives/page/7/">7</a><span class="page-number current">8</span><a class="page-number" href="/archives/page/9/">9</a><span class="space">&hellip;</span><a class="page-number" href="/archives/page/29/">29</a><a class="extend next" rel="next" href="/archives/page/9/">→</a>
     </nav>
-  
-</section>
-
-
+  </section>
+  <div class="jr-links"><b>想從頭學會自動化？</b><a href="/ai-agent/">AI Agent 教學 →</a><a href="/n8n-automation/">n8n 教學 →</a></div>
 </main>
+
 
 
   
@@ -423,7 +514,7 @@
 <script src="/js/site-v1.js"></script>
 
   <script src="/js/game-metrics.js?v=011"></script>
-  <script src="/js/conversion-tracking.js?v=011"></script>
+  <script src="/js/conversion-tracking.js?v=012"></script>
   <script
     src="/avatar/embed.js"
     data-widget="/avatar/widget.html"

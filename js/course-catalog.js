@@ -6,7 +6,7 @@
   const article = query.get('from_article');
   const channel = query.get('article_channel');
   if (article && /^[a-zA-Z0-9_-]{1,150}$/.test(article)) {
-    for (const card of document.querySelectorAll('.course, .academy, .team a')) {
+    for (const card of document.querySelectorAll('.course, .academy, .team a, .sv-invite')) {
       const target = new URL(card.href);
       target.searchParams.set('from_article', article);
       if (['direct','google','youtube','facebook','line','internal','other'].includes(channel)) {

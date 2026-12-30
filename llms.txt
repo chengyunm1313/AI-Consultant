@@ -58,7 +58,7 @@
   網址：https://blog.es2idea.com/posts/ai-generated-content-copyright/
   日期：2026-12-27
   摘要：付費訂閱 AI 工具，生成的作品可以商用，就一定有著作權嗎？享哥從智慧財產局的指引和自製 AI 短劇談起，分享如何保存創作證據、釐清授權範圍，並用 AI 黃金五力檢視作品能否成為長期資產。
-  主題：商業策略、AI工具、內容行銷
+  主題：AI工具、商業策略、內容行銷
 
 - 【AI 黃金還是垃圾？】20 人打造《不問凡塵》，當 AI 短劇變成遊戲，下一個被打破的產業邊界
   網址：https://blog.es2idea.com/posts/world-apart-ai-drama-game/
@@ -76,7 +76,7 @@
   網址：https://blog.es2idea.com/posts/opengame-gui-godot-mcp/
   日期：2026-12-27
   摘要：用 Codex 做遊戲，血條、耐力條都畫好了，玩家卻不知道為什麼閃不掉？享哥用 AI 短劇改編的橋上 Boss 戰，示範如何用 OpenGame GUI 找介面參考、規劃 Godot MCP 測試，並拆解免費素材與開發成本。
-  主題：AI工具、Vibe Coding、Codex
+  主題：AI工具、Codex、Vibe Coding
 
 - 【AI 黃金還是垃圾？】當內容生成不再稀缺，IP 授權可能成為 AI 時代的新黃金！
   網址：https://blog.es2idea.com/posts/ai-ip-licensing/
@@ -106,7 +106,7 @@
   網址：https://blog.es2idea.com/posts/ai-music-business-models/
   日期：2026-12-23
   摘要：德國勒沃庫森聖誕市集改用 AI 音樂，主辦方估算音樂支出從 8,000 歐元降到 300 歐元。除了靠 YouTube 播放量變現，商家為什麼願意每月付費？從店內歌單、SaaS 訂閱試算到短劇角色配樂，談 AI 音樂的商機與授權界線。
-  主題：商業策略、AI工具、影音行銷
+  主題：AI工具、商業策略、影音行銷
 
 ## 語言
 - zh-TW
