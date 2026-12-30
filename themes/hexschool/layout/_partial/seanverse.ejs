@@ -9,13 +9,7 @@ const training = 'https://course.es2idea.com/corporate-training?utm_source=seanv
 const media = { videos, podcasts, courses: seanverse_courses() };
 %>
 <a class="skip" href="#notes">跳至文章</a>
-<header>
-<button class="brand" data-go="0" aria-label="享哥宇宙，回到第一幕"><svg viewBox="0 0 48 42" aria-hidden="true"><path fill="#ff5151" d="M1 3H14L45 39H32Z"/><path fill="#fff" d="M46 3H33L23 15L29 22ZM1 39H14L21 31L15 24Z"/><ellipse cx="24" cy="21" rx="25" ry="6" transform="rotate(-24 24 21)" stroke="#ffda90" stroke-width="1.6" fill="none"/></svg>SEANVERSE</button>
-<button class="menu" aria-expanded="false" aria-controls="nav" aria-label="導覽選單"><i></i><i></i></button>
-<nav id="nav" aria-label="主要導覽">
-<button data-go="0">原創短劇</button><button data-go="1">衍生遊戲</button><button data-go="2">幕後創作</button><button data-go="3">線上課程</button>
-<a data-track-event="contact_cta_click" data-track-placement="seanverse" data-track-method="training" href="<%= training %>" target="_blank" rel="noopener">企業邀課</a><button data-go="4">部落格</button>
-</nav></header>
+<%- partial('_partial/header') %>
 <main id="main-content">
 <div id="reel">
 <div class="pin">

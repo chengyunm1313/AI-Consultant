@@ -12,11 +12,7 @@ const graph = {
 %>
 <script type="application/ld+json"><%- JSON.stringify(graph).replace(/</g,'\\u003c') %></script>
 <a class="skip" href="#main-content">跳到課程</a>
-<header><nav class="shell" aria-label="主要導覽">
-  <a class="brand" href="/" aria-label="回到享哥宇宙"><svg viewBox="0 0 48 42" aria-hidden="true"><path fill="#ff5151" d="M1 3H14L45 39H32Z"/><path fill="#fff" d="M46 3H33L23 15L29 22ZM1 39H14L23 28L17 21Z"/><ellipse cx="24" cy="21" rx="25" ry="6" transform="rotate(-24 24 21)" stroke="#ffda90" stroke-width="1.6" fill="none"/></svg>SEANVERSE</a>
-  <a href="/">享哥宇宙</a><a href="/blog/">部落格</a><a href="/courses/" aria-current="page">課程總覽</a>
-  <a class="academy" href="<%= academy %>/?utm_source=blog&amp;utm_medium=referral&amp;utm_campaign=course_catalog">線上學院 ↗</a>
-</nav></header>
+<%- partial('_partial/header') %>
 <main id="main-content">
   <section class="hero">
     <div class="shell">
@@ -55,4 +51,4 @@ const graph = {
     </div>
   </div>
 </main>
-<footer class="shell"><a href="/">← 回到享哥宇宙</a><a href="/blog/">閱讀部落格 →</a></footer>
+<footer class="shell"><a class="academy" href="<%= academy %>/?utm_source=blog&amp;utm_medium=referral&amp;utm_campaign=course_catalog">線上學院 ↗</a><a href="/">← 回到享哥宇宙</a><a href="/blog/">閱讀部落格 →</a></footer>

@@ -3,8 +3,8 @@
 const $ = selector => document.querySelector(selector)
 const all = selector => Array.from(document.querySelectorAll(selector))
 const scenes = all('.scene'), art = all('.scene .art'), copy = all('.scene .copy')
-const nav = $('nav'), menu = $('.menu'), next = $('#next'), stage = $('.pin')
-const controls = all('nav [data-go], .segment button')
+const next = $('#next'), stage = $('.pin')
+const controls = all('#sv-menu [data-go], .segment button')
 const reduce = matchMedia('(prefers-reduced-motion:reduce)')
 const narrow = matchMedia('(max-aspect-ratio:6/5)')
 const labels = ['人氣連載','遊戲世界','創作現場','課程邀約']
@@ -14,9 +14,6 @@ const ease = x => clamp(x)**2 * (3-2*clamp(x))
 let height, current = -1, frame, reading = false, target = null
 let wheelDistance=0, resting, touching = false, gestureStart = null, travel = 0
 const header = $('header'), glint = $('.glint')
-function setMenu(on) {
-  menu.setAttribute('aria-expanded', String(on))
-}
 function select(index) {
   if (index === current) return
   current = index
@@ -88,7 +85,6 @@ function measure(){
   paint()
 }
 function go(index){
-  setMenu(false)
   if ($('dialog[open]')) $('dialog[open]').close()
   travelToScene(index)
 }
@@ -158,13 +154,11 @@ window.addEventListener('scroll',()=>{
 },{passive:true})
 
 reduce.addEventListener('change',paint)
-all('[data-go]').forEach(el=>el.onclick=()=>go(+el.dataset.go))
+all('[data-go]').forEach(el=>el.onclick=e=>{ if(e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); go(+el.dataset.go) })
 next.onclick=()=>go(Math.min(4,current+1))
-menu.onclick=()=>setMenu(menu.getAttribute('aria-expanded')!=='true')
-document.addEventListener('click',e=>{if(!header.contains(e.target)||e.target.closest('a'))setMenu(false)})
 document.addEventListener('keydown',e=>{
   if($('dialog[open]')) return
-  if(e.key==='Escape' && menu.getAttribute('aria-expanded')==='true') {setMenu(false);menu.focus();return}
+  if(header.querySelector('button[aria-expanded=true]')) return
   if(e.key==='Home'||e.key==='End'||e.key===' ')cancelTravel()
   if(e.altKey||e.metaKey||e.ctrlKey||reading||e.repeat) return
   const change = ['ArrowDown','ArrowRight','PageDown'].includes(e.key)?1:['ArrowUp','ArrowLeft','PageUp'].includes(e.key)?-1:0

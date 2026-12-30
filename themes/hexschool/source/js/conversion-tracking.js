@@ -61,7 +61,7 @@
 
   function passChannel() {
     var channel = articleChannel();
-    block.querySelectorAll('a[data-track-article]').forEach(function (link) {
+    document.querySelectorAll('#learn-next a[data-track-article], .sv-header a[data-track-article]').forEach(function (link) {
       var url = new URL(link.href);
       if (!url.searchParams.has('from_article')) return;
       url.searchParams.set('article_channel', channel);

@@ -103,4 +103,9 @@
   <script src="<%= config.root %>js/copy-code.js"></script>
 <% } -%>
   <%- partial('structured-data') %>
+  <%- css('css/sv-nav.css') %>
+  <% if (is_journal()) { %>
+    <%- css('css/journal.css') %>
+    <script defer src="<%= url_for('/js/journal.js') %>"></script>
+  <% } %>
 </head>

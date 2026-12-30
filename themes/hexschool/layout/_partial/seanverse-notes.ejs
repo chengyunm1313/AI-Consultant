@@ -2,13 +2,9 @@
 const ordered = site.posts.sort('date', -1).toArray();
 const pick = ordered.find(post => post.homepage_featured === true) || ordered[0];
 const remaining = ordered.filter(post => post !== pick);
-const topics = ['最新文章', '影音創作', 'AI自動化', '商業策略', 'AI工具'].map((name, i) => ({
+const topics = journal_topics().map(name => ({
   name,
-  posts: remaining.filter(post => {
-    if (!i) return true;
-    if (i === 1) return /短片|影片|短劇|影音|分鏡/.test(post.title);
-    return post.categories.toArray().some(category => category.name === name);
-  }).slice(0, 5)
+  posts: remaining.filter(post => journal_matches(post, name)).slice(0, 5)
 })).filter(group => group.posts.length);
 const cards = [...new Set(topics.flatMap(group => group.posts))];
 %>

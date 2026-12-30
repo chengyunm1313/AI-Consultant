@@ -10,20 +10,20 @@ const htmlLang = Array.isArray(config.language)
 <body class="catalog">
   <%- body %>
   <script src="<%= url_for('/js/game-metrics.js') %>?v=011"></script>
-  <script src="<%= url_for('/js/conversion-tracking.js') %>?v=011"></script>
-  <script src="<%= url_for('/js/course-catalog.js') %>?v=011"></script>
+  <script src="<%= url_for('/js/conversion-tracking.js') %>?v=012"></script>
+  <script src="<%= url_for('/js/course-catalog.js') %>?v=012"></script>
 </body>
 </html>
 <% } else if (is_home_first_page()) { %>
 <body>
   <%- body %>
   <script src="<%= url_for('/js/game-metrics.js') %>?v=011"></script>
-  <script src="<%= url_for('/js/conversion-tracking.js') %>?v=011"></script>
-  <script src="<%= url_for('/js/seanverse.js') %>?v=010"></script>
+  <script src="<%= url_for('/js/conversion-tracking.js') %>?v=012"></script>
+  <script src="<%= url_for('/js/seanverse.js') %>?v=012"></script>
 </body>
 </html>
 <% } else { -%>
-<body class="site-v1">
+<body class="site-v1<%= is_journal() ? ' sv-journal' : '' %>">
   <a class="site-skip-link" href="#main-content">跳到主要內容</a>
   <%- partial('_partial/header') %>
 
@@ -36,7 +36,7 @@ const htmlLang = Array.isArray(config.language)
   <%- js('js/swiper.js') %>
   <%- js('js/site-v1.js') %>
   <script src="<%= url_for('/js/game-metrics.js') %>?v=011"></script>
-  <script src="<%= url_for('/js/conversion-tracking.js') %>?v=011"></script>
+  <script src="<%= url_for('/js/conversion-tracking.js') %>?v=012"></script>
   <script
     src="<%= config.root %>avatar/embed.js"
     data-widget="<%= config.root %>avatar/widget.html"
