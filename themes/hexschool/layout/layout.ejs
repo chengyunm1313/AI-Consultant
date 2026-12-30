@@ -6,12 +6,16 @@ const htmlLang = Array.isArray(config.language)
 %>
 <html lang="<%= htmlLang %>">
 <%- partial('_partial/head') %>
-<% if (page.layout === 'courses') { %>
-<body class="catalog">
+<% if (page.layout === 'courses' || page.layout === 'originals') { %>
+<body class="<%= page.layout === 'courses' ? 'catalog' : 'originals' %>">
   <%- body %>
   <script src="<%= url_for('/js/game-metrics.js') %>?v=011"></script>
   <script src="<%= url_for('/js/conversion-tracking.js') %>?v=012"></script>
-  <script src="<%= url_for('/js/course-catalog.js') %>?v=012c"></script>
+  <% if (page.layout === 'courses') { %>
+    <script src="<%= url_for('/js/course-catalog.js') %>?v=012c"></script>
+  <% } else { %>
+    <script src="<%= url_for('/js/seanverse-player.js') %>?v=012d"></script>
+  <% } %>
 </body>
 </html>
 <% } else if (is_home_first_page()) { %>
@@ -19,7 +23,8 @@ const htmlLang = Array.isArray(config.language)
   <%- body %>
   <script src="<%= url_for('/js/game-metrics.js') %>?v=011"></script>
   <script src="<%= url_for('/js/conversion-tracking.js') %>?v=012"></script>
-  <script src="<%= url_for('/js/seanverse.js') %>?v=012"></script>
+  <script src="<%= url_for('/js/seanverse-player.js') %>?v=012d"></script>
+  <script src="<%= url_for('/js/seanverse.js') %>?v=012d"></script>
 </body>
 </html>
 <% } else { -%>

@@ -75,7 +75,9 @@
   <% if (theme.favicon){ %>
     <%- favicon_tag(theme.favicon) %>
   <% } %>
-<% if (page.layout === 'courses') { %>
+<% if (page.layout === 'originals') { %>
+  <link rel="stylesheet" href="<%= url_for('/css/originals.css') %>?v=012d">
+<% } else if (page.layout === 'courses') { %>
   <link rel="stylesheet" href="<%= url_for('/css/course-catalog.css') %>?v=012c">
 <% } else if (is_home_first_page()) { %>
   <link rel="preload" as="image" href="<%= url_for('/images/seanverse/v010/A.webp') %>">

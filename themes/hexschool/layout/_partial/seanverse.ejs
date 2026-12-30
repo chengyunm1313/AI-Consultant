@@ -1,12 +1,9 @@
 <%
-const { videos, podcasts } = site.data.seanverse;
+const {trailer, training, media} = seanverse_program(site.data.seanverse);
 const games = site.data.seanverse_games;
-const trailer = videos.find(video => video.id === "mq9tYjDckV4") || videos[0];
-const latest = podcasts[0];
+const latest = media.podcasts[0];
 const { email, same_as } = site.data.aeo.business;
 const line = same_as.find(url => url.startsWith('https://lin.ee/'));
-const training = 'https://course.es2idea.com/corporate-training?utm_source=seanverse';
-const media = { videos, podcasts, courses: seanverse_courses() };
 %>
 <a class="skip" href="#notes">跳至文章</a>
 <%- partial('_partial/header') %>
@@ -67,25 +64,7 @@ const media = { videos, podcasts, courses: seanverse_courses() };
   <div><a href="https://www.youtube.com/@seanhsu1313">YouTube ↗</a><a data-track-event="contact_cta_click" data-track-placement="seanverse" data-track-method="line" href="<%= line %>">LINE ↗</a><a data-track-event="contact_cta_click" data-track-placement="seanverse" data-track-method="email" href="mailto:<%= email %>">Email ↗</a></div>
   <button data-go="0">回到頂端 ↑</button>
 </footer>
-<dialog id="player" aria-labelledby="player-title">
-<div class="bar"><h2 id="player-title">穿成惡毒女配，霸總卻不肯離婚</h2><button class="close" aria-label="關閉播放器">×</button></div>
-<div class="screen"></div>
-<div class="filmrow"><select aria-label="選擇影片">
-<% videos.forEach(work => { %>
-  <option value="<%= work.id %>"><%= work.title.startsWith('穿成惡毒女配') ? work.episode : work.title + '｜' + work.episode %></option>
-<% }) %>
-<% podcasts.forEach(item => { %>
-  <option value="<%= item.id %>">Podcast EP<%= item.number %>｜<%= item.title %></option>
-<% }) %>
-</select><a id="yt" target="_blank" rel="noopener">在 YouTube 觀看 ↗</a></div>
-<div class="filmrow"><a id="series" href="https://www.youtube.com/playlist?list=PLQTyQ_xPUO7k" target="_blank" rel="noopener">完整播放清單 ↗</a><a target="_blank" rel="noopener" id="lessonLink" data-track-event="course_click">學習角色連戲與剪輯 ↗</a></div>
-<div class="filmrow">
-  <span id="lesson"></span>
-  <a id="related" hidden>閱讀完整案例 →</a>
-  <a id="clip" target="_blank" rel="noopener" hidden>看一分鐘精華 ↗</a>
-  <a id="ask" data-training="<%= training %>" data-track-method="training" data-track-event="contact_cta_click" target="_blank" rel="noopener">查看企業內訓與講座 ↗</a>
-</div>
-</dialog>
+<%- partial('_partial/seanverse-player', {training, media}) %>
 <dialog id="making" aria-labelledby="making-title">
 <div class="bar"><h2 id="making-title">享哥的創作手記</h2><button class="close" aria-label="關閉幕後創作">×</button></div>
 <div class="making-content"><img alt="晚晚和景深身旁的小說書頁化為麻將桌與斷雲橋" src="/images/seanverse/v010/B.webp">
@@ -110,4 +89,3 @@ const media = { videos, podcasts, courses: seanverse_courses() };
     </div>
   </div>
 </dialog>
-<script type="application/json" id="seanverse-data"><%- JSON.stringify(media).replace(/</g, '\\u003c') %></script>

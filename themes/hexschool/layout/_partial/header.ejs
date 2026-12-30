@@ -1,10 +1,10 @@
 <%
 const home = is_home_first_page();
 const here = '/' + page.path.replace(/index\.html$/, '');
-const original = [['原創短劇','/#a'],['衍生遊戲','/#b'],['幕後創作','/#c'],['原創小說','/sean-verse/']];
+const original = [['原創短劇','/originals/#drama'],['衍生遊戲','/originals/#games'],['幕後創作','/originals/#studio'],['原創小說','/sean-verse/']];
 const services = [['顧問服務','/service/'],['技術案例','/works/'],['合作洽詢','/contact/']];
 const items = [
-  ['原創作品','/#a', original],
+  ['原創作品','/originals/', original],
   ['AI 實戰筆記','/blog/'],
   ['課程總覽','/courses/'],
   ['企業服務','/service/',services],
@@ -29,15 +29,14 @@ const training = 'https://course.es2idea.com/corporate-training?utm_source=' +
       %>
       <div class="sv-item<%= active ? ' sv-current' : '' %>">
         <a href="<%= href %>" <% if(here === path) { %>aria-current="page"<% } %>
-          <% if(home && i === 0){ %>data-go="0"<% } %>
           <% if(i === 2){ %>data-track-event="course_catalog_click" data-track-placement="navigation"
             <% if(article){ %>data-track-article="<%= url_for(page.path) %>"<% } %>
           <% } %>><%= name %></a>
         <% if(children){ %>
           <button class="sv-expand" type="button" aria-label="展開<%= name %>" aria-expanded="false" aria-controls="sv-group-<%= i %>"></button>
           <div class="sv-drop" id="sv-group-<%= i %>">
-            <% children.forEach(([label, url], n) => { %>
-              <a href="<%= url_for(url) %>" <% if(home && i === 0 && n < 3){ %>data-go="<%= n %>"<% } %>
+            <% children.forEach(([label, url]) => { %>
+              <a href="<%= url_for(url) %>"
                 <% if(url === '/contact/'){ %>data-track-event="contact_page_click" data-track-placement="navigation"<% } %>><%= label %></a>
             <% }) %>
           </div>

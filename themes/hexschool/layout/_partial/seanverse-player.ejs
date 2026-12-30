@@ -1,0 +1,20 @@
+<dialog id="player" aria-labelledby="player-title">
+<div class="bar"><h2 id="player-title">穿成惡毒女配，霸總卻不肯離婚</h2><button class="close" aria-label="關閉播放器">×</button></div>
+<div class="screen"></div>
+<div class="filmrow"><select aria-label="選擇影片">
+<% media.videos.forEach(work => { %>
+  <option value="<%= work.id %>"><%= work.title.startsWith('穿成惡毒女配') ? work.episode : work.title + '｜' + work.episode %></option>
+<% }) %>
+<% media.podcasts.forEach(item => { %>
+  <option value="<%= item.id %>">Podcast EP<%= item.number %>｜<%= item.title %></option>
+<% }) %>
+</select><a id="yt" target="_blank" rel="noopener">在 YouTube 觀看 ↗</a></div>
+<div class="filmrow"><a id="series" href="https://www.youtube.com/playlist?list=PLQTyQ_xPUO7k" target="_blank" rel="noopener">完整播放清單 ↗</a><a target="_blank" rel="noopener" id="lessonLink" data-track-event="course_click">學習角色連戲與剪輯 ↗</a></div>
+<div class="filmrow">
+  <span id="lesson"></span>
+  <a id="related" hidden>閱讀完整案例 →</a>
+  <a id="clip" target="_blank" rel="noopener" hidden>看一分鐘精華 ↗</a>
+  <a id="ask" data-training="<%= training %>" data-track-method="training" data-track-event="contact_cta_click" target="_blank" rel="noopener">查看企業內訓與講座 ↗</a>
+</div>
+</dialog>
+<script type="application/json" id="seanverse-data"><%- JSON.stringify(media).replace(/</g, '\\u003c') %></script>

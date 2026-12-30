@@ -1,0 +1,107 @@
+<%
+const {trailer, training, media} = seanverse_program(site.data.seanverse);
+const games = site.data.seanverse_games;
+const tag = site.tags.findOne({name:'享哥宇宙'});
+const chapters = (tag ? tag.posts.toArray() : []).flatMap(post => {
+  const match = post.title.match(/^享哥宇宙\s+(EP\d+)｜(.+)$/);
+  return match ? [{number: match[1], title: match[2], post}] : [];
+}).sort((a,b) => a.number.localeCompare(b.number, 'en', {numeric:true}));
+const first = chapters[0];
+const latest = chapters[chapters.length - 1];
+%>
+<a class="skip" href="#main-content">跳至原創作品</a>
+<%- partial('_partial/header') %>
+<main id="main-content">
+  <section id="drama" class="panorama" aria-labelledby="drama-title">
+    <img fetchpriority="high" src="/images/seanverse/v010/A.webp" alt="蘇晚晚舉起黑卡，回頭望向傅景深">
+    <div class="wrap">
+      <div class="kicker">享哥宇宙　 /　 原創 AI 短劇</div>
+      <h1 id="drama-title">穿成惡毒女配，<br><em>霸總卻不肯離婚</em></h1>
+      <p>她一心想離婚，拿錢走人。<br>偏偏，她嫁給了一個能聽見她心聲的男人。</p>
+      <div class="stats">
+        <a href="https://www.facebook.com/share/v/1CRNBqyFzT/" target="_blank" rel="noopener">Facebook 首集 <strong>30 萬＋</strong> 瀏覽 ↗</a>
+        <span>連載至 EP29</span>
+      </div>
+      <div class="actions">
+        <a class="primary" aria-haspopup="dialog" href="https://www.youtube.com/watch?v=<%= trailer.id %>" data-media="<%= trailer.id %>" data-track-event="video_open" data-track-placement="hero_trailer"><span aria-hidden="true">▶</span> YouTube 看第一集</a>
+        <a href="#games">玩衍生遊戲 ↓</a>
+      </div>
+    </div>
+  </section>
+  <nav class="sections" aria-label="原創作品章節">
+    <div class="wrap">
+      <% [['drama','原創短劇'],['games','衍生遊戲'],['studio','幕後創作'],['novel','原創小說']].forEach(([id,label],i) => { %>
+        <a href="#<%= id %>"><span aria-hidden="true">0<%= i+1 %>　</span><%= label %></a>
+      <% }) %>
+    </div>
+  </nav>
+  <div class="wrap">
+    <section id="games" aria-labelledby="games-title">
+      <div class="kicker" lang="en">PLAY THE STORY</div>
+      <h2 id="games-title">這一次，換你改寫結局</h2>
+      <img class="world" src="/images/seanverse/v010/B.webp" alt="晚晚和景深身旁的書頁展開，通往麻將桌與斷雲橋" loading="lazy">
+      <div class="games">
+        <% games.forEach((game,i) => { %>
+          <a href="<%= game.url %>" data-track-event="game_click" data-track-placement="<%= game.placement %>" target="_blank" rel="noopener">
+            <small>GAME　0<%= i+1 %></small>
+            <h3><%= game.title %> <span aria-hidden="true">↗</span></h3>
+            <p><%= game.description %></p>
+          </a>
+        <% }) %>
+      </div>
+    </section>
+    <section id="studio" aria-labelledby="studio-title">
+      <div>
+        <div class="kicker">幕後創作　 /　 DIRECTOR’S NOTES</div>
+        <h2 id="studio-title">先讓觀眾聽見晚晚的心聲</h2>
+        <p>拍兩人對戲，最有趣的是讓晚晚說完一句場面話，再切到景深忍笑的表情。觀眾就知道，他又聽見了。</p>
+        <div class="actions">
+          <a href="/posts/world-apart-ai-drama-game/">讀短劇與遊戲案例 →</a>
+          <a href="/courses/" data-track-event="course_click" data-track-placement="seanverse">我也想學 AI 影音 →</a>
+        </div>
+      </div>
+      <img loading="lazy" src="/images/seanverse/v010/C.webp" alt="享哥在剪輯室製作短劇和衍生遊戲">
+    </section>
+  </div>
+  <% if (first) { %>
+  <section id="novel" class="panorama" aria-labelledby="novel-title">
+    <img loading="lazy" src="/images/sean-verse-ep007-cover-v2.png" alt="">
+    <div class="wrap">
+      <div class="kicker">原創小說　 /　 FICTION</div>
+      <h2 id="novel-title">享哥宇宙</h2>
+      <p>享哥只是出門拿鹽酥雞，卻遇上一個說「請不要救我」的逃亡者。</p>
+      <div class="actions">
+        <a class="primary" href="#excerpt">從第一篇開始 ↓</a>
+        <a href="<%= url_for(latest.post.path) %>">最新篇章 <%= latest.number %> →</a>
+      </div>
+    </div>
+  </section>
+  <div class="paper">
+    <div class="wrap">
+      <nav aria-label="小說篇章" class="chapters">
+        <% chapters.forEach(chapter => { %>
+          <a href="<%= url_for(chapter.post.path) %>"><small><%= chapter.number %></small><%= chapter.title %><span aria-hidden="true">→</span></a>
+        <% }) %>
+      </nav>
+      <article id="excerpt">
+        <div class="kicker">試讀　 /　 <%= first.number %></div>
+        <h2><%= first.title %></h2>
+        <% const intro = first.post.content.match(/<p>[^<]+<\/p>/g) || []; %>
+        <% intro.slice(0,4).forEach(line => { %><p><%= strip_html(line) %></p><% }) %>
+        <div class="actions">
+          <a class="primary" href="<%= url_for(first.post.path) %>">繼續閱讀 <%= first.number %> →</a>
+          <a href="/sean-verse/">全部小說篇章 →</a>
+        </div>
+      </article>
+    </div>
+  </div>
+  <% } %>
+</main>
+<footer>
+  <div class="wrap">
+    <a href="/">SEANVERSE</a>
+    <a href="/#a">首頁短劇</a><a href="/#b">遊戲世界</a><a href="/#c">創作現場</a>
+    <a href="/works/">企業技術案例 →</a>
+  </div>
+</footer>
+<%- partial('_partial/seanverse-player', {training, media}) %>

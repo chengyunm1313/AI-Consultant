@@ -9,3 +9,10 @@ hexo.extend.filter.register('before_generate', function () {
 });
 
 hexo.extend.helper.register('seanverse_courses', () => courses);
+
+// 首頁與原創作品共用首集和放映室，新增其他影片不會改變首播入口。
+hexo.extend.helper.register('seanverse_program', ({videos, podcasts}) => ({
+  trailer: videos.find(video => video.id === 'mq9tYjDckV4') || videos[0],
+  training: 'https://course.es2idea.com/corporate-training?utm_source=seanverse',
+  media: {videos, podcasts, courses}
+}));
