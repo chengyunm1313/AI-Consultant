@@ -96,23 +96,22 @@
     <div role="navigation" aria-label="主要導覽" id="sv-menu">
       
       <div class="sv-item">
-        <a href="/#a" 
-          
+        <a href="/originals/" 
           >原創作品</a>
         
           <button class="sv-expand" type="button" aria-label="展開原創作品" aria-expanded="false" aria-controls="sv-group-0"></button>
           <div class="sv-drop" id="sv-group-0">
             
-              <a href="/#a" 
+              <a href="/originals/#drama"
                 >原創短劇</a>
             
-              <a href="/#b" 
+              <a href="/originals/#games"
                 >衍生遊戲</a>
             
-              <a href="/#c" 
+              <a href="/originals/#studio"
                 >幕後創作</a>
             
-              <a href="/sean-verse/" 
+              <a href="/sean-verse/"
                 >原創小說</a>
             
           </div>
@@ -121,14 +120,12 @@
       
       <div class="sv-item sv-current">
         <a href="/blog/" 
-          
           >AI 實戰筆記</a>
         
       </div>
       
       <div class="sv-item">
         <a href="/courses/?from_article=spokenly-mac-voice-to-text-ai" 
-          
           data-track-event="course_catalog_click" data-track-placement="navigation"
             data-track-article="/posts/spokenly-mac-voice-to-text-ai/"
           >課程總覽</a>
@@ -137,19 +134,18 @@
       
       <div class="sv-item">
         <a href="/service/" 
-          
           >企業服務</a>
         
           <button class="sv-expand" type="button" aria-label="展開企業服務" aria-expanded="false" aria-controls="sv-group-3"></button>
           <div class="sv-drop" id="sv-group-3">
             
-              <a href="/service/" 
+              <a href="/service/"
                 >顧問服務</a>
             
-              <a href="/works/" 
+              <a href="/works/"
                 >技術案例</a>
             
-              <a href="/contact/" 
+              <a href="/contact/"
                 data-track-event="contact_page_click" data-track-placement="navigation">合作洽詢</a>
             
           </div>
@@ -158,7 +154,6 @@
       
       <div class="sv-item">
         <a href="/collection/" 
-          
           >關於享哥</a>
         
       </div>
@@ -230,7 +225,7 @@
 <h3 id="實測-Apple-內建語音分析器"><a href="#實測-Apple-內建語音分析器" class="headerlink" title="實測 Apple 內建語音分析器"></a>實測 Apple 內建語音分析器</h3><p>經過實際測試，在一般環境下，Apple 的模型已經具備極高的準確度。然而，在背景噪音較大或是中英夾雜的情況下，仍可能出現以下小瑕疵：</p>
 <ul>
 <li><strong>同音字誤判：</strong> 例如將人工智慧的「AI」聽成中文的「哀」。</li>
-<li><strong>特殊符號與格式遺失：</strong> 像是唸出電子郵件地址「<a href="mailto:&#x74;&#101;&#115;&#x74;&#49;&#x32;&#x33;&#x40;&#101;&#120;&#97;&#x6d;&#112;&#x6c;&#x65;&#x2e;&#x63;&#111;&#x6d;">test123@example.com</a>」時，可能會被辨識成零碎的英文字母與單字拼湊（如 <code>test123 小老鼠 example dot com</code>）。</li>
+<li><strong>特殊符號與格式遺失：</strong> 像是唸出電子郵件地址「<a href="mailto:&#116;&#101;&#x73;&#116;&#x31;&#50;&#51;&#64;&#x65;&#x78;&#97;&#109;&#112;&#108;&#x65;&#46;&#99;&#111;&#109;">test123@example.com</a>」時，可能會被辨識成零碎的英文字母與單字拼湊（如 <code>test123 小老鼠 example dot com</code>）。</li>
 </ul>
 <p>若遇到純英文的模型（如部分 NVIDIA 模型），則無法處理中文語音。綜合評估下來，對於 Mac 使用者，<strong>Apple 內建的語音分析器</strong>是目前兼顧速度與準確度的最佳本地選擇。</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">今天下午三點半，我在台北 101 附近開會，順便測試一個新的語音辨識模型。這個 model 的準確率大概是 92.5%，但在背景有點吵的情況下，還是會把「AI」聽成「哀」。另外，我剛剛說的 email 是 test123@example.com，記得幫我記下來。最後一件事，下週一（4 月 15 號）上午 10 點，再提醒我確認專案進度，OK 嗎？</span><br></pre></td></tr></table></figure>

@@ -1,0 +1,147 @@
+* { box-sizing:border-box }
+[hidden] { display:none!important }
+html { scroll-padding-top:76px }
+@media (prefers-reduced-motion:no-preference) { html { scroll-behavior:smooth } }
+.originals {
+  --night:#081120; --ink:#101b30; --gold:#ffda97; --accent:var(--gold);
+  --line:#ffffff29; --serif:"Songti TC","STSong","Songti SC","Noto Serif TC",serif;
+  margin:0; background:var(--night); color:#fffaf0; -webkit-font-smoothing:antialiased;
+  font:16px/1.7 "PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+}
+h1,h2,h3,p { margin:0 }
+h1,h2 { font:900 clamp(32px,3vw,46px)/1.28 var(--serif); letter-spacing:.018em; text-wrap:balance }
+h1 { font-size:clamp(50px,5.1vw,80px) }
+em { font-style:normal; color:var(--gold) }
+a { text-decoration:none; color:inherit }
+a:hover { color:var(--accent) }
+:focus-visible { outline:3px solid #499fea; outline-offset:3px }
+.skip { position:fixed; top:6px; left:8px; z-index:1040; padding:10px; background:var(--night); transform:translateY(-150%) }
+.skip:focus { transform:none }
+img { width:100%; object-fit:cover; display:block }
+.wrap { width:min(86%,1200px); margin:auto }
+.panorama { display:grid; align-items:center; position:relative; isolation:isolate; padding:clamp(70px,7vw,118px) 0 }
+.panorama>img,.panorama::after { position:absolute; inset:0 0 0 auto; width:87%; height:100%; object-position:75% 32%; z-index:-2 }
+.panorama::after {
+  content:""; width:100%; z-index:-1;
+  background:linear-gradient(90deg,#090e19 13%,#0b111ee6 29%,#11172844 56%,transparent 75%),linear-gradient(0deg,#090f1d77,transparent 36%);
+}
+#drama { background:#0d1019; min-height:min(48vw,730px) }
+.kicker { display:flex; align-items:center; gap:12px; color:var(--accent); font-size:13px; font-weight:700; letter-spacing:.14em; margin-bottom:18px }
+.kicker::before { content:""; width:36px; height:1px; background:currentColor }
+.panorama p { margin:22px 0 32px; font-size:18px; line-height:1.85; color:#e3e4e4 }
+.stats,.actions,.sections .wrap,footer .wrap { display:flex; align-items:center }
+.stats { margin-bottom:30px; font-size:15px; gap:20px }
+.stats strong { color:var(--gold); font-size:21px }
+.stats span { padding-left:20px; border-left:1px solid var(--line) }
+.actions { gap:12px 30px; flex-wrap:wrap; font-weight:600 }
+.actions a { display:inline-flex; min-height:44px; align-items:center }
+.actions .primary { gap:14px; min-height:52px; padding:0 24px; border-radius:6px; background:var(--gold); color:var(--ink) }
+.actions .primary:hover { background:#ffe9c0 }
+.sections { border-block:1px solid var(--line) }
+.sections .wrap { justify-content:space-evenly }
+.sections a { padding:24px 0; color:var(--gold) }
+.sections a:hover,.actions a:not(.primary):hover,.filmrow a:hover { text-decoration:underline; text-underline-offset:5px }
+#games { padding-top:66px }
+.world { margin-top:30px; aspect-ratio:2.45; object-position:center 32%; border-radius:10px }
+.games { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:30px; margin-top:30px }
+.games a { padding:0 24px; border-left:1px solid #ffda9777 }
+.games a:hover { border-color:var(--gold) }
+.games small,.chapters small { font:13px Arial,sans-serif; color:var(--accent); letter-spacing:.1em }
+.games h3 { font:900 28px/1.4 var(--serif); margin-top:10px }
+.games h3 span { font:20px sans-serif; color:var(--gold) }
+.games p,#studio p { margin-top:10px; color:#c2cad5; line-height:1.85 }
+#studio { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:6%; margin:90px auto 80px; scroll-margin-top:24px }
+#studio img { border-radius:7px; aspect-ratio:1.65 }
+#studio h2 { font-size:32px }
+#studio p { margin:15px 0 24px }
+#studio .actions { color:var(--gold) }
+#novel { padding:88px 0 }
+#novel h2 { font-size:54px }
+#novel img { width:70%; object-position:center 40% }
+#novel::after { background:linear-gradient(90deg,var(--night) 33%,transparent 74%) }
+#novel p { max-width:22em }
+.paper { background:#faf9f6; color:var(--ink); --accent:#89501c; padding-bottom:80px }
+.chapters { display:grid; grid-template-columns:1fr 1fr; gap:0 5%; padding:32px 0 72px }
+.chapters a { display:flex; align-items:center; gap:20px; padding:17px 0; border-bottom:1px solid #dedbd3 }
+.chapters span { margin-left:auto }
+#excerpt { max-width:680px; margin:auto; scroll-margin-top:32px }
+#excerpt p { font:19px/2 var(--serif); margin:1.1em 0 }
+#excerpt .actions { margin-top:36px }
+#excerpt .primary { color:#fffaf0; background:var(--night) }
+footer .wrap { padding:32px 0; gap:16px 28px; color:#c2cad5; font-size:14px; flex-wrap:wrap }
+footer a:first-child { font:bold 17px Arial; letter-spacing:.1em; color:#fffaf0; margin-right:auto }
+body:has(dialog[open]) { overflow:hidden }
+dialog { background:#0b1424; color:#fffaf0; width:min(94vw,840px); max-height:90dvh; padding:0; border:1px solid #f6d3993b; border-radius:14px; overscroll-behavior:contain }
+dialog::backdrop { background:#01040aeb }
+.bar,.filmrow { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 22px }
+.bar h2 { font-size:22px }
+.close { font-size:28px; color:inherit; border:0; background:none; min-width:44px; height:44px; cursor:pointer }
+.screen { background:#000; aspect-ratio:16/9; max-height:52dvh }
+iframe { border:0; width:100%; height:100%; display:block }
+.filmrow { flex-wrap:wrap; font-size:15px; color:var(--gold) }
+.filmrow:last-child { border-top:1px solid var(--line) }
+#lesson { color:#e3e4e4 }
+select { max-width:100%; background:#14223a; color:#fff; border:1px solid #ffffff50; padding:10px; font:inherit; border-radius:5px }
+@media(max-width:1150px) {
+  .wrap { width:91% }
+  .stats { gap:10px }
+  .games a { padding:0 14px }
+}
+@media(max-width:1000px) {
+  html { scroll-padding-top:60px }
+  h1 { font-size:5.5vw }
+  .panorama p { font-size:16px }
+  #drama::after { background:linear-gradient(90deg,#090e19 13%,#0b111ed9 31%,transparent 68%),linear-gradient(0deg,#090f1d99,transparent 60%) }
+  .games { gap:12px }
+  .games h3 { font-size:23px }
+  .actions { gap:8px 16px; font-size:14px }
+  .actions .primary { padding:0 18px }
+  #novel p { max-width:19em }
+}
+@media(max-width:760px) {
+  .wrap { width:89.5% }
+  #drama,#novel { display:flex; flex-direction:column; padding:0; background:var(--night) }
+  #drama>img,#novel>img { position:relative; width:100%; height:auto; aspect-ratio:1.16; object-position:80% 30% }
+  #drama::after,#novel::after { height:86.4vw; background:linear-gradient(0deg,var(--night),transparent 48%) }
+  .panorama .wrap { margin-top:-22px; padding-bottom:36px }
+  .kicker { font-size:11px; gap:10px; margin-bottom:10px }
+  .kicker::before { width:26px }
+  h1 { font-size:min(10vw,58px) }
+  h2 { font-size:clamp(25px,7.2vw,34px) }
+  .panorama p { font-size:15px; margin:14px 0 20px }
+  .stats { font-size:13px; margin-bottom:20px }
+  .stats strong { font-size:16px }
+  .stats span { padding-left:10px }
+  .actions .primary { min-height:47px }
+  .sections span { display:none }
+  .sections a { padding:18px 0; font-size:14px }
+  #games { padding-top:38px }
+  .world { aspect-ratio:1.65; margin-top:20px }
+  .games { grid-template-columns:1fr; gap:24px; margin-top:24px }
+  .games a { padding:0 18px }
+  .games h3,.games p { margin:3px 0 0 }
+  .games h3 span { float:right; padding-top:4px }
+  #studio { grid-template-columns:1fr; margin:48px 0 36px; gap:28px }
+  #studio img { grid-row:1 }
+  #studio h2 { font-size:25px }
+  #studio p { margin-bottom:12px }
+  #novel>img { aspect-ratio:1.64; object-position:center 32% }
+  #novel::after { height:61vw }
+  #novel h2 { font-size:39px }
+  .chapters { grid-template-columns:1fr; padding:18px 0 40px }
+  .chapters a { gap:12px; font-size:15px }
+  #excerpt p { font-size:18px }
+  .paper { padding-bottom:48px }
+  footer a:first-child { width:100% }
+  .bar,.filmrow { padding:10px 16px; gap:8px; font-size:14px }
+  .bar h2 { font-size:18px }
+  select { width:100%; font-size:16px }
+}
+@media(max-width:369px) {
+  .actions { gap:8px 12px; font-size:13px }
+  .actions .primary { padding:0 12px; gap:8px }
+  .stats { font-size:12px; gap:6px }
+  .stats strong { font-size:14px }
+  .stats span { padding-left:6px }
+  .panorama p { font-size:14px }
+}
