@@ -9,6 +9,7 @@ const DEFAULT_TIMEOUT_MS = 15000;
 const DEFAULT_PUBLIC_DIR = 'public';
 const DEFAULT_PATHS = [
   '/',
+  '/courses/',
   '/service/',
   '/posts/aeo-implementation-tools-optimization-guide/',
   '/posts/create-your-ai-writing-clone-with-writerule-txt/',
@@ -17,6 +18,7 @@ const DEFAULT_PATHS = [
 ];
 
 const EXPECTED_SCHEMA = {
+  '/courses/': {faq: false, howto: false, requirePostChecks: false, courses: true},
   '/': {faq: true, howto: false, requirePostChecks: false},
   '/service/': {faq: true, howto: false, requirePostChecks: false},
   '/posts/aeo-implementation-tools-optimization-guide/': {faq: true, howto: false, requirePostChecks: true},
@@ -235,6 +237,28 @@ function validatePage(targetUrl, html, expected) {
     results.push({
       pass: false,
       label: '存在 LocalBusiness 節點',
+      detail: ''
+    });
+  }
+
+  if (expected.courses) {
+    const list = getFirstNodeByType(nodes, 'ItemList');
+    const org = getFirstNodeByType(nodes, 'Organization');
+    const entries = Array.isArray(list?.itemListElement) ? list.itemListElement : [];
+    const placements = html.match(/<a\b[^>]*data-track-event="course_click"[^>]*>/g) || [];
+    const courseUrls = placements.map(tag => tag.match(/\bhref="([^"?#]+)/)?.[1]);
+    results.push({
+      pass: !!list?.['@id'] && webPageNode?.mainEntity?.['@id'] === list['@id'] &&
+        entries.length >= 3 && entries.length === list.numberOfItems && entries.length === placements.length,
+      label: '課程主清單與頁面課程數相符',
+      detail: '清單 ' + entries.length + ' 門，頁面 ' + placements.length + ' 門'
+    });
+    results.push({
+      pass: !!org?.name && !!org['@id'] && new Set(courseUrls).size === entries.length &&
+        entries.every((row, i) => row?.['@type'] === 'ListItem' && row.position === i + 1 &&
+          row.url === courseUrls[i] && /^https:\/\//.test(row.url) && row.item?.['@type'] === 'Course' &&
+          row.item.url === row.url && row.item.name && row.item.description && row.item.provider?.['@id'] === org['@id']),
+      label: '各課程包含順序、唯一無參數網址、課名、說明與提供者',
       detail: ''
     });
   }

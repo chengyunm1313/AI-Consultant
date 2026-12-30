@@ -1,54 +1,51 @@
 <%
-const academy = 'https://course.es2idea.com';
-const list = site.data.course_catalog;
-const categories = ['全部課程', ...new Set(list.map(c => c.category))];
-const graph = {
-  '@context':'https://schema.org', '@type':'ItemList',
-  name:'享哥 AI 課程總覽',
-  itemListElement:list.map((c,i) => ({
-    '@type':'ListItem', position:i+1, name:c.title, url:academy+c.path
-  }))
-};
+const {academy, campaign, trial, workshops} = course_catalog(site.data.course_catalog);
+const categories = ['所有課程', ...new Set(workshops.map(c => c.category))];
+const title = trial.title.match(/^(.*?拍出)(.+)$/);
 %>
-<script type="application/ld+json"><%- JSON.stringify(graph).replace(/</g,'\\u003c') %></script>
 <a class="skip" href="#main-content">跳到課程</a>
 <%- partial('_partial/header') %>
 <main id="main-content">
-  <section class="hero">
+  <section class="hero" aria-labelledby="trial-title">
+    <img src="<%= url_for(trial.cover) %>" alt="AI 模特手持商品的短片示範" fetchpriority="high">
     <div class="shell">
-      <div class="eyebrow">SEAN HSU　 /　 COURSES</div>
-      <h1>享哥的<span>課程總覽</span></h1>
-      <p>先免費試做一支商品短片，再選一門實體工作坊。<br>六門實體課各 6 小時，時間與地點待公布。</p>
+      <div class="eyebrow">課程總覽　 /　 線上免費試學</div>
+      <h1 id="trial-title"><% if (title) { %><%= title[1] %><br><em><%= title[2] %></em><% } else { %><%= trial.title %><% } %></h1>
+      <p>準備角色、商品和場景三張圖，<br>跟著享哥用 Google Flow 做出 8 秒直式廣告。</p>
+      <div class="actions">
+        <a class="course free" data-category="<%= trial.category %>" href="<%= trial.href %>" data-track-event="course_click" data-track-placement="catalog_<%= trial.id %>"><span aria-hidden="true">▶</span> 到線上學院免費試學 ↗</a>
+        <a href="#workshops">看實體課程 ↓</a>
+      </div>
+    </div>
+    <span class="film-label" aria-hidden="true">GOOGLE FLOW　 /　 00:08</span>
+  </section>
+  <section class="shell" id="workshops" aria-labelledby="workshops-title">
+    <div class="eyebrow" lang="en">WORKSHOPS</div>
+    <div class="heading">
+      <h2 id="workshops-title">實體工作坊</h2>
+      <p>每門 6 小時　 ·　 時間與地點待公布</p>
+    </div>
+    <div id="filters" role="group" aria-label="依實體課程類型篩選" hidden>
+      <% categories.forEach((category,i) => { %>
+        <button type="button" aria-pressed="<%= i===0 %>" data-filter="<%= i ? category : '' %>"><%= category %></button>
+      <% }) %>
+    </div>
+    <span role="status" id="total">共 <%= workshops.length %> 門課程</span>
+    <div class="cards">
+      <% workshops.forEach(c => { %>
+        <a class="course" data-category="<%= c.category %>" href="<%= c.href %>" data-track-event="course_click" data-track-placement="catalog_<%= c.id %>">
+          <div class="cover"><img src="<%= url_for(c.cover) %>" alt="" loading="lazy"></div>
+          <div class="meta"><%= c.category %>　/　適合<%= c.audience %></div>
+          <h3><%= c.title %></h3>
+          <p><%= c.description %></p>
+          <strong>到學院查看課綱與報名資訊 ↗</strong>
+        </a>
+      <% }) %>
+    </div>
+    <div class="team">
+      <div><h2>想讓整個團隊一起學？</h2><p>邀請享哥依團隊需求安排企業內訓、工作坊或專題講座。</p></div>
+      <a href="<%= academy + '/corporate-training' + campaign %>" data-track-event="contact_cta_click" data-track-placement="catalog_training" data-track-method="training">企業內訓與講座 ↗</a>
     </div>
   </section>
-  <div class="shell">
-    <div class="tools">
-      <div id="filters" role="group" aria-label="依課程類型篩選" hidden>
-        <% categories.forEach((category,i) => { %>
-          <button type="button" aria-pressed="<%= i===0 %>" data-filter="<%= i ? category : '' %>"><%= category %></button>
-        <% }) %>
-      </div>
-      <span role="status" id="total">共 <%= list.length %> 門課程</span>
-    </div>
-    <section class="cards" aria-label="課程列表">
-      <% list.forEach(c => { %>
-      <a class="course<%= c.trial ? ' free' : '' %>" data-category="<%= c.category %>" href="<%= academy + c.path %>?utm_source=blog&amp;utm_medium=referral&amp;utm_campaign=course_catalog&amp;utm_content=<%= c.id %><%= c.trial ? '#trial' : '' %>" data-track-event="course_click" data-track-placement="catalog_<%= c.id %>">
-        <div class="cover"><img src="/images/courses/<%= c.image %>" alt="">
-          <span class="badge<%= c.trial ? ' trial' : '' %>"><%= c.trial ? '免費試學' : '實體工作坊' %></span>
-        </div>
-        <div class="info">
-          <div class="format"><%= c.format || '6 小時實體班 · 等候開放報名' %></div>
-          <h2><%= c.title %></h2>
-          <p><%= c.description %></p>
-          <div class="cta"><%= c.trial ? '開始免費試學' : '查看實體課綱' %><span aria-hidden="true">↗</span></div>
-        </div>
-      </a>
-      <% }) %>
-    </section>
-    <div class="team">
-      <div><h2>想邀請享哥到團隊授課？</h2><p>依照團隊需求安排企業內訓、工作坊或專題講座。</p></div>
-      <a href="<%= academy %>/corporate-training?utm_source=blog&amp;utm_medium=referral&amp;utm_campaign=course_catalog">企業內訓與講座 ↗</a>
-    </div>
-  </div>
 </main>
-<footer class="shell"><a class="academy" href="<%= academy %>/?utm_source=blog&amp;utm_medium=referral&amp;utm_campaign=course_catalog">線上學院 ↗</a><a href="/">← 回到享哥宇宙</a><a href="/blog/">閱讀部落格 →</a></footer>
+<footer><div class="shell"><a href="/">← 回到享哥宇宙</a><a href="/blog/">閱讀部落格 →</a><a class="academy" href="<%= academy + '/' + campaign %>">線上學院 ↗</a></div></footer>

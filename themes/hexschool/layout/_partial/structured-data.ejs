@@ -801,6 +801,48 @@ if (is_home()) {
   };
 %>
 <script type="application/ld+json"><%- serializeJsonLd(pageSchema) %></script>
+<% } else if (page.layout === 'courses') {
+  const {all} = course_catalog(site.data.course_catalog);
+  const listId = currentPageUrl() + '#courses';
+  const courseSchema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      buildWebsiteEntity(),
+      buildOrganizationEntity(),
+      buildPersonEntity(),
+      buildProfessionalServiceEntity(),
+      {...buildWebPageEntity('CollectionPage'), mainEntity: {'@id': listId}},
+      buildBreadcrumbEntity([
+        {name: '首頁', item: absoluteUrl('/')},
+        {name: '課程總覽', item: currentPageUrl()}
+      ]),
+      {
+        '@id': listId,
+        '@type': 'ItemList',
+        name: page.title,
+        numberOfItems: all.length,
+        itemListElement: all.map((course, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          url: course.url,
+          item: {
+            '@type': 'Course',
+            '@id': course.url + '#course',
+            url: course.url,
+            name: course.title,
+            description: course.description,
+            image: absoluteUrl(course.cover),
+            inLanguage: config.language,
+            provider: {'@id': organizationId},
+            audience: course.audience ? {'@type': 'Audience', audienceType: course.audience} : undefined,
+            ...(course.trial ? {isAccessibleForFree: true} : {timeRequired: 'PT6H'})
+          }
+        }))
+      }
+    ]
+  };
+%>
+<script type="application/ld+json"><%- serializeJsonLd(courseSchema) %></script>
 <% } else if (page.layout === 'works') {
   const worksPageData = pages.works || {};
   const worksItems = Array.isArray(site.data.works) ? site.data.works.filter((item) => item && item.featured !== false).map((item) => ({

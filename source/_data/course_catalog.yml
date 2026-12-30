@@ -7,36 +7,42 @@
   path: /ai-short-video
   trial: true
 - id: brand
+  audience: 行銷企劃
   category: 品牌行銷
   title: 【初階】AI 打造品牌 IP｜一人搞定行政文書、社群行銷與短影音廣告
   description: 把同一份產品資料寫成提案、社群圖卡與廣告腳本，再用 Google Flow 做出第一支短片。
   image: rei-brand-ip-v1.webp
   path: /courses/ai-brand-ip-basic
 - id: commerce
+  audience: 電商經營者
   category: 品牌行銷
   title: 【初階】AI 打造品牌 IP｜商業定位與認知＋AI 網紅電商實戰課
   description: 從客群和選品出發，為 AI 網紅定妝、換裝，製作商品代言圖與帶貨影片，練習聯盟行銷。
   image: rei-influencer-05a-v1.webp
   path: /courses/ai-influencer-commerce
 - id: filming
+  audience: 自媒體創作者
   category: 短影音
   title: 真人實拍 × AI 特效｜自媒體短影音工作坊
   description: 用手機拍攝真人帶看，透過首尾幀讓空屋瞬間變裝潢，再用 Codex 和 Remotion 協助剪輯。
   image: rei-short-video-v1.webp
   path: /courses/ai-short-video-filming-editing
 - id: agent
+  audience: 辦公室團隊
   category: 辦公自動化
   title: AI Agent 辦公自動化實戰｜一日實體工作坊
   description: 讓 AI 整理散落的文件、照片和試算表，做成週報、送審信與客戶跟進清單。
   image: rei-agent-office-v1.webp
   path: /courses/ai-agent-office-workshop
 - id: gas
+  audience: 行政人員
   category: 辦公自動化
   title: Google App Script 企業行政流程自動化
   description: 串起 Google 表單、試算表與 Gemini API，練習自動建立報表、寄出通知，做出自己的行政操作介面。
   image: rei-gas-admin-v1.webp
   path: /courses/gas-admin-workshop
 - id: web
+  audience: 接案與創業者
   category: 商業網站
   title: Vibe Coding 實戰｜從個人形象網站、銷售頁到綠界金流
   description: 先寫網站規格，再用 AI 建立銷售頁和訂單管理功能，走完綠界測試付款與確認信流程。

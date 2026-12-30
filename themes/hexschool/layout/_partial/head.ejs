@@ -76,7 +76,7 @@
     <%- favicon_tag(theme.favicon) %>
   <% } %>
 <% if (page.layout === 'courses') { %>
-  <%- css('css/course-catalog.css') %>
+  <link rel="stylesheet" href="<%= url_for('/css/course-catalog.css') %>?v=012c">
 <% } else if (is_home_first_page()) { %>
   <link rel="preload" as="image" href="<%= url_for('/images/seanverse/v010/A.webp') %>">
   <link rel="stylesheet" href="<%= url_for('/css/seanverse.css') %>?v=010b">
