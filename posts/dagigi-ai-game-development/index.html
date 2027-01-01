@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+
+<html lang="zh-TW">
+<head>
+  <meta charset="utf-8">
+  
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KD5W9RGBR5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-KD5W9RGBR5');
+</script>
+<!-- End Google Analytics -->
+
+
+
+  
+  <title>【AI 黃金還是垃圾？】以前做遊戲缺工程師，未來做遊戲可能缺玩家！ | 徐享 | AI應用規劃師</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  
+    <meta name="author" content="hsu hsiang">
+  
+  
+  <link rel="canonical" href="https://blog.es2idea.com/posts/dagigi-ai-game-development/">
+  <link rel="llms-txt" href="https://blog.es2idea.com/llms.txt">
+  <meta name="description" content="從 Dagigi Game Maker 與《風鈴村散步》的企劃出發，享哥用 AI 黃金五力分析代理式遊戲開發的成本與限制，分享七階段驗收方法，談 AI 短劇如何延伸成遊戲，以及玩家為什麼願意留下來。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="【AI 黃金還是垃圾？】以前做遊戲缺工程師，未來做遊戲可能缺玩家！">
+<meta property="og:url" content="https://blog.es2idea.com/posts/dagigi-ai-game-development/">
+<meta property="og:site_name" content="徐享 | AI應用規劃師">
+<meta property="og:description" content="從 Dagigi Game Maker 與《風鈴村散步》的企劃出發，享哥用 AI 黃金五力分析代理式遊戲開發的成本與限制，分享七階段驗收方法，談 AI 短劇如何延伸成遊戲，以及玩家為什麼願意留下來。">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://blog.es2idea.com/images/cover299.webp">
+<meta property="article:published_time" content="2027-01-01T11:02:23.000Z">
+<meta property="article:modified_time" content="2027-01-01T11:02:23.000Z">
+<meta property="article:author" content="hsu hsiang">
+<meta property="article:tag" content="AI遊戲開發">
+<meta property="article:tag" content="Vibe Coding">
+<meta property="article:tag" content="內容行銷">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://blog.es2idea.com/images/cover299.webp">
+  
+  
+    <link rel="shortcut icon" href="/images/site-v1/brand-mark-v2-inverse.svg">
+  
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css"
+    integrity="sha256-dMpqrlRo28kkeQw7TSGaCJuQo0utU6D3yjpz5ztvWrg="
+    crossorigin="anonymous"
+  />
+  
+<link rel="stylesheet" href="/css/all.min.css">
+
+  
+<link rel="stylesheet" href="/css/custom.css">
+
+  <link rel="stylesheet" href="/css/site-v1.css?v=20260920-nav-ux">
+  
+  
+<link rel="stylesheet" href="/css/post-course.css">
+
+  <script src="/js/copy-code.js"></script>
+  
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://blog.es2idea.com/#website","@type":"WebSite","name":"徐享 | AI應用規劃師","url":"https://blog.es2idea.com/","description":"享哥，10年數位行銷與電商廣告經驗，專精 AI 應用規劃、AI Agent 與 Codex 工作流、n8n 自動化及中小企業數位轉型顧問。","inLanguage":"zh-TW","publisher":{"@id":"https://blog.es2idea.com/#organization"}},{"@id":"https://blog.es2idea.com/#organization","@type":"Organization","name":"徐享 | AI 應用規劃師","url":"https://blog.es2idea.com/","description":"享哥，10年數位行銷與電商廣告經驗，專精 AI 應用規劃、AI Agent 與 Codex 工作流、n8n 自動化及中小企業數位轉型顧問。","logo":{"@type":"ImageObject","url":"https://blog.es2idea.com/images/site-v1/brand-mark-v2-inverse.svg","@id":"https://blog.es2idea.com/#organization-logo"},"image":{"@type":"ImageObject","url":"https://blog.es2idea.com/images/site-v1/assets/workbench-hero.webp","@id":"https://blog.es2idea.com/#organization-image"},"email":"seanhsu1313@gmail.com","sameAs":["https://www.instagram.com/skypassion2013/","https://www.facebook.com/HsiangPMKT?locale=zh_TW","https://www.youtube.com/channel/UC8f4hKwj7P4ca_lcaDFoxiQ","https://lin.ee/epeTR8o"],"founder":{"@id":"https://blog.es2idea.com/#person"},"knowsAbout":["AI Agent 與 Codex 工作流","AI 應用規劃","n8n 自動化工作","電商社群行銷","AI 轉型顧問諮詢","生成式 AI 應用","AI 自媒體與影音策略","中小企業數位轉型"]},{"@id":"https://blog.es2idea.com/#person","@type":"Person","name":"徐享（享哥）","alternateName":"享哥","jobTitle":"AI 應用規劃師","description":"具備 10 年數位行銷與電商廣告實戰經驗，專精 AI 應用規劃、AI Agent 與 Codex 工作流、n8n 自動化及中小企業數位轉型顧問。","url":"https://blog.es2idea.com/","sameAs":["https://www.instagram.com/skypassion2013/","https://www.facebook.com/HsiangPMKT?locale=zh_TW","https://www.youtube.com/channel/UC8f4hKwj7P4ca_lcaDFoxiQ","https://lin.ee/epeTR8o"]},{"@id":"https://blog.es2idea.com/#professional-service","@type":["ProfessionalService","LocalBusiness"],"name":"徐享 | AI 應用規劃師","url":"https://blog.es2idea.com/","description":"享哥，10年數位行銷與電商廣告經驗，專精 AI 應用規劃、AI Agent 與 Codex 工作流、n8n 自動化及中小企業數位轉型顧問。","image":{"@type":"ImageObject","url":"https://blog.es2idea.com/images/site-v1/assets/workbench-hero.webp","@id":"https://blog.es2idea.com/#service-image"},"logo":{"@type":"ImageObject","url":"https://blog.es2idea.com/images/site-v1/brand-mark-v2-inverse.svg","@id":"https://blog.es2idea.com/#logo"},"email":"seanhsu1313@gmail.com","sameAs":["https://www.instagram.com/skypassion2013/","https://www.facebook.com/HsiangPMKT?locale=zh_TW","https://www.youtube.com/channel/UC8f4hKwj7P4ca_lcaDFoxiQ","https://lin.ee/epeTR8o"],"areaServed":{"@type":"Country","name":"Taiwan"},"availableLanguage":[{"@type":"Language","name":"zh-TW"},{"@type":"Language","name":"zh-Hant"}],"knowsAbout":["AI Agent 與 Codex 工作流","AI 應用規劃","n8n 自動化工作","電商社群行銷","AI 轉型顧問諮詢","生成式 AI 應用","AI 自媒體與影音策略","中小企業數位轉型"],"serviceType":["AI 應用規劃","n8n 自動化工作","電商社群行銷","AI 轉型顧問諮詢"],"founder":{"@id":"https://blog.es2idea.com/#person"},"parentOrganization":{"@id":"https://blog.es2idea.com/#organization"},"contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"seanhsu1313@gmail.com","url":"https://blog.es2idea.com/contact/","availableLanguage":[{"@type":"Language","name":"zh-TW"},{"@type":"Language","name":"zh-Hant"}],"areaServed":"Taiwan"}],"address":{"@type":"PostalAddress","addressLocality":"新北市中和區","addressRegion":"新北市","addressCountry":"TW"},"hasOfferCatalog":{"@type":"OfferCatalog","name":"AI 顧問與自動化服務","itemListElement":[{"@type":"Offer","name":"AI 應用規劃","description":"協助企業盤點目標、流程與資源，規劃可落地的 AI 導入策略與執行藍圖。","url":"https://blog.es2idea.com/service/","itemOffered":{"@type":"Service","name":"AI 應用規劃","description":"協助企業盤點目標、流程與資源，規劃可落地的 AI 導入策略與執行藍圖。","serviceType":"AI 應用規劃","url":"https://blog.es2idea.com/service/"}},{"@type":"Offer","name":"n8n 自動化工作","description":"透過 n8n 串接表單、LINE、Email、CRM 與內容排程，降低重複作業與人力成本。","url":"https://blog.es2idea.com/service/","itemOffered":{"@type":"Service","name":"n8n 自動化工作","description":"透過 n8n 串接表單、LINE、Email、CRM 與內容排程，降低重複作業與人力成本。","serviceType":"n8n 自動化工作","url":"https://blog.es2idea.com/service/"}},{"@type":"Offer","name":"電商社群行銷","description":"結合內容策略、廣告優化與轉換設計，提升品牌聲量與電商營運效益。","url":"https://blog.es2idea.com/service/","itemOffered":{"@type":"Service","name":"電商社群行銷","description":"結合內容策略、廣告優化與轉換設計，提升品牌聲量與電商營運效益。","serviceType":"電商社群行銷","url":"https://blog.es2idea.com/service/"}},{"@type":"Offer","name":"AI 轉型顧問諮詢","description":"提供顧問診斷、企業內訓與專案陪跑，協助團隊建立 AI 與數位轉型能力。","url":"https://blog.es2idea.com/service/","itemOffered":{"@type":"Service","name":"AI 轉型顧問諮詢","description":"提供顧問診斷、企業內訓與專案陪跑，協助團隊建立 AI 與數位轉型能力。","serviceType":"AI 轉型顧問諮詢","url":"https://blog.es2idea.com/service/"}}]}},{"@id":"https://blog.es2idea.com/posts/dagigi-ai-game-development/#webpage","@type":"WebPage","name":"【AI 黃金還是垃圾？】以前做遊戲缺工程師，未來做遊戲可能缺玩家！","url":"https://blog.es2idea.com/posts/dagigi-ai-game-development/","description":"從 Dagigi Game Maker 與《風鈴村散步》的企劃出發，享哥用 AI 黃金五力分析代理式遊戲開發的成本與限制，分享七階段驗收方法，談 AI 短劇如何延伸成遊戲，以及玩家為什麼願意留下來。","inLanguage":"zh-TW","isPartOf":{"@id":"https://blog.es2idea.com/#website"},"about":{"@id":"https://blog.es2idea.com/#professional-service"},"breadcrumb":{"@id":"https://blog.es2idea.com/posts/dagigi-ai-game-development/#breadcrumb"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://blog.es2idea.com/images/cover299.webp","@id":"https://blog.es2idea.com/posts/dagigi-ai-game-development/#primaryimage","width":1200,"height":800}},{"@id":"https://blog.es2idea.com/posts/dagigi-ai-game-development/#blogposting","@type":"BlogPosting","headline":"【AI 黃金還是垃圾？】以前做遊戲缺工程師，未來做遊戲可能缺玩家！","name":"【AI 黃金還是垃圾？】以前做遊戲缺工程師，未來做遊戲可能缺玩家！","description":"從 Dagigi Game Maker 與《風鈴村散步》的企劃出發，享哥用 AI 黃金五力分析代理式遊戲開發的成本與限制，分享七階段驗收方法，談 AI 短劇如何延伸成遊戲，以及玩家為什麼願意留下來。","url":"https://blog.es2idea.com/posts/dagigi-ai-game-development/","mainEntityOfPage":{"@id":"https://blog.es2idea.com/posts/dagigi-ai-game-development/#webpage"},"inLanguage":"zh-TW","datePublished":"2027-01-01T11:02:23.000Z","dateModified":"2027-01-01T11:02:23.000Z","image":{"@type":"ImageObject","url":"https://blog.es2idea.com/images/cover299.webp","@id":"https://blog.es2idea.com/posts/dagigi-ai-game-development/#primaryimage","width":1200,"height":800},"articleSection":"商業策略","keywords":["內容行銷","Vibe Coding","AI遊戲開發"],"author":{"@id":"https://blog.es2idea.com/#person"},"publisher":{"@id":"https://blog.es2idea.com/#organization"},"about":["商業策略","內容行銷","Vibe Coding","AI遊戲開發"],"isPartOf":{"@id":"https://blog.es2idea.com/#website"}},{"@id":"https://blog.es2idea.com/posts/dagigi-ai-game-development/#breadcrumb","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://blog.es2idea.com/"},{"@type":"ListItem","position":2,"name":"部落格","item":"https://blog.es2idea.com/blog/"},{"@type":"ListItem","position":3,"name":"【AI 黃金還是垃圾？】以前做遊戲缺工程師，未來做遊戲可能缺玩家！","item":"https://blog.es2idea.com/posts/dagigi-ai-game-development/"}]},{"@id":"https://blog.es2idea.com/posts/dagigi-ai-game-development/#faqpage","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"每月花約新台幣 1,600 元，就能用 Dagigi 做完一款 3D 遊戲嗎？","acceptedAnswer":{"@type":"Answer","text":"這筆金額是 Dagigi 月費 49.9 美元的概略換算。要估算整款遊戲的成本，還要確認開發需要幾個月、是否另計點數、素材生成與反覆修改要花多少錢。"}},{"@type":"Question","name":"第一次用 AI 開發遊戲，為什麼建議先做垂直切片？","acceptedAnswer":{"@type":"Answer","text":"垂直切片讓你用一小段可試玩的流程，檢查不同系統能否一起運作。例如讓忍者走進麵館、坐下吃麵再離開，就能同時檢查角色控制、攝影機、碰撞、動畫和事件觸發。"}},{"@type":"Question","name":"拿到遊戲執行檔，就能脫離 AI 平台繼續開發嗎？","acceptedAnswer":{"@type":"Answer","text":"只有執行檔還無法確認能否獨立維護。驗收時要確認能否取得完整原始碼、專案與素材，了解素材授權範圍，並實際在平台外修改、重新建置和試玩。"}}]}]}</script>
+
+
+  
+<link rel="stylesheet" href="/css/sv-nav.css">
+
+  
+    
+<link rel="stylesheet" href="/css/journal.css">
+
+    <script defer src="/js/journal.js"></script>
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+<body class="site-v1 sv-journal">
+  <a class="site-skip-link" href="#main-content">跳到主要內容</a>
+  
+<header class="sv-header" data-site-header>
+  <div class="sv-bar">
+    <a class="sv-logo" href="/" aria-label="享哥宇宙首頁" >
+      <svg viewBox="0 0 48 42" aria-hidden="true"><path fill="#ff5151" d="M1 3H14L45 39H32Z"/><path fill="#fff" d="M46 3H33L23 15L29 22ZM1 39H14L21 31L15 24Z"/><ellipse cx="24" cy="21" rx="25" ry="6" transform="rotate(-24 24 21)" stroke="#ffda90" stroke-width="1.6" fill="none"/></svg>SEANVERSE
+    </a>
+    <button type="button" class="sv-toggle" aria-label="導覽選單" aria-expanded="false" aria-controls="sv-menu"><i></i><i></i></button>
+    <div role="navigation" aria-label="主要導覽" id="sv-menu">
+      
+      <div class="sv-item">
+        <a href="/originals/" 
+          >原創作品</a>
+        
+          <button class="sv-expand" type="button" aria-label="展開原創作品" aria-expanded="false" aria-controls="sv-group-0"></button>
+          <div class="sv-drop" id="sv-group-0">
+            
+              <a href="/originals/#drama"
+                >原創短劇</a>
+            
+              <a href="/originals/#games"
+                >衍生遊戲</a>
+            
+              <a href="/originals/#studio"
+                >幕後創作</a>
+            
+              <a href="/sean-verse/"
+                >原創小說</a>
+            
+          </div>
+        
+      </div>
+      
+      <div class="sv-item sv-current">
+        <a href="/blog/" 
+          >AI 實戰筆記</a>
+        
+      </div>
+      
+      <div class="sv-item">
+        <a href="/courses/?from_article=dagigi-ai-game-development" 
+          data-track-event="course_catalog_click" data-track-placement="navigation"
+            data-track-article="/posts/dagigi-ai-game-development/"
+          >課程總覽</a>
+        
+      </div>
+      
+      <div class="sv-item">
+        <a href="/service/" 
+          >企業服務</a>
+        
+          <button class="sv-expand" type="button" aria-label="展開企業服務" aria-expanded="false" aria-controls="sv-group-3"></button>
+          <div class="sv-drop" id="sv-group-3">
+            
+              <a href="/service/"
+                >顧問服務</a>
+            
+              <a href="/works/"
+                >技術案例</a>
+            
+              <a href="/contact/"
+                data-track-event="contact_page_click" data-track-placement="navigation">合作洽詢</a>
+            
+          </div>
+        
+      </div>
+      
+      <div class="sv-item">
+        <a href="/collection/" 
+          >關於享哥</a>
+        
+      </div>
+      
+      <button class="sv-assistant" type="button" hidden>開啟享哥 AI 助理</button>
+    </div>
+    <a class="sv-invite" href="https://course.es2idea.com/corporate-training?utm_source=blog&amp;utm_medium=referral&amp;utm_campaign=navigation&amp;from_article=dagigi-ai-game-development" target="_blank" rel="noopener"
+      data-track-event="contact_cta_click" data-track-placement="navigation" data-track-method="training"
+      data-track-article="/posts/dagigi-ai-game-development/">企業邀課 ↗</a>
+  </div>
+  <div id="sv-progress" aria-hidden="true"></div>
+</header>
+<script defer src="/js/sv-nav.js?v=012"></script>
+
+
+  
+<main class="jr" id="main-content">
+  <div class="jr-byhead">
+    <div>
+      <nav class="jr-crumb" aria-label="所在位置">
+        <a href="/blog/">AI 實戰筆記</a>
+        　/　<a href="/categories/%E5%95%86%E6%A5%AD%E7%AD%96%E7%95%A5/">商業策略</a>
+      </nav>
+      <h1>【AI 黃金還是垃圾？】以前做遊戲缺工程師，未來做遊戲可能缺玩家！</h1>
+      <p>一份企劃書能讓 AI 蓋出風鈴村，什麼能讓玩家願意留下來？</p>
+      <div class="jr-author">
+        <img src="/images/hsu-hsiang02.webp" alt="">
+        <span>徐享（享哥）</span>
+        <time datetime="2027-01-01T11:02:23.000Z">2027.01.01</time>
+      </div>
+    </div>
+    <img class="jr-poster" src="/images/cover299.webp" alt="">
+  </div>
+  <div class="jr-reading">
+    <aside class="jr-side">
+      <details id="toc" open>
+        <summary>文章目錄</summary>
+        <nav aria-label="章節導覽"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%BE%9E%E4%B8%80%E5%80%8B%E9%81%8A%E6%88%B2%E6%A7%8B%E6%83%B3%EF%BC%8C%E5%88%B0%E4%B8%80%E6%AC%BE-3D-%E9%81%8A%E6%88%B2"><span class="toc-number">1.</span> <span class="toc-text">從一個遊戲構想，到一款 3D 遊戲</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Dagigi-Game-Maker-%E5%88%B0%E5%BA%95%E8%83%BD%E5%81%9A%E4%BB%80%E9%BA%BC%EF%BC%9F"><span class="toc-number">2.</span> <span class="toc-text">Dagigi Game Maker 到底能做什麼？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%82%BA%E4%BB%80%E9%BA%BC%E6%88%91%E5%8F%8D%E8%80%8C%E5%96%9C%E6%AD%A1%E3%80%8A%E9%A2%A8%E9%88%B4%E6%9D%91%E6%95%A3%E6%AD%A5%E3%80%8B%E9%80%99%E5%80%8B%E6%A1%88%E4%BE%8B%EF%BC%9F"><span class="toc-number">3.</span> <span class="toc-text">為什麼我反而喜歡《風鈴村散步》這個案例？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#AI-%E9%81%8A%E6%88%B2%E9%96%8B%E7%99%BC%E7%9A%84%E9%97%9C%E9%8D%B5%EF%BC%8C%E4%B8%8D%E6%98%AF%E6%8F%90%E7%A4%BA%E8%A9%9E%EF%BC%8C%E8%80%8C%E6%98%AF%E8%A6%8F%E6%A0%BC%E6%9B%B8"><span class="toc-number">4.</span> <span class="toc-text">AI 遊戲開發的關鍵，不是提示詞，而是規格書</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%BE%9E-AI-%E7%9F%AD%E5%8A%87%E5%88%B0-AI-%E9%81%8A%E6%88%B2%EF%BC%8C%E6%88%91%E7%9C%8B%E5%88%B0%E6%9B%B4%E5%A4%A7%E7%9A%84%E5%95%86%E6%A5%AD%E6%A9%9F%E6%9C%83"><span class="toc-number">5.</span> <span class="toc-text">從 AI 短劇到 AI 遊戲，我看到更大的商業機會</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#AI-%E9%BB%83%E9%87%91%E4%BA%94%E5%8A%9B%E5%88%86%E6%9E%90%EF%BC%9ADagigi-%E5%88%9D%E8%A9%95-72-%E5%88%86"><span class="toc-number">6.</span> <span class="toc-text">AI 黃金五力分析：Dagigi 初評 72 分</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%AB%E5%93%A5%E8%A7%80%E9%BB%9E%EF%BC%9A%E7%95%B6%E4%BA%BA%E4%BA%BA%E9%83%BD%E6%98%AF%E9%81%8A%E6%88%B2%E9%96%8B%E7%99%BC%E8%80%85%EF%BC%8C%E8%AA%B0%E6%89%8D%E6%98%AF%E7%9C%9F%E6%AD%A3%E7%9A%84%E8%B4%8F%E5%AE%B6%EF%BC%9F"><span class="toc-number">7.</span> <span class="toc-text">享哥觀點：當人人都是遊戲開發者，誰才是真正的贏家？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%A0%94%E7%A9%B6%E5%8F%83%E8%80%83%E8%88%87%E8%A9%95%E4%BC%B0%E8%AA%AA%E6%98%8E"><span class="toc-number">8.</span> <span class="toc-text">研究參考與評估說明</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B8%B8%E8%A6%8B%E5%95%8F%E7%AD%94-FAQ"><span class="toc-number">9.</span> <span class="toc-text">常見問答 (FAQ)</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Q1%EF%BC%9A%E6%AF%8F%E6%9C%88%E8%8A%B1%E7%B4%84%E6%96%B0%E5%8F%B0%E5%B9%A3-1-600-%E5%85%83%EF%BC%8C%E5%B0%B1%E8%83%BD%E7%94%A8-Dagigi-%E5%81%9A%E5%AE%8C%E4%B8%80%E6%AC%BE-3D-%E9%81%8A%E6%88%B2%E5%97%8E%EF%BC%9F"><span class="toc-number">9.1.</span> <span class="toc-text">Q1：每月花約新台幣 1,600 元，就能用 Dagigi 做完一款 3D 遊戲嗎？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Q2%EF%BC%9A%E7%AC%AC%E4%B8%80%E6%AC%A1%E7%94%A8-AI-%E9%96%8B%E7%99%BC%E9%81%8A%E6%88%B2%EF%BC%8C%E7%82%BA%E4%BB%80%E9%BA%BC%E5%BB%BA%E8%AD%B0%E5%85%88%E5%81%9A%E5%9E%82%E7%9B%B4%E5%88%87%E7%89%87%EF%BC%9F"><span class="toc-number">9.2.</span> <span class="toc-text">Q2：第一次用 AI 開發遊戲，為什麼建議先做垂直切片？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Q3%EF%BC%9A%E6%8B%BF%E5%88%B0%E9%81%8A%E6%88%B2%E5%9F%B7%E8%A1%8C%E6%AA%94%EF%BC%8C%E5%B0%B1%E8%83%BD%E8%84%AB%E9%9B%A2-AI-%E5%B9%B3%E5%8F%B0%E7%B9%BC%E7%BA%8C%E9%96%8B%E7%99%BC%E5%97%8E%EF%BC%9F"><span class="toc-number">9.3.</span> <span class="toc-text">Q3：拿到遊戲執行檔，就能脫離 AI 平台繼續開發嗎？</span></a></li></ol></li></ol>
+          <a class="jr-next" href="#learn-next">延伸實作 ↓</a>
+        </nav>
+      </details>
+      <div class="jr-profile">
+        <a href="/collection/">關於徐享／享哥 →</a>
+        <p>AI 應用規劃師</p>
+        <a href="https://www.youtube.com/@seanhsu1313" target="_blank" rel="noopener">訂閱 YouTube ↗</a>
+        <details><summary>訂閱電子報</summary>
+          <iframe title="訂閱享哥電子報" src="https://portaly.cc/embed/block/skypassion5000/c2GvD4Clmr5wffdiYeqJ" width="306" height="450" loading="lazy"></iframe>
+        </details>
+      </div>
+    </aside>
+    <article class="article-container" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+      <div class="jr-body"><p>以前，你有一個很棒的遊戲構想，卻因為不會寫程式、沒有資金、找不到開發團隊，只能把夢想留在腦海裡。</p>
+<p>現在，你可能只需要一份遊戲企劃書，以及每月約新台幣 1,600 元的 AI Agent 訂閱費，就能開始嘗試開發一款 3D 遊戲。</p>
+<p>但我反而想到一個更可怕的問題。</p>
+<p>當一個人可以做十款遊戲，一萬個人可以做十萬款遊戲，<strong>玩家一天卻依然只有 24 小時。</strong></p>
+<p>當遊戲開發能力不再稀缺，玩家的注意力就會變得更加稀缺。</p>
+<p>以前，遊戲產業最大的門檻，是把想像變成遊戲。</p>
+<p>未來，最大的門檻可能是讓別人願意玩你的遊戲。</p>
+<p>最近我注意到一款名為 Dagigi 的 AI 遊戲開發 Agent，它讓我看見了這個產業正在發生的變化。</p>
+<h2 id="從一個遊戲構想，到一款-3D-遊戲"><a href="#從一個遊戲構想，到一款-3D-遊戲" class="headerlink" title="從一個遊戲構想，到一款 3D 遊戲"></a>從一個遊戲構想，到一款 3D 遊戲</h2><p>有人分享了一個非常簡單的操作方式，先將以下提示詞交給 ChatGPT。</p>
+<blockquote>
+<p>我想用 Capafy 的 Dagigi Agent 做一款遊戲。請幫我寫一份完整的遊戲企劃書。</p>
+<p>遊戲名稱是《風鈴村散步》，一款第三人稱 3D 忍者探索遊戲。玩家從村口出發，穿過村裡的大街小巷，到鈴屋麵館坐下吃碗麵，走進道場，最後抵達鐘樓廣場。</p>
+</blockquote>
+<p>接著，再將 ChatGPT 產出的遊戲企劃書交給 Dagigi Agent 執行。</p>
+<p>人類負責提出構想，ChatGPT 負責企劃，Dagigi 負責開發。</p>
+<p>這不只是 Vibe Coding，而是逐漸走向 Agentic Game Development（代理式遊戲開發）。</p>
+<h2 id="Dagigi-Game-Maker-到底能做什麼？"><a href="#Dagigi-Game-Maker-到底能做什麼？" class="headerlink" title="Dagigi Game Maker 到底能做什麼？"></a>Dagigi Game Maker 到底能做什麼？</h2><p>根據 <a target="_blank" rel="noopener" href="https://capafy.ai/agent/dagigi-game-maker-build-games-for-steam-meta-vr/9304203561/open">Capafy 的產品介紹</a>，Dagigi Game Maker 是一款專門針對遊戲開發設計的 AI Agent。平台列出的月費為 49.9 美元，約新台幣 1,600 元，實際金額會隨方案與匯率變動。</p>
+<p>綜合官方公開資料，Dagigi 宣稱具備以下能力。</p>
+<ul>
+<li>2D 與 3D 遊戲開發</li>
+<li>遊戲場景與世界觀建構</li>
+<li>角色模型與動畫</li>
+<li>NPC 與劇情互動</li>
+<li>遊戲程式碼撰寫</li>
+<li>音樂與音效製作</li>
+<li>瀏覽器遊戲試玩</li>
+<li>版本管理與回溯</li>
+<li>原始碼交付</li>
+<li>遊戲打包與發行協助</li>
+</ul>
+<p>官方也展示了沙盒生存、視覺小說、卡牌對戰、撤離射擊及 VR 等不同類型的遊戲案例。</p>
+<p>不過，這些目前主要是官方展示與功能聲明。實際開發成本、遊戲品質、底層引擎及原始碼可維護性，仍需要進一步實測。</p>
+<p><strong>能生成遊戲，不代表能生成一款成功的遊戲。</strong></p>
+<h2 id="為什麼我反而喜歡《風鈴村散步》這個案例？"><a href="#為什麼我反而喜歡《風鈴村散步》這個案例？" class="headerlink" title="為什麼我反而喜歡《風鈴村散步》這個案例？"></a>為什麼我反而喜歡《風鈴村散步》這個案例？</h2><p>很多人第一次使用 AI 開發遊戲，就想做《原神》、《黑神話：悟空》或《艾爾登法環》。</p>
+<p>但《風鈴村散步》沒有龐大的世界觀、複雜的戰鬥系統，也沒有多人連線。</p>
+<p>它只是讓玩家走進一個村莊，吃碗麵，再散步到鐘樓。</p>
+<p>看起來很簡單。假如換成我來驗收，光是這段路，就有好多地方可以測。</p>
+<table>
+<thead>
+<tr>
+<th>玩家做了什麼</th>
+<th>我要看什麼</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>從村口走進巷子</td>
+<td>第三人稱角色好不好控制？轉彎時，攝影機會不會被牆擋住？</td>
+</tr>
+<tr>
+<td>穿過大街，走進麵館</td>
+<td>3D 場景裡的台階能不能走上去？進門會不會卡住或穿牆？</td>
+</tr>
+<tr>
+<td>找位子坐下吃麵</td>
+<td>能不能跟店員互動？坐下時有沒有對準椅子？手上的碗會不會穿過桌面？</td>
+</tr>
+<tr>
+<td>離開麵館，走進道場</td>
+<td>室內外空間能否順暢銜接？走回頭路會不會重複觸發任務？</td>
+</tr>
+<tr>
+<td>抵達鐘樓廣場</td>
+<td>鐘聲能不能引導玩家找到方向？抵達後，玩家知不知道任務已經完成？</td>
+</tr>
+</tbody></table>
+<p>這其實就是遊戲開發中的 Vertical Slice（垂直切片）概念。先完成一小段具有完整體驗的遊戲，再逐步擴充。</p>
+<p>與其花一個月生成一個空洞的大型開放世界，不如先做出一個讓玩家願意停留十分鐘的小村莊。</p>
+<h2 id="AI-遊戲開發的關鍵，不是提示詞，而是規格書"><a href="#AI-遊戲開發的關鍵，不是提示詞，而是規格書" class="headerlink" title="AI 遊戲開發的關鍵，不是提示詞，而是規格書"></a>AI 遊戲開發的關鍵，不是提示詞，而是規格書</h2><p>我自己最近也在研究 AI 遊戲開發，使用 Codex、Godot、3D 素材、角色動畫等工具，逐步建立自己的 AI Game Studio。之前我也寫過<a href="/posts/opengame-gui-godot-mcp/">怎麼從 AI 短劇做出一場可玩的 Boss 戰</a>。</p>
+<p>過程中，我發現一件事。</p>
+<p>AI 可以很快幫你做出一個遊戲，但要讓遊戲變得好玩、自然、穩定，完全是另一回事。</p>
+<p>角色能走路，不代表走路自然。</p>
+<p>角色能揮劍，不代表戰鬥有打擊感。</p>
+<p>地圖很大，不代表值得探索。</p>
+<p>畫面漂亮，不代表玩家願意留下來。</p>
+<p>因此，我會建議把 AI 遊戲開發拆成七個階段。</p>
+<ol>
+<li>技術可行性與預算確認</li>
+<li>白模場景、角色控制與攝影機</li>
+<li>地圖探索與任務流程</li>
+<li>角色動畫與場景互動</li>
+<li>美術、音樂與音效</li>
+<li>測試、除錯與效能最佳化</li>
+<li>遊戲打包、原始碼與素材交付</li>
+</ol>
+<p>每個階段都要有可試玩的成果，以及明確的驗收標準。</p>
+<p>不要只告訴 AI：「幫我做一款好玩的遊戲。」</p>
+<p>而是要告訴 AI，什麼叫做好玩、什麼叫做完成、什麼叫做合格。</p>
+<p><strong>提示詞描述的是願望，規格書描述的是交付標準。</strong></p>
+<h2 id="從-AI-短劇到-AI-遊戲，我看到更大的商業機會"><a href="#從-AI-短劇到-AI-遊戲，我看到更大的商業機會" class="headerlink" title="從 AI 短劇到 AI 遊戲，我看到更大的商業機會"></a>從 AI 短劇到 AI 遊戲，我看到更大的商業機會</h2><p>我目前正在經營原創 AI 短劇《穿成惡毒女配，霸總卻不肯離婚》，也陸續開發了斷雲橋、麻將、賽車等衍生遊戲。</p>
+<p>這讓我開始思考，未來自媒體創作者是否還需要把自己限制在單一內容形式？</p>
+<p>假設今天我製作了一部 AI 短劇，我可以讓觀眾：</p>
+<ul>
+<li>走進霸總的豪宅探索隱藏劇情。</li>
+<li>操控短劇角色進行冒險。</li>
+<li>體驗角色曾經歷過的故事。</li>
+<li>透過遊戲選擇改變角色命運。</li>
+<li>解鎖短劇中沒有公開的番外篇。</li>
+</ul>
+<p>甚至我正在構思的《月老實習生》，也可以同步開發一款月老實習生模擬器。</p>
+<p>玩家不只是觀看月老牽紅線，而是親自成為月老實習生，處理各種荒謬的姻緣任務。</p>
+<p>這時候，遊戲不一定需要獨立獲利，它也可以成為 IP 的行銷工具、粉絲互動工具及流量入口。</p>
+<p><strong>短劇負責吸引觀眾，遊戲負責讓觀眾留下來，IP 負責累積長期價值。</strong></p>
+<p>過去，我們通常先有小說，再改編漫畫、動畫、影集與遊戲。</p>
+<p>未來，我們可能先建立一個 IP 世界觀，再讓不同的 AI Agent 平行開發小說、短劇、音樂、漫畫與遊戲。</p>
+<p>一個人，也有機會經營一間小型跨媒體 IP 工作室。</p>
+<h2 id="AI-黃金五力分析：Dagigi-初評-72-分"><a href="#AI-黃金五力分析：Dagigi-初評-72-分" class="headerlink" title="AI 黃金五力分析：Dagigi 初評 72 分"></a>AI 黃金五力分析：Dagigi 初評 72 分</h2><p>以我提出的「AI 黃金五力」來評估 Dagigi，我會這樣打分數。</p>
+<table>
+<thead>
+<tr>
+<th>面向</th>
+<th align="right">滿分 5 分</th>
+<th>我的評估</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>實用力</td>
+<td align="right">4</td>
+<td>降低遊戲開發門檻，讓沒有完整開發團隊的創作者，也有機會驗證遊戲構想。</td>
+</tr>
+<tr>
+<td>經濟力</td>
+<td align="right">3.5</td>
+<td>有機會大幅降低原型開發成本，但訂閱費、額外點數、素材生成及後續修改成本，仍需要實測。</td>
+</tr>
+<tr>
+<td>信任力</td>
+<td align="right">3</td>
+<td>已有官方案例與功能說明，但缺乏足夠的獨立實測。商業發行前，也需要確認素材授權與原始碼交付條件。</td>
+</tr>
+<tr>
+<td>延展力</td>
+<td align="right">3.5</td>
+<td>如果能完整交付原始碼與素材，就有機會持續開發及擴充。但能否脫離平台獨立維護，仍是關鍵。</td>
+</tr>
+<tr>
+<td>差異力</td>
+<td align="right">4</td>
+<td>將遊戲企劃、程式開發、美術、動畫與音效整合進代理式開發流程，對個人創作者具有吸引力。</td>
+</tr>
+</tbody></table>
+<p><strong>初步綜合評分：72／100。</strong> 這是我根據公開資訊做的主觀評估。Dagigi 具備 AI 黃金潛力，但仍需要透過實際作品驗證，而不是只看官方展示。</p>
+<h2 id="享哥觀點：當人人都是遊戲開發者，誰才是真正的贏家？"><a href="#享哥觀點：當人人都是遊戲開發者，誰才是真正的贏家？" class="headerlink" title="享哥觀點：當人人都是遊戲開發者，誰才是真正的贏家？"></a>享哥觀點：當人人都是遊戲開發者，誰才是真正的贏家？</h2><p>我預測，未來幾年，遊戲產業也可能迎來自己的 AI Slop（AI 垃圾內容）浪潮。</p>
+<p>大量玩法相似、畫面漂亮、缺乏特色的遊戲，將不斷湧入市場。就像現在的 AI 圖片、AI 音樂與 AI 短影音一樣。</p>
+<p><strong>生產力的爆炸，不會自動帶來需求的爆炸。</strong></p>
+<p>當遊戲供給趨近無限，玩家的時間卻依然有限，真正有價值的能力將會是：</p>
+<ul>
+<li>值得探索的世界觀</li>
+<li>讓人記住的角色</li>
+<li>真正有趣的玩法</li>
+<li>持續吸引玩家的能力</li>
+<li>經營社群與品牌 IP 的能力</li>
+<li>判斷作品品質的能力</li>
+</ul>
+<p>以前，我們問的是：「你會不會做遊戲？」</p>
+<p>現在，我們問的是：「你能不能用 AI 做遊戲？」</p>
+<p>未來，我們真正該問的是：</p>
+<blockquote>
+<p>市場上已經有十萬款遊戲，玩家為什麼要選擇你的？</p>
+</blockquote>
+<p>AI 可以幫你蓋出一整座村莊，卻不能保證有人願意走進去。</p>
+<p>AI 可以幫你生成一個世界，卻不能保證有人願意留在那個世界。</p>
+<p><strong>AI 降低了製作門檻，卻沒有降低成功門檻。</strong></p>
+<p>這才是 AI 時代，所有遊戲開發者與內容創作者真正需要面對的競爭。</p>
+<p>生成不是價值，創造價值才是。</p>
+<h2 id="研究參考與評估說明"><a href="#研究參考與評估說明" class="headerlink" title="研究參考與評估說明"></a>研究參考與評估說明</h2><ul>
+<li><a target="_blank" rel="noopener" href="https://dagigi.ai/">Dagigi Game Maker 官方網站</a></li>
+<li><a target="_blank" rel="noopener" href="https://capafy.ai/agent/dagigi-game-maker-build-games-for-steam-meta-vr/9304203561/open">Capafy AI Agent 平台上的 Dagigi Game Maker 產品介紹</a></li>
+</ul>
+<p>本文依據公開產品資訊進行研究與觀點分析。我尚未實際付費測試 Dagigi，也未驗證《風鈴村散步》的最終遊戲成果。黃金五力評分為初步主觀評估，非實測數據。訂閱費亦不代表完整遊戲的最終開發成本。</p>
+<h2 id="常見問答-FAQ"><a href="#常見問答-FAQ" class="headerlink" title="常見問答 (FAQ)"></a>常見問答 (FAQ)</h2><h3 id="Q1：每月花約新台幣-1-600-元，就能用-Dagigi-做完一款-3D-遊戲嗎？"><a href="#Q1：每月花約新台幣-1-600-元，就能用-Dagigi-做完一款-3D-遊戲嗎？" class="headerlink" title="Q1：每月花約新台幣 1,600 元，就能用 Dagigi 做完一款 3D 遊戲嗎？"></a>Q1：每月花約新台幣 1,600 元，就能用 Dagigi 做完一款 3D 遊戲嗎？</h3><p>這筆金額是 Dagigi 月費 49.9 美元的概略換算。要估算整款遊戲的成本，還要確認開發需要幾個月、是否另計點數、素材生成與反覆修改要花多少錢。</p>
+<h3 id="Q2：第一次用-AI-開發遊戲，為什麼建議先做垂直切片？"><a href="#Q2：第一次用-AI-開發遊戲，為什麼建議先做垂直切片？" class="headerlink" title="Q2：第一次用 AI 開發遊戲，為什麼建議先做垂直切片？"></a>Q2：第一次用 AI 開發遊戲，為什麼建議先做垂直切片？</h3><p>垂直切片讓你用一小段可試玩的流程，檢查不同系統能否一起運作。例如讓忍者走進麵館、坐下吃麵再離開，就能同時檢查角色控制、攝影機、碰撞、動畫和事件觸發。</p>
+<h3 id="Q3：拿到遊戲執行檔，就能脫離-AI-平台繼續開發嗎？"><a href="#Q3：拿到遊戲執行檔，就能脫離-AI-平台繼續開發嗎？" class="headerlink" title="Q3：拿到遊戲執行檔，就能脫離 AI 平台繼續開發嗎？"></a>Q3：拿到遊戲執行檔，就能脫離 AI 平台繼續開發嗎？</h3><p>只有執行檔還無法確認能否獨立維護。驗收時要確認能否取得完整原始碼、專案與素材，了解素材授權範圍，並實際在平台外修改、重新建置和試玩。</p>
+</div>
+      <div class="jr-tags">
+        <a href="/tags/%E5%85%A7%E5%AE%B9%E8%A1%8C%E9%8A%B7/">#內容行銷</a><a href="/tags/Vibe-Coding/">#Vibe Coding</a><a href="/tags/AI%E9%81%8A%E6%88%B2%E9%96%8B%E7%99%BC/">#AI遊戲開發</a>
+      </div>
+      
+<aside id="learn-next" class="post-learn" aria-labelledby="learn-heading" data-recommendation="filming">
+  <a class="post-learn-main" target="_blank" rel="noopener" href="https://course.es2idea.com/courses/ai-short-video-filming-editing?from_article=dagigi-ai-game-development&amp;utm_source=blog&amp;utm_medium=referral&amp;utm_campaign=post_courses&amp;utm_content=dagigi-ai-game-development_primary_filming" data-track-event="course_click"
+     data-track-placement="post_primary" data-track-article="/posts/dagigi-ai-game-development/" data-track-course="filming">
+    
+      <img src="/images/courses/rei-short-video-v1.webp" loading="lazy" alt="">
+    
+    <div class="post-learn-copy">
+      <span class="post-learn-meta">延伸實作<span>6 小時實體班 · 等候開放報名</span></span>
+      <h2 id="learn-heading">真人實拍 × AI 特效｜自媒體短影音工作坊</h2>
+      <p>用手機拍攝真人帶看，透過首尾幀讓空屋瞬間變裝潢，再用 Codex 和 Remotion 協助剪輯。</p>
+      <span class="post-learn-button">到線上學院看課綱 <span aria-hidden="true">↗</span></span>
+    </div>
+  </a>
+  <div class="post-learn-links">
+    
+      <a target="_blank" rel="noopener" href="https://course.es2idea.com/ai-short-video?from_article=dagigi-ai-game-development&amp;utm_source=blog&amp;utm_medium=referral&amp;utm_campaign=post_courses&amp;utm_content=dagigi-ai-game-development_trial_product#trial" data-track-event="course_click" data-track-placement="post_trial"
+        data-track-article="/posts/dagigi-ai-game-development/" data-track-course="product">AI 商品短片免費試學 ↗</a>
+    
+      <a href="/courses/?from_article=dagigi-ai-game-development" data-track-event="course_catalog_click" data-track-placement="post_catalog"
+        data-track-article="/posts/dagigi-ai-game-development/" data-track-course="catalog">瀏覽所有課程 →</a>
+    
+  </div>
+</aside>
+
+    </article>
+  </div>
+  
+
+      
+
+    <section class="jr-related">
+      <div class="jr-label">Read next</div>
+      <h2>延伸閱讀</h2>
+      <div class="jr-cards">
+        
+<a class="jr-card" href="/posts/umbrella-soulslike-game-design/">
+  <div class="jr-crop">
+    <img loading="lazy" src="/images/cover298.webp" style="object-position:center" alt="">
+  </div>
+  <div class="jr-meta"><span>商業策略</span><time datetime="2026-12-31">2026.12.31</time></div>
+  <h3>【AI 黃金還是垃圾？】日本開發者用一把雨傘做出魂系遊戲，當人人都能開發遊戲，真正稀缺的是什麼？</h3>
+  <p>日本網頁遊戲《雨天決行》把放學路上的雨傘對決，變成講究精準格擋的魂系遊戲。享哥用 AI 黃金五力拆解童年回憶如何變成玩法，再從自己的 AI Game Studio 談原創 IP 如何讓觀眾變成玩家。</p>
+</a>
+
+<a class="jr-card" href="/posts/nora-embodied-ai-idol/">
+  <div class="jr-crop">
+    <img loading="lazy" src="/images/cover297.webp" style="object-position:center" alt="">
+  </div>
+  <div class="jr-meta"><span>商業策略</span><time datetime="2026-12-30">2026.12.30</time></div>
+  <h3>《AI 黃金還是垃圾？》174 公分 AI 偶像正式出道！當虛擬 IP 擁有肉身，真正值錢的還是機器人嗎？</h3>
+  <p>身高 174 公分的 AI 偶像 NORA 會跳舞，還能記住粉絲。當同一個角色能從短劇走進遊戲、再登上實體舞台，觀眾願意為什麼買票？享哥用 AI 黃金五力，分析智元 AGIBOT 概念版的商業潛力與限制。</p>
+</a>
+
+<a class="jr-card" href="/posts/hongguo-ai-short-drama/">
+  <div class="jr-crop">
+    <img loading="lazy" src="/images/cover294.webp" style="object-position:24% center" alt="">
+  </div>
+  <div class="jr-meta"><span>生成式AI應用</span><time datetime="2026-12-29">2026.12.29</time></div>
+  <h3>【AI 黃金還是垃圾？】紅果短劇霸榜台灣，當中國開始量產文化，我們還在學怎麼生成影片？</h3>
+  <p>紅果短劇一度登上台灣雙平台免費下載榜首，觀眾每天的時間又從哪裡來？享哥從自己製作 45 秒 AI 短劇、開發衍生遊戲的經驗，用 AI 黃金五力拆解注意力經濟，探討台灣創作者如何經營原創 IP，把自己的故事帶到海…</p>
+</a>
+
+<a class="jr-card" href="/posts/ai-generated-content-copyright/">
+  <div class="jr-crop">
+    <img loading="lazy" src="/images/cover291.webp" style="object-position:center" alt="">
+  </div>
+  <div class="jr-meta"><span>商業策略</span><time datetime="2026-12-27">2026.12.27</time></div>
+  <h3>《AI 黃金還是垃圾？》你用 AI 生成了一萬件作品，卻可能一件都不真正屬於你！</h3>
+  <p>付費訂閱 AI 工具，生成的作品可以商用，就一定有著作權嗎？享哥從智慧財產局的指引和自製 AI 短劇談起，分享如何保存創作證據、釐清授權範圍，並用 AI 黃金五力檢視作品能否成為長期資產。</p>
+</a>
+
+<a class="jr-card" href="/posts/world-apart-ai-drama-game/">
+  <div class="jr-crop">
+    <img loading="lazy" src="/images/cover290.webp" style="object-position:center" alt="">
+  </div>
+  <div class="jr-meta"><span>商業策略</span><time datetime="2026-12-27">2026.12.27</time></div>
+  <h3>【AI 黃金還是垃圾？】20 人打造《不問凡塵》，當 AI 短劇變成遊戲，下一個被打破的產業邊界</h3>
+  <p>如果觀眾能走進 AI 短劇，自己決定結局呢？從約 20 人團隊打造的修仙 RPG《不問凡塵》出發，享哥用 AI 黃金五力分析互動影遊的商機，拆解 AI NPC 的遊戲規則、買斷制的長期成本，以及原創 IP 如何…</p>
+</a>
+
+<a class="jr-card" href="/posts/ai-software-singularity/">
+  <div class="jr-crop">
+    <img loading="lazy" src="/images/cover289.webp" style="object-position:center" alt="">
+  </div>
+  <div class="jr-meta"><span>商業策略</span><time datetime="2026-12-27">2026.12.27</time></div>
+  <h3>AI 黃金還是垃圾？當全世界 84 億人都能開發軟體，誰還需要軟體工程師？</h3>
+  <p>當客戶也能用 AI 開發軟體，為什麼還要買你的產品？享哥從 Boris Cherny 提出的軟體奇點談起，分享用 Codex 開發遊戲、規劃錄影工具的經驗，用 AI 黃金五力檢視工程師的專業與軟體的商業價值。</p>
+</a>
+
+<a class="jr-card" href="/posts/opengame-gui-godot-mcp/">
+  <div class="jr-crop">
+    <img loading="lazy" src="/images/cover288.webp" style="object-position:center" alt="">
+  </div>
+  <div class="jr-meta"><span>生成式AI應用</span><time datetime="2026-12-27">2026.12.27</time></div>
+  <h3>OpenGame GUI 與 Godot MCP 怎麼用？從 AI 短劇到一場可玩的 Boss 戰</h3>
+  <p>用 Codex 做遊戲，血條、耐力條都畫好了，玩家卻不知道為什麼閃不掉？享哥用 AI 短劇改編的橋上 Boss 戰，示範如何用 OpenGame GUI 找介面參考、規劃 Godot MCP 測試，並拆解免費素…</p>
+</a>
+
+<a class="jr-card" href="/posts/ai-ip-licensing/">
+  <div class="jr-crop">
+    <img loading="lazy" src="/images/cover287.webp" style="object-position:center" alt="">
+  </div>
+  <div class="jr-meta"><span>商業策略</span><time datetime="2026-12-26">2026.12.26</time></div>
+  <h3>【AI 黃金還是垃圾？】當內容生成不再稀缺，IP 授權可能成為 AI 時代的新黃金！</h3>
+  <p>《刃牙》開放符合指南的二創影片營利，創作者就能用 AI 把漫畫拍成短劇嗎？享哥整理 KADOKAWA 的登記與合作管道，用 AI 黃金五力拆解授權成本、頻道收益與改編權利，談談為什麼這門生意拿到 81 分，仍有…</p>
+</a>
+
+<a class="jr-card" href="/posts/maoqi-ai-cats-prada/">
+  <div class="jr-crop">
+    <img loading="lazy" src="/images/cover285.webp" style="object-position:center" alt="">
+  </div>
+  <div class="jr-meta"><span>商業策略</span><time datetime="2026-12-26">2026.12.26</time></div>
+  <h3>【AI 黃金還是垃圾？】三隻不存在的貓，卻讓 Prada 願意掏錢合作！</h3>
+  <p>AI 萌寵帳號「貓子柒」半年累積超過 5 億次播放，連 Prada 都找上門。享哥拆解三隻貓的角色設定、香水廣告與製作成本，再用 AI 黃金五力，檢視一人工作室如何把短影音延伸成能持續經營的原創 IP。</p>
+</a>
+
+      </div>
+    </section>
+  
+</main>
+
+
+  
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div class="site-footer__identity">
+        <a class="site-brand site-brand--inverse mb-4" href="/" aria-label="回到徐享 AI 工作流顧問首頁">
+          <img class="site-brand__logo" src="/images/site-v1/brand-lockup-v2.svg" width="420" height="80" alt="徐享 AI WORKFLOW STUDIO">
+        </a>
+        <p class="mb-0">把目前卡住的流程帶來，從問題盤點開始，一起整理成能執行的下一步。</p>
+      </div>
+      <div class="site-footer__action">
+        <p class="site-footer__kicker mb-3">START WITH THE PROBLEM</p>
+        <h2 class="mb-4">準備好把流程整理好了嗎？</h2>
+        <a class="site-button site-button--signal" href="https://lin.ee/epeTR8o" target="_blank" rel="noopener noreferrer" data-track-event="contact_cta_click" data-track-method="line" data-track-placement="footer">
+          LINE 先聊聊
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span>
+        </a>
+      </div>
+    </div>
+    <div class="site-footer__meta">
+      <address>
+        <strong>徐享 | AI 應用規劃師</strong>
+        <span>Email：<a href="mailto:seanhsu1313@gmail.com" data-track-event="contact_cta_click" data-track-method="email" data-track-placement="footer">seanhsu1313@gmail.com</a></span>
+        <span>新北市中和捷運站步行五分鐘</span>
+      </address>
+      <div class="site-footer__socials" aria-label="社群連結">
+        <a href="https://www.instagram.com/skypassion2013/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.facebook.com/HsiangPMKT?locale=zh_TW" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a href="https://www.youtube.com/channel/UC8f4hKwj7P4ca_lcaDFoxiQ" target="_blank" rel="noopener noreferrer">YouTube</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+  
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.js" integrity="sha256-mF8SJMDu7JnTZ6nbNeWORLIefrnORYMbFbTBCOQf2X8=" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  
+<script src="/js/swiper.js"></script>
+
+  
+<script src="/js/site-v1.js"></script>
+
+  <script src="/js/game-metrics.js?v=011"></script>
+  <script src="/js/conversion-tracking.js?v=012"></script>
+  <script
+    src="/avatar/embed.js"
+    data-widget="/avatar/widget.html"
+    data-open="false">
+  </script>
+</body>
+</html>
