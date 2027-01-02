@@ -115,6 +115,8 @@ description: 實況主 Asmongold 用 Claude 開發開放世界遊戲《Soul》�
 
 當生產能力不再稀缺，品味、創意、IP、社群與市場判斷力，就會成為新的稀缺資源。
 
+延伸閱讀：[從自己做《Soul》到號召全球玩家做遊戲，Asmongold 的 10 萬美元 AI Game Jam 怎麼玩？](/posts/asmongold-ai-game-jam/)
+
 ## 享哥的實作觀點：我為什麼開始把 AI 短劇做成遊戲？
 
 最近，我除了持續製作原創 AI 短劇《穿成惡毒女配，霸總卻不肯離婚》，也開始嘗試將短劇延伸成不同類型的遊戲。
