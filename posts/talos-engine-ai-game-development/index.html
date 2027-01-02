@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+
+<html lang="zh-TW">
+<head>
+  <meta charset="utf-8">
+  
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KD5W9RGBR5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-KD5W9RGBR5');
+</script>
+<!-- End Google Analytics -->
+
+
+
+  
+  <title>【AI 黃金還是垃圾？】當遊戲引擎不再為人類設計，Unity 和 Unreal 真正的對手出現了？ | 徐享 | AI應用規劃師</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  
+    <meta name="author" content="hsu hsiang">
+  
+  
+  <link rel="canonical" href="https://blog.es2idea.com/posts/talos-engine-ai-game-development/">
+  <link rel="llms-txt" href="https://blog.es2idea.com/llms.txt">
+  <meta name="description" content="AI 寫完遊戲，為什麼我反而成了人工測試員？享哥用 AI 黃金五力分析 Talos Engine 如何透過 MCP、確定性模擬與自動測試，讓 AI Agent 重現問題、驗證修正，也談一人遊戲工作室該怎麼評估換引擎的成本。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="【AI 黃金還是垃圾？】當遊戲引擎不再為人類設計，Unity 和 Unreal 真正的對手出現了？">
+<meta property="og:url" content="https://blog.es2idea.com/posts/talos-engine-ai-game-development/">
+<meta property="og:site_name" content="徐享 | AI應用規劃師">
+<meta property="og:description" content="AI 寫完遊戲，為什麼我反而成了人工測試員？享哥用 AI 黃金五力分析 Talos Engine 如何透過 MCP、確定性模擬與自動測試，讓 AI Agent 重現問題、驗證修正，也談一人遊戲工作室該怎麼評估換引擎的成本。">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://blog.es2idea.com/images/cover303.webp">
+<meta property="article:published_time" content="2027-01-02T17:44:07.000Z">
+<meta property="article:modified_time" content="2027-01-02T17:44:07.000Z">
+<meta property="article:author" content="hsu hsiang">
+<meta property="article:tag" content="AI Agent">
+<meta property="article:tag" content="AI遊戲開發">
+<meta property="article:tag" content="Vibe Coding">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://blog.es2idea.com/images/cover303.webp">
+  
+  
+    <link rel="shortcut icon" href="/images/site-v1/brand-mark-v2-inverse.svg">
+  
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css"
+    integrity="sha256-dMpqrlRo28kkeQw7TSGaCJuQo0utU6D3yjpz5ztvWrg="
+    crossorigin="anonymous"
+  />
+  
+<link rel="stylesheet" href="/css/all.min.css">
+
+  
+<link rel="stylesheet" href="/css/custom.css">
+
+  <link rel="stylesheet" href="/css/site-v1.css?v=20260920-nav-ux">
+  
+  
+<link rel="stylesheet" href="/css/post-course.css">
+
+  <script src="/js/copy-code.js"></script>
+  
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://blog.es2idea.com/#website","@type":"WebSite","name":"徐享 | AI應用規劃師","url":"https://blog.es2idea.com/","description":"享哥，10年數位行銷與電商廣告經驗，專精 AI 應用規劃、AI Agent 與 Codex 工作流、n8n 自動化及中小企業數位轉型顧問。","inLanguage":"zh-TW","publisher":{"@id":"https://blog.es2idea.com/#organization"}},{"@id":"https://blog.es2idea.com/#organization","@type":"Organization","name":"徐享 | AI 應用規劃師","url":"https://blog.es2idea.com/","description":"享哥，10年數位行銷與電商廣告經驗，專精 AI 應用規劃、AI Agent 與 Codex 工作流、n8n 自動化及中小企業數位轉型顧問。","logo":{"@type":"ImageObject","url":"https://blog.es2idea.com/images/site-v1/brand-mark-v2-inverse.svg","@id":"https://blog.es2idea.com/#organization-logo"},"image":{"@type":"ImageObject","url":"https://blog.es2idea.com/images/site-v1/assets/workbench-hero.webp","@id":"https://blog.es2idea.com/#organization-image"},"email":"seanhsu1313@gmail.com","sameAs":["https://www.instagram.com/skypassion2013/","https://www.facebook.com/HsiangPMKT?locale=zh_TW","https://www.youtube.com/channel/UC8f4hKwj7P4ca_lcaDFoxiQ","https://lin.ee/epeTR8o"],"founder":{"@id":"https://blog.es2idea.com/#person"},"knowsAbout":["AI Agent 與 Codex 工作流","AI 應用規劃","n8n 自動化工作","電商社群行銷","AI 轉型顧問諮詢","生成式 AI 應用","AI 自媒體與影音策略","中小企業數位轉型"]},{"@id":"https://blog.es2idea.com/#person","@type":"Person","name":"徐享（享哥）","alternateName":"享哥","jobTitle":"AI 應用規劃師","description":"具備 10 年數位行銷與電商廣告實戰經驗，專精 AI 應用規劃、AI Agent 與 Codex 工作流、n8n 自動化及中小企業數位轉型顧問。","url":"https://blog.es2idea.com/","sameAs":["https://www.instagram.com/skypassion2013/","https://www.facebook.com/HsiangPMKT?locale=zh_TW","https://www.youtube.com/channel/UC8f4hKwj7P4ca_lcaDFoxiQ","https://lin.ee/epeTR8o"]},{"@id":"https://blog.es2idea.com/#professional-service","@type":["ProfessionalService","LocalBusiness"],"name":"徐享 | AI 應用規劃師","url":"https://blog.es2idea.com/","description":"享哥，10年數位行銷與電商廣告經驗，專精 AI 應用規劃、AI Agent 與 Codex 工作流、n8n 自動化及中小企業數位轉型顧問。","image":{"@type":"ImageObject","url":"https://blog.es2idea.com/images/site-v1/assets/workbench-hero.webp","@id":"https://blog.es2idea.com/#service-image"},"logo":{"@type":"ImageObject","url":"https://blog.es2idea.com/images/site-v1/brand-mark-v2-inverse.svg","@id":"https://blog.es2idea.com/#logo"},"email":"seanhsu1313@gmail.com","sameAs":["https://www.instagram.com/skypassion2013/","https://www.facebook.com/HsiangPMKT?locale=zh_TW","https://www.youtube.com/channel/UC8f4hKwj7P4ca_lcaDFoxiQ","https://lin.ee/epeTR8o"],"areaServed":{"@type":"Country","name":"Taiwan"},"availableLanguage":[{"@type":"Language","name":"zh-TW"},{"@type":"Language","name":"zh-Hant"}],"knowsAbout":["AI Agent 與 Codex 工作流","AI 應用規劃","n8n 自動化工作","電商社群行銷","AI 轉型顧問諮詢","生成式 AI 應用","AI 自媒體與影音策略","中小企業數位轉型"],"serviceType":["AI 應用規劃","n8n 自動化工作","電商社群行銷","AI 轉型顧問諮詢"],"founder":{"@id":"https://blog.es2idea.com/#person"},"parentOrganization":{"@id":"https://blog.es2idea.com/#organization"},"contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"seanhsu1313@gmail.com","url":"https://blog.es2idea.com/contact/","availableLanguage":[{"@type":"Language","name":"zh-TW"},{"@type":"Language","name":"zh-Hant"}],"areaServed":"Taiwan"}],"address":{"@type":"PostalAddress","addressLocality":"新北市中和區","addressRegion":"新北市","addressCountry":"TW"},"hasOfferCatalog":{"@type":"OfferCatalog","name":"AI 顧問與自動化服務","itemListElement":[{"@type":"Offer","name":"AI 應用規劃","description":"協助企業盤點目標、流程與資源，規劃可落地的 AI 導入策略與執行藍圖。","url":"https://blog.es2idea.com/service/","itemOffered":{"@type":"Service","name":"AI 應用規劃","description":"協助企業盤點目標、流程與資源，規劃可落地的 AI 導入策略與執行藍圖。","serviceType":"AI 應用規劃","url":"https://blog.es2idea.com/service/"}},{"@type":"Offer","name":"n8n 自動化工作","description":"透過 n8n 串接表單、LINE、Email、CRM 與內容排程，降低重複作業與人力成本。","url":"https://blog.es2idea.com/service/","itemOffered":{"@type":"Service","name":"n8n 自動化工作","description":"透過 n8n 串接表單、LINE、Email、CRM 與內容排程，降低重複作業與人力成本。","serviceType":"n8n 自動化工作","url":"https://blog.es2idea.com/service/"}},{"@type":"Offer","name":"電商社群行銷","description":"結合內容策略、廣告優化與轉換設計，提升品牌聲量與電商營運效益。","url":"https://blog.es2idea.com/service/","itemOffered":{"@type":"Service","name":"電商社群行銷","description":"結合內容策略、廣告優化與轉換設計，提升品牌聲量與電商營運效益。","serviceType":"電商社群行銷","url":"https://blog.es2idea.com/service/"}},{"@type":"Offer","name":"AI 轉型顧問諮詢","description":"提供顧問診斷、企業內訓與專案陪跑，協助團隊建立 AI 與數位轉型能力。","url":"https://blog.es2idea.com/service/","itemOffered":{"@type":"Service","name":"AI 轉型顧問諮詢","description":"提供顧問診斷、企業內訓與專案陪跑，協助團隊建立 AI 與數位轉型能力。","serviceType":"AI 轉型顧問諮詢","url":"https://blog.es2idea.com/service/"}}]}},{"@id":"https://blog.es2idea.com/posts/talos-engine-ai-game-development/#webpage","@type":"WebPage","name":"【AI 黃金還是垃圾？】當遊戲引擎不再為人類設計，Unity 和 Unreal 真正的對手出現了？","url":"https://blog.es2idea.com/posts/talos-engine-ai-game-development/","description":"AI 寫完遊戲，為什麼我反而成了人工測試員？享哥用 AI 黃金五力分析 Talos Engine 如何透過 MCP、確定性模擬與自動測試，讓 AI Agent 重現問題、驗證修正，也談一人遊戲工作室該怎麼評估換引擎的成本。","inLanguage":"zh-TW","isPartOf":{"@id":"https://blog.es2idea.com/#website"},"about":{"@id":"https://blog.es2idea.com/#professional-service"},"breadcrumb":{"@id":"https://blog.es2idea.com/posts/talos-engine-ai-game-development/#breadcrumb"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://blog.es2idea.com/images/cover303.webp","@id":"https://blog.es2idea.com/posts/talos-engine-ai-game-development/#primaryimage","width":1200,"height":800}},{"@id":"https://blog.es2idea.com/posts/talos-engine-ai-game-development/#blogposting","@type":"BlogPosting","headline":"【AI 黃金還是垃圾？】當遊戲引擎不再為人類設計，Unity 和 Unreal 真正的對手出現了？","name":"【AI 黃金還是垃圾？】當遊戲引擎不再為人類設計，Unity 和 Unreal 真正的對手出現了？","description":"AI 寫完遊戲，為什麼我反而成了人工測試員？享哥用 AI 黃金五力分析 Talos Engine 如何透過 MCP、確定性模擬與自動測試，讓 AI Agent 重現問題、驗證修正，也談一人遊戲工作室該怎麼評估換引擎的成本。","url":"https://blog.es2idea.com/posts/talos-engine-ai-game-development/","mainEntityOfPage":{"@id":"https://blog.es2idea.com/posts/talos-engine-ai-game-development/#webpage"},"inLanguage":"zh-TW","datePublished":"2027-01-02T17:44:07.000Z","dateModified":"2027-01-02T17:44:07.000Z","image":{"@type":"ImageObject","url":"https://blog.es2idea.com/images/cover303.webp","@id":"https://blog.es2idea.com/posts/talos-engine-ai-game-development/#primaryimage","width":1200,"height":800},"articleSection":"生成式AI應用","keywords":["AI Agent","Vibe Coding","AI遊戲開發"],"author":{"@id":"https://blog.es2idea.com/#person"},"publisher":{"@id":"https://blog.es2idea.com/#organization"},"about":["生成式AI應用","AI Agent","Vibe Coding","AI遊戲開發"],"isPartOf":{"@id":"https://blog.es2idea.com/#website"}},{"@id":"https://blog.es2idea.com/posts/talos-engine-ai-game-development/#breadcrumb","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://blog.es2idea.com/"},{"@type":"ListItem","position":2,"name":"部落格","item":"https://blog.es2idea.com/blog/"},{"@type":"ListItem","position":3,"name":"【AI 黃金還是垃圾？】當遊戲引擎不再為人類設計，Unity 和 Unreal 真正的對手出現了？","item":"https://blog.es2idea.com/posts/talos-engine-ai-game-development/"}]},{"@id":"https://blog.es2idea.com/posts/talos-engine-ai-game-development/#faqpage","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Talos Engine 和在 Unity、Unreal Engine 裡用 AI 寫程式有什麼差別？","acceptedAnswer":{"@type":"Answer","text":"以角色卡在牆角為例，寫出一段修改碰撞判定的程式，只完成了一部分工作。Talos 的設計讓 Agent 能透過引擎工具操作角色、讀取狀態，再走一次原本會卡住的路線，檢查修改是否有效。"}},{"@type":"Question","name":"有了確定性模擬，還需要真人試玩嗎？","acceptedAnswer":{"@type":"Answer","text":"需要。重播同一串操作，可以檢查角色能否跳上平台、抵達終點。至於跳躍手感是否自然、失敗後會不會想再試一次，仍要觀察真人玩家的反應。"}},{"@type":"Question","name":"一人遊戲工作室該為了省 Token 改用 Talos 嗎？","acceptedAnswer":{"@type":"Answer","text":"我會先拿同一份企劃、同一個模型和相同的通關條件做比較。除了記錄 Token 用量，也要計入人工介入、修正錯誤和部署所花的時間。如果省下的費用抵不過搬移素材和重做工具的成本，我會先保留原本的開發流程。"}}]}]}</script>
+
+
+  
+<link rel="stylesheet" href="/css/sv-nav.css">
+
+  
+    
+<link rel="stylesheet" href="/css/journal.css">
+
+    <script defer src="/js/journal.js"></script>
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+<body class="site-v1 sv-journal">
+  <a class="site-skip-link" href="#main-content">跳到主要內容</a>
+  
+<header class="sv-header" data-site-header>
+  <div class="sv-bar">
+    <a class="sv-logo" href="/" aria-label="享哥宇宙首頁" >
+      <svg viewBox="0 0 48 42" aria-hidden="true"><path fill="#ff5151" d="M1 3H14L45 39H32Z"/><path fill="#fff" d="M46 3H33L23 15L29 22ZM1 39H14L21 31L15 24Z"/><ellipse cx="24" cy="21" rx="25" ry="6" transform="rotate(-24 24 21)" stroke="#ffda90" stroke-width="1.6" fill="none"/></svg>SEANVERSE
+    </a>
+    <button type="button" class="sv-toggle" aria-label="導覽選單" aria-expanded="false" aria-controls="sv-menu"><i></i><i></i></button>
+    <div role="navigation" aria-label="主要導覽" id="sv-menu">
+      
+      <div class="sv-item">
+        <a href="/originals/" 
+          >原創作品</a>
+        
+          <button class="sv-expand" type="button" aria-label="展開原創作品" aria-expanded="false" aria-controls="sv-group-0"></button>
+          <div class="sv-drop" id="sv-group-0">
+            
+              <a href="/originals/#drama"
+                >原創短劇</a>
+            
+              <a href="/originals/#games"
+                >衍生遊戲</a>
+            
+              <a href="/originals/#studio"
+                >幕後創作</a>
+            
+              <a href="/sean-verse/"
+                >原創小說</a>
+            
+          </div>
+        
+      </div>
+      
+      <div class="sv-item sv-current">
+        <a href="/blog/" 
+          >AI 實戰筆記</a>
+        
+      </div>
+      
+      <div class="sv-item">
+        <a href="/courses/?from_article=talos-engine-ai-game-development" 
+          data-track-event="course_catalog_click" data-track-placement="navigation"
+            data-track-article="/posts/talos-engine-ai-game-development/"
+          >課程總覽</a>
+        
+      </div>
+      
+      <div class="sv-item">
+        <a href="/service/" 
+          >企業服務</a>
+        
+          <button class="sv-expand" type="button" aria-label="展開企業服務" aria-expanded="false" aria-controls="sv-group-3"></button>
+          <div class="sv-drop" id="sv-group-3">
+            
+              <a href="/service/"
+                >顧問服務</a>
+            
+              <a href="/works/"
+                >技術案例</a>
+            
+              <a href="/contact/"
+                data-track-event="contact_page_click" data-track-placement="navigation">合作洽詢</a>
+            
+          </div>
+        
+      </div>
+      
+      <div class="sv-item">
+        <a href="/collection/" 
+          >關於享哥</a>
+        
+      </div>
+      
+      <button class="sv-assistant" type="button" hidden>開啟享哥 AI 助理</button>
+    </div>
+    <a class="sv-invite" href="https://course.es2idea.com/corporate-training?utm_source=blog&amp;utm_medium=referral&amp;utm_campaign=navigation&amp;from_article=talos-engine-ai-game-development" target="_blank" rel="noopener"
+      data-track-event="contact_cta_click" data-track-placement="navigation" data-track-method="training"
+      data-track-article="/posts/talos-engine-ai-game-development/">企業邀課 ↗</a>
+  </div>
+  <div id="sv-progress" aria-hidden="true"></div>
+</header>
+<script defer src="/js/sv-nav.js?v=012"></script>
+
+
+  
+<main class="jr" id="main-content">
+  <div class="jr-byhead">
+    <div>
+      <nav class="jr-crumb" aria-label="所在位置">
+        <a href="/blog/">AI 實戰筆記</a>
+        　/　<a href="/categories/%E7%94%9F%E6%88%90%E5%BC%8FAI%E6%87%89%E7%94%A8/">生成式AI應用</a>
+      </nav>
+      <h1>【AI 黃金還是垃圾？】當遊戲引擎不再為人類設計，Unity 和 Unreal 真正的對手出現了？</h1>
+      <p>Talos Engine 讓 AI 自己玩遊戲、找 Bug。那麼，誰來判斷遊戲好不好玩？</p>
+      <div class="jr-author">
+        <img src="/images/hsu-hsiang02.webp" alt="">
+        <span>徐享（享哥）</span>
+        <time datetime="2027-01-02T17:44:07.000Z">2027.01.02</time>
+      </div>
+    </div>
+    <img class="jr-poster" src="/images/cover303.webp" alt="">
+  </div>
+  <div class="jr-reading">
+    <aside class="jr-side">
+      <details id="toc" open>
+        <summary>文章目錄</summary>
+        <nav aria-label="章節導覽"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%8D%E6%98%AF%E8%AE%93%E9%81%8A%E6%88%B2%E5%BC%95%E6%93%8E%E6%93%81%E6%9C%89-AI%EF%BC%8C%E8%80%8C%E6%98%AF%E8%AE%93-AI-%E6%93%81%E6%9C%89%E9%81%8A%E6%88%B2%E5%BC%95%E6%93%8E"><span class="toc-number">1.</span> <span class="toc-text">不是讓遊戲引擎擁有 AI，而是讓 AI 擁有遊戲引擎</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#AI-%E9%81%8A%E6%88%B2%E9%96%8B%E7%99%BC%E6%9C%80%E5%A4%A7%E7%9A%84%E7%93%B6%E9%A0%B8%EF%BC%8C%E6%A0%B9%E6%9C%AC%E4%B8%8D%E6%98%AF%E5%AF%AB%E7%A8%8B%E5%BC%8F"><span class="toc-number">2.</span> <span class="toc-text">AI 遊戲開發最大的瓶頸，根本不是寫程式</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%AE%93-AI-%E8%87%AA%E5%B7%B1%E7%8E%A9%E9%81%8A%E6%88%B2%EF%BC%8C%E6%89%8D%E6%98%AF%E7%9C%9F%E6%AD%A3%E7%9A%84%E7%94%9F%E7%94%A2%E5%8A%9B%E9%9D%A9%E5%91%BD"><span class="toc-number">3.</span> <span class="toc-text">讓 AI 自己玩遊戲，才是真正的生產力革命</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9C%AA%E4%BE%86%E7%9A%84%E9%81%8A%E6%88%B2%E5%BC%95%E6%93%8E%EF%BC%8C%E5%8F%AF%E8%83%BD%E4%B8%8D%E5%86%8D%E6%AF%94%E8%AA%B0%E7%9A%84%E7%95%AB%E9%9D%A2%E6%9C%80%E6%BC%82%E4%BA%AE"><span class="toc-number">4.</span> <span class="toc-text">未來的遊戲引擎，可能不再比誰的畫面最漂亮</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%AB%E5%93%A5%E7%9A%84-AI-%E9%BB%83%E9%87%91%E4%BA%94%E5%8A%9B%E5%88%86%E6%9E%90"><span class="toc-number">5.</span> <span class="toc-text">享哥的 AI 黃金五力分析</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E2%91%A0-%E5%AF%A6%E7%94%A8%E5%8A%9B%EF%BD%9C%E5%BE%9E%E7%94%9F%E6%88%90%E8%B5%B0%E5%90%91%E4%BA%A4%E4%BB%98"><span class="toc-number">5.1.</span> <span class="toc-text">① 實用力｜從生成走向交付</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E2%91%A1-%E7%B6%93%E6%BF%9F%E5%8A%9B%EF%BD%9C%E9%99%8D%E4%BD%8E%E7%9A%84%E4%B8%8D%E6%98%AF%E9%96%8B%E7%99%BC%E8%B2%BB%EF%BC%8C%E8%80%8C%E6%98%AF%E5%8F%8D%E8%A6%86%E8%A9%A6%E9%8C%AF%E7%9A%84%E6%88%90%E6%9C%AC"><span class="toc-number">5.2.</span> <span class="toc-text">② 經濟力｜降低的不是開發費，而是反覆試錯的成本</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E2%91%A2-%E4%BF%A1%E4%BB%BB%E5%8A%9B%EF%BD%9CAI-%E4%B8%8D%E6%87%89%E8%A9%B2%E8%87%AA%E5%B7%B1%E5%AE%A3%E5%B8%83%E8%87%AA%E5%B7%B1%E5%AE%8C%E6%88%90%E4%BA%86"><span class="toc-number">5.3.</span> <span class="toc-text">③ 信任力｜AI 不應該自己宣布自己完成了</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E2%91%A3-%E5%BB%B6%E5%B1%95%E5%8A%9B%EF%BD%9C%E5%BE%9E%E4%B8%80%E4%BA%BA%E9%96%8B%E7%99%BC%EF%BC%8C%E8%B5%B0%E5%90%91%E5%A4%9A-Agent-%E7%94%9F%E7%94%A2%E7%B7%9A"><span class="toc-number">5.4.</span> <span class="toc-text">④ 延展力｜從一人開發，走向多 Agent 生產線</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E2%91%A4-%E5%B7%AE%E7%95%B0%E5%8A%9B%EF%BD%9C%E9%87%8D%E6%96%B0%E5%AE%9A%E7%BE%A9%E8%BB%9F%E9%AB%94%E7%9A%84%E4%BD%BF%E7%94%A8%E8%80%85"><span class="toc-number">5.5.</span> <span class="toc-text">⑤ 差異力｜重新定義軟體的使用者</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%BE%9E-UX-%E5%88%B0-AX%EF%BC%8C%E4%B8%8B%E4%B8%80%E4%BB%A3%E8%BB%9F%E9%AB%94%E7%9A%84%E7%AB%B6%E7%88%AD%E6%88%B0%E5%A0%B4"><span class="toc-number">6.</span> <span class="toc-text">從 UX 到 AX，下一代軟體的競爭戰場</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%AB%E5%93%A5%E8%A7%80%E9%BB%9E%EF%BC%9A%E7%9C%9F%E6%AD%A3%E7%9A%84%E9%BB%83%E9%87%91%EF%BC%8C%E6%98%AF%E9%87%8D%E6%96%B0%E8%A8%AD%E8%A8%88%E7%94%9F%E7%94%A2%E6%B5%81%E7%A8%8B"><span class="toc-number">7.</span> <span class="toc-text">享哥觀點：真正的黃金，是重新設計生產流程</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%9B%B8%E9%97%9C%E8%B3%87%E6%96%99"><span class="toc-number">8.</span> <span class="toc-text">相關資料</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B8%B8%E8%A6%8B%E5%95%8F%E7%AD%94-FAQ"><span class="toc-number">9.</span> <span class="toc-text">常見問答 (FAQ)</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Q1%EF%BC%9ATalos-Engine-%E5%92%8C%E5%9C%A8-Unity%E3%80%81Unreal-Engine-%E8%A3%A1%E7%94%A8-AI-%E5%AF%AB%E7%A8%8B%E5%BC%8F%E6%9C%89%E4%BB%80%E9%BA%BC%E5%B7%AE%E5%88%A5%EF%BC%9F"><span class="toc-number">9.1.</span> <span class="toc-text">Q1：Talos Engine 和在 Unity、Unreal Engine 裡用 AI 寫程式有什麼差別？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Q2%EF%BC%9A%E6%9C%89%E4%BA%86%E7%A2%BA%E5%AE%9A%E6%80%A7%E6%A8%A1%E6%93%AC%EF%BC%8C%E9%82%84%E9%9C%80%E8%A6%81%E7%9C%9F%E4%BA%BA%E8%A9%A6%E7%8E%A9%E5%97%8E%EF%BC%9F"><span class="toc-number">9.2.</span> <span class="toc-text">Q2：有了確定性模擬，還需要真人試玩嗎？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Q3%EF%BC%9A%E4%B8%80%E4%BA%BA%E9%81%8A%E6%88%B2%E5%B7%A5%E4%BD%9C%E5%AE%A4%E8%A9%B2%E7%82%BA%E4%BA%86%E7%9C%81-Token-%E6%94%B9%E7%94%A8-Talos-%E5%97%8E%EF%BC%9F"><span class="toc-number">9.3.</span> <span class="toc-text">Q3：一人遊戲工作室該為了省 Token 改用 Talos 嗎？</span></a></li></ol></li></ol>
+          <a class="jr-next" href="#learn-next">延伸實作 ↓</a>
+        </nav>
+      </details>
+      <div class="jr-profile">
+        <a href="/collection/">關於徐享／享哥 →</a>
+        <p>AI 應用規劃師</p>
+        <a href="https://www.youtube.com/@seanhsu1313" target="_blank" rel="noopener">訂閱 YouTube ↗</a>
+        <details><summary>訂閱電子報</summary>
+          <iframe title="訂閱享哥電子報" src="https://portaly.cc/embed/block/skypassion5000/c2GvD4Clmr5wffdiYeqJ" width="306" height="450" loading="lazy"></iframe>
+        </details>
+      </div>
+    </aside>
+    <article class="article-container" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+      <div class="jr-body"><p>如果未來開發遊戲的主力不再是人類，而是 AI Agent，那麼今天全球最強大的遊戲引擎，會不會反而成為明天最大的技術包袱？</p>
+<p>當 Unity 和 Unreal Engine 還在思考如何把 AI 加入遊戲引擎時，已經有人反過來思考：</p>
+<p><strong>為什麼不從零開始，打造一款專門給 AI 使用的遊戲引擎？</strong></p>
+<p>讓 AI 自己寫程式、自己建構場景、自己玩遊戲、自己找 Bug，甚至自己修好遊戲。</p>
+<p>這就是最近值得關注的 Talos Engine。</p>
+<h2 id="不是讓遊戲引擎擁有-AI，而是讓-AI-擁有遊戲引擎"><a href="#不是讓遊戲引擎擁有-AI，而是讓-AI-擁有遊戲引擎" class="headerlink" title="不是讓遊戲引擎擁有 AI，而是讓 AI 擁有遊戲引擎"></a>不是讓遊戲引擎擁有 AI，而是讓 AI 擁有遊戲引擎</h2><p>2026 年 12 月，遊戲開發者 Sean Pinnock 公布了 Talos Engine，一款以 Rust 從底層建構、專為 AI Agent 與 Vibe Coding 設計的遊戲引擎。</p>
+<p>遊戲邏輯使用 TypeScript，並透過原生 MCP 整合 Codex、Claude Code、Cursor、Gemini CLI 等 AI 開發工具。</p>
+<p>根據開發團隊公布的內部測試，AI 開發任務的完成速度提升至 2～3 倍，Token 消耗減少約 50～67%。</p>
+<p><a target="_blank" rel="noopener" href="https://talosengine.ai/faq/">官方 FAQ</a> 另列出兩個數字，安裝大小約 174 MB，從啟動編輯器到進入遊戲約 0.8 秒。</p>
+<p>Talos 支援 2D、3D、多人連線及 VR 遊戲開發，各項功能的成熟度不同。例如，<a target="_blank" rel="noopener" href="https://docs.talosengine.ai/0.9/guides/start-here">0.9 版開發者文件</a> 將區域網路多人連線列為預覽功能。</p>
+<p>目前仍處於早期測試階段，依照<a target="_blank" rel="noopener" href="https://talosengine.ai/licensing/">官方授權資訊</a>，Beta 期間免費並允許商業使用，但並不是開源軟體。</p>
+<p>當然，這些效能數據主要來自開發團隊自己的測試，還不能證明它已經全面超越 Unity、Unreal Engine 或 Godot。</p>
+<p>但比起這些數字，我更在意的是它背後的設計哲學。</p>
+<h2 id="AI-遊戲開發最大的瓶頸，根本不是寫程式"><a href="#AI-遊戲開發最大的瓶頸，根本不是寫程式" class="headerlink" title="AI 遊戲開發最大的瓶頸，根本不是寫程式"></a>AI 遊戲開發最大的瓶頸，根本不是寫程式</h2><p>最近我也持續使用 AI 開發遊戲，從原創短劇的衍生小遊戲，到 3D 遊戲與 AI Game Studio 的規劃。</p>
+<p>我發現，現在 AI 寫程式的能力已經相當強大，但真正消耗時間的，往往是測試與除錯。</p>
+<p>AI 寫完程式碼，我要打開遊戲。</p>
+<p>角色不能移動，我要告訴 AI。</p>
+<p>動畫播放錯誤，我要截圖給 AI。</p>
+<p>碰撞判定有問題，我要描述發生的情境。</p>
+<p>AI 修改完成，我還要重新測試。</p>
+<p><strong>表面上是 AI 幫我開發遊戲，實際上我卻成了 AI 的人工測試員。</strong></p>
+<p>Talos Engine 想解決的，正是這個問題。</p>
+<p>透過 Argus 與原生 MCP，AI Agent 能夠直接操作遊戲引擎、觀測遊戲狀態、執行測試、分析錯誤並反覆修正。</p>
+<p>從「人類指揮 AI 寫程式」，進化成「AI 自主完成開發與驗證循環」。</p>
+<p>這兩者的生產力差距，可能遠比模型本身的能力差距還要大。</p>
+<h2 id="讓-AI-自己玩遊戲，才是真正的生產力革命"><a href="#讓-AI-自己玩遊戲，才是真正的生產力革命" class="headerlink" title="讓 AI 自己玩遊戲，才是真正的生產力革命"></a>讓 AI 自己玩遊戲，才是真正的生產力革命</h2><p>Talos Engine 另一個值得關注的技術，是確定性模擬（Deterministic Simulation）。</p>
+<p>簡單來說，在相同版本、初始狀態與輸入條件下，遊戲可以重現相同的模擬結果。</p>
+<p>假設玩家在遊戲第 20 分鐘遇到 Bug，AI 就有機會透過操作紀錄重現問題，修正程式碼後，再執行相同的測試。</p>
+<p>搭配無視窗執行模式（Headless Mode），甚至可以讓多個 AI Agent 同時執行不同的開發與測試任務。</p>
+<p>想像一下，未來的一人遊戲工作室：</p>
+<ul>
+<li>一個 Agent 負責角色與戰鬥系統</li>
+<li>一個 Agent 負責地圖與關卡設計</li>
+<li>一個 Agent 負責 UI 與任務系統</li>
+<li>一個 Agent 負責遊戲測試與除錯</li>
+<li>一個 Agent 負責版本整合與驗收</li>
+</ul>
+<p>而人類負責世界觀、遊戲體驗、創意方向與最終決策。</p>
+<p>這才是我所期待的一人 AI 遊戲工作室。</p>
+<p>不是一個人拼命做十個人的工作，而是一個人管理一套能夠持續運作的數位生產系統。</p>
+<h2 id="未來的遊戲引擎，可能不再比誰的畫面最漂亮"><a href="#未來的遊戲引擎，可能不再比誰的畫面最漂亮" class="headerlink" title="未來的遊戲引擎，可能不再比誰的畫面最漂亮"></a>未來的遊戲引擎，可能不再比誰的畫面最漂亮</h2><p>過去幾十年，遊戲引擎的競爭主要集中在渲染品質、物理效果、開發工具、素材生態系與跨平台能力。</p>
+<p>但進入 AI Agent 時代之後，我認為會出現新的競爭維度：</p>
+<p><strong>誰能讓 AI 用更少的 Token、更少的人工介入，做出更完整、更可靠的遊戲？</strong></p>
+<p>假設兩款遊戲引擎都能做出相同品質的遊戲，其中一款卻能讓 AI 自動完成測試與除錯，並且降低一半以上的 Token 消耗。</p>
+<p>對於獨立開發者而言，這可能比更精緻的光影效果還重要。</p>
+<p>因為真正決定商業競爭力的，不只是技術上限，而是能不能以合理成本持續交付成果。</p>
+<h2 id="享哥的-AI-黃金五力分析"><a href="#享哥的-AI-黃金五力分析" class="headerlink" title="享哥的 AI 黃金五力分析"></a>享哥的 AI 黃金五力分析</h2><h3 id="①-實用力｜從生成走向交付"><a href="#①-實用力｜從生成走向交付" class="headerlink" title="① 實用力｜從生成走向交付"></a>① 實用力｜從生成走向交付</h3><p>AI 能寫出遊戲程式碼，早就不是新聞。</p>
+<p>真正有價值的是，AI 能不能確認自己做出來的遊戲真的可以玩、可以通關，而且符合需求。</p>
+<p>從生成程式碼到交付可驗證的產品，才是實用價值的提升。</p>
+<h3 id="②-經濟力｜降低的不是開發費，而是反覆試錯的成本"><a href="#②-經濟力｜降低的不是開發費，而是反覆試錯的成本" class="headerlink" title="② 經濟力｜降低的不是開發費，而是反覆試錯的成本"></a>② 經濟力｜降低的不是開發費，而是反覆試錯的成本</h3><p>如果官方宣稱的 Token 消耗降低 50～67% 能在實際專案中重現，代表獨立開發者有機會用相同的預算完成更多開發任務。</p>
+<p>更重要的是，減少人工測試與溝通成本，讓人類的時間重新投入創意與商業決策。</p>
+<h3 id="③-信任力｜AI-不應該自己宣布自己完成了"><a href="#③-信任力｜AI-不應該自己宣布自己完成了" class="headerlink" title="③ 信任力｜AI 不應該自己宣布自己完成了"></a>③ 信任力｜AI 不應該自己宣布自己完成了</h3><p>現在很多 AI Agent 最大的問題，就是明明任務沒有完成，卻告訴你已經完成。</p>
+<p>確定性模擬、自動化測試與可重現的錯誤紀錄，讓開發成果有機會被客觀驗證。</p>
+<p><strong>真正值得信任的 AI，不是最會回答「完成了」的 AI，而是能拿出證據證明自己完成了的 AI。</strong></p>
+<h3 id="④-延展力｜從一人開發，走向多-Agent-生產線"><a href="#④-延展力｜從一人開發，走向多-Agent-生產線" class="headerlink" title="④ 延展力｜從一人開發，走向多 Agent 生產線"></a>④ 延展力｜從一人開發，走向多 Agent 生產線</h3><p>當遊戲引擎具備 AI 可操作、可觀測、可測試的能力，就有機會讓多個 Agent 分工協作。</p>
+<p>這種架構不只適用於遊戲，也可能延伸至互動教育、虛擬世界、數位孿生與模擬訓練。</p>
+<h3 id="⑤-差異力｜重新定義軟體的使用者"><a href="#⑤-差異力｜重新定義軟體的使用者" class="headerlink" title="⑤ 差異力｜重新定義軟體的使用者"></a>⑤ 差異力｜重新定義軟體的使用者</h3><p>Talos Engine 最大的差異化，不是使用 Rust，也不是支援 MCP。</p>
+<p>而是它重新思考了一個根本性的問題：</p>
+<p>如果未來操作軟體的主力是 AI Agent，那麼軟體應該如何設計？</p>
+<p>這可能是比遊戲引擎本身更有價值的創新。</p>
+<h2 id="從-UX-到-AX，下一代軟體的競爭戰場"><a href="#從-UX-到-AX，下一代軟體的競爭戰場" class="headerlink" title="從 UX 到 AX，下一代軟體的競爭戰場"></a>從 UX 到 AX，下一代軟體的競爭戰場</h2><p>過去我們開發軟體，強調 UX（User Experience，使用者體驗）。</p>
+<p>未來，我認為還會有一個越來越重要的概念：</p>
+<p><strong>AX（Agent Experience，AI Agent 使用體驗）。</strong></p>
+<p>一套軟體除了要讓人類好用，也必須讓 AI 能夠：</p>
+<ul>
+<li>理解軟體的功能與操作方式</li>
+<li>取得必要的內部狀態</li>
+<li>精準執行任務</li>
+<li>自主測試與修正錯誤</li>
+<li>在授權範圍內完成工作</li>
+<li>提供可驗證的執行成果</li>
+</ul>
+<p>這個趨勢不會只發生在遊戲產業。</p>
+<p>影音剪輯、3D 建模、網站開發、ERP、CRM，甚至企業內部的各種管理系統，都可能逐漸從 Human-first（人類優先）走向 Agent-first（代理優先）。</p>
+<p>未來企業選擇軟體時，除了問員工好不好用，可能還會問：</p>
+<p><strong>我的 AI 員工能不能使用這套軟體？</strong></p>
+<h2 id="享哥觀點：真正的黃金，是重新設計生產流程"><a href="#享哥觀點：真正的黃金，是重新設計生產流程" class="headerlink" title="享哥觀點：真正的黃金，是重新設計生產流程"></a>享哥觀點：真正的黃金，是重新設計生產流程</h2><p>我不認為 Talos Engine 現在就能取代 Unity 或 Unreal Engine。</p>
+<p>成熟的技術生態系、素材市場、開發工具、社群資源與商業案例，都不是短時間內可以追上的。</p>
+<p>以我自己的 AI Game Studio 規劃而言，現階段仍會以 Godot 與網頁遊戲技術作為主要開發工具，同時將 Talos 納入實驗性開發產線。</p>
+<p>未來也希望使用相同的遊戲企劃，讓不同引擎搭配 Codex 進行開發，實際比較開發時間、Token 消耗、人工介入次數、遊戲完整性與部署成本。</p>
+<p><strong>目前我還沒有實際操作 Talos，因此不會把官方的測試數據直接當成自己的實測成果。</strong></p>
+<p>但 Talos Engine 已經提出了一個值得整個軟體產業思考的方向。</p>
+<p>過去的軟體革命，是讓人類透過軟體提高生產力。</p>
+<p>下一場軟體革命，可能是讓 AI 透過軟體自主完成生產流程。</p>
+<p>當競爭對手還在教 AI 如何使用舊工具，有人已經開始為 AI 打造全新的工具。</p>
+<p>這才是我認為 Talos Engine 最值得關注的地方。</p>
+<p>至於它最後會成為下一代遊戲引擎的代表，還是眾多 AI 原生工具的先行者，仍需要市場與實際開發成果驗證。</p>
+<p>畢竟，AI 能生成多少遊戲並不重要。</p>
+<p>能不能做出玩家願意花時間、甚至願意付錢遊玩的遊戲，才是真正的價值。</p>
+<p><strong>生成不是價值，創造價值才是。</strong></p>
+<p>—— 享哥《AI 黃金還是垃圾？》</p>
+<h2 id="相關資料"><a href="#相關資料" class="headerlink" title="相關資料"></a>相關資料</h2><ul>
+<li><a target="_blank" rel="noopener" href="https://talosengine.ai/">Talos Engine 官方網站</a></li>
+<li><a target="_blank" rel="noopener" href="https://docs.talosengine.ai/0.9/guides/start-here">Talos Engine 0.9 開發者文件</a></li>
+<li><a target="_blank" rel="noopener" href="https://talosengine.ai/licensing/">官方授權資訊</a></li>
+</ul>
+<h2 id="常見問答-FAQ"><a href="#常見問答-FAQ" class="headerlink" title="常見問答 (FAQ)"></a>常見問答 (FAQ)</h2><h3 id="Q1：Talos-Engine-和在-Unity、Unreal-Engine-裡用-AI-寫程式有什麼差別？"><a href="#Q1：Talos-Engine-和在-Unity、Unreal-Engine-裡用-AI-寫程式有什麼差別？" class="headerlink" title="Q1：Talos Engine 和在 Unity、Unreal Engine 裡用 AI 寫程式有什麼差別？"></a>Q1：Talos Engine 和在 Unity、Unreal Engine 裡用 AI 寫程式有什麼差別？</h3><p>以角色卡在牆角為例，寫出一段修改碰撞判定的程式，只完成了一部分工作。Talos 的設計讓 Agent 能透過引擎工具操作角色、讀取狀態，再走一次原本會卡住的路線，檢查修改是否有效。</p>
+<h3 id="Q2：有了確定性模擬，還需要真人試玩嗎？"><a href="#Q2：有了確定性模擬，還需要真人試玩嗎？" class="headerlink" title="Q2：有了確定性模擬，還需要真人試玩嗎？"></a>Q2：有了確定性模擬，還需要真人試玩嗎？</h3><p>需要。重播同一串操作，可以檢查角色能否跳上平台、抵達終點。至於跳躍手感是否自然、失敗後會不會想再試一次，仍要觀察真人玩家的反應。</p>
+<h3 id="Q3：一人遊戲工作室該為了省-Token-改用-Talos-嗎？"><a href="#Q3：一人遊戲工作室該為了省-Token-改用-Talos-嗎？" class="headerlink" title="Q3：一人遊戲工作室該為了省 Token 改用 Talos 嗎？"></a>Q3：一人遊戲工作室該為了省 Token 改用 Talos 嗎？</h3><p>我會先拿同一份企劃、同一個模型和相同的通關條件做比較。除了記錄 Token 用量，也要計入人工介入、修正錯誤和部署所花的時間。如果省下的費用抵不過搬移素材和重做工具的成本，我會先保留原本的開發流程。</p>
+</div>
+      <div class="jr-tags">
+        <a href="/tags/AI-Agent/">#AI Agent</a><a href="/tags/Vibe-Coding/">#Vibe Coding</a><a href="/tags/AI%E9%81%8A%E6%88%B2%E9%96%8B%E7%99%BC/">#AI遊戲開發</a>
+      </div>
+      
+<aside id="learn-next" class="post-learn" aria-labelledby="learn-heading" data-recommendation="agent">
+  <a class="post-learn-main" target="_blank" rel="noopener" href="https://course.es2idea.com/courses/ai-agent-office-workshop?from_article=talos-engine-ai-game-development&amp;utm_source=blog&amp;utm_medium=referral&amp;utm_campaign=post_courses&amp;utm_content=talos-engine-ai-game-development_primary_agent" data-track-event="course_click"
+     data-track-placement="post_primary" data-track-article="/posts/talos-engine-ai-game-development/" data-track-course="agent">
+    
+      <img src="/images/courses/rei-agent-office-v1.webp" loading="lazy" alt="">
+    
+    <div class="post-learn-copy">
+      <span class="post-learn-meta">延伸實作<span>6 小時實體班 · 等候開放報名</span></span>
+      <h2 id="learn-heading">AI Agent 辦公自動化實戰｜一日實體工作坊</h2>
+      <p>讓 AI 整理散落的文件、照片和試算表，做成週報、送審信與客戶跟進清單。</p>
+      <span class="post-learn-button">到線上學院看課綱 <span aria-hidden="true">↗</span></span>
+    </div>
+  </a>
+  <div class="post-learn-links">
+    
+      <a target="_blank" rel="noopener" href="https://course.es2idea.com/ai-short-video?from_article=talos-engine-ai-game-development&amp;utm_source=blog&amp;utm_medium=referral&amp;utm_campaign=post_courses&amp;utm_content=talos-engine-ai-game-development_trial_product#trial" data-track-event="course_click" data-track-placement="post_trial"
+        data-track-article="/posts/talos-engine-ai-game-development/" data-track-course="product">AI 商品短片免費試學 ↗</a>
+    
+      <a href="/courses/?from_article=talos-engine-ai-game-development" data-track-event="course_catalog_click" data-track-placement="post_catalog"
+        data-track-article="/posts/talos-engine-ai-game-development/" data-track-course="catalog">瀏覽所有課程 →</a>
+    
+  </div>
+</aside>
+
+    </article>
+  </div>
+  
+
+      
+
+    <section class="jr-related">
+      <div class="jr-label">Read next</div>
+      <h2>延伸閱讀</h2>
+      <div class="jr-cards">
+        
+<a class="jr-card" href="/posts/asmongold-ai-game-jam/">
+  <div class="jr-crop">
+    <img loading="lazy" src="/images/cover301.webp" style="object-position:center" alt="">
+  </div>
+  <div class="jr-meta"><span>商業策略</span><time datetime="2027-01-02">2027.01.02</time></div>
+  <h3>【AI 黃金還是垃圾？】嗆聲遊戲開發者滾回星巴克當咖啡師，三天後祭出 10 萬美元，挑戰整個遊戲產業！</h3>
+  <p>Asmongold 發起總獎金 10 萬美元的 AI Game Jam，挑戰參賽者在 28 天內做出至少能玩 30 分鐘的遊戲。享哥整理參賽規則、台灣時間與兩輪投票機制，用 AI 黃金五力分析實況主如何從宣傳遊…</p>
+</a>
+
+<a class="jr-card" href="/posts/asmongold-claude-ai-game/">
+  <div class="jr-crop">
+    <img loading="lazy" src="/images/cover300.webp" style="object-position:center" alt="">
+  </div>
+  <div class="jr-meta"><span>商業策略</span><time datetime="2027-01-01">2027.01.01</time></div>
+  <h3>【AI 黃金還是垃圾？】睡一覺就做出開放世界遊戲，未來遊戲公司的對手，可能是一群玩了二十年遊戲的玩家！</h3>
+  <p>實況主 Asmongold 用 Claude 開發開放世界遊戲《Soul》，還說他讓 AI 分析超過 12.4 萬則聊天室留言。享哥從玩家回饋、試錯成本與原創性爭議，談資深玩家和短劇創作者如何經營一人 AI 遊…</p>
+</a>
+
+<a class="jr-card" href="/posts/dagigi-ai-game-development/">
+  <div class="jr-crop">
+    <img loading="lazy" src="/images/cover299.webp" style="object-position:center" alt="">
+  </div>
+  <div class="jr-meta"><span>商業策略</span><time datetime="2027-01-01">2027.01.01</time></div>
+  <h3>【AI 黃金還是垃圾？】以前做遊戲缺工程師，未來做遊戲可能缺玩家！</h3>
+  <p>從 Dagigi Game Maker 與《風鈴村散步》的企劃出發，享哥用 AI 黃金五力分析代理式遊戲開發的成本與限制，分享七階段驗收方法，談 AI 短劇如何延伸成遊戲，以及玩家為什麼願意留下來。</p>
+</a>
+
+<a class="jr-card" href="/posts/umbrella-soulslike-game-design/">
+  <div class="jr-crop">
+    <img loading="lazy" src="/images/cover298.webp" style="object-position:center" alt="">
+  </div>
+  <div class="jr-meta"><span>商業策略</span><time datetime="2026-12-31">2026.12.31</time></div>
+  <h3>【AI 黃金還是垃圾？】日本開發者用一把雨傘做出魂系遊戲，當人人都能開發遊戲，真正稀缺的是什麼？</h3>
+  <p>日本網頁遊戲《雨天決行》把放學路上的雨傘對決，變成講究精準格擋的魂系遊戲。享哥用 AI 黃金五力拆解童年回憶如何變成玩法，再從自己的 AI Game Studio 談原創 IP 如何讓觀眾變成玩家。</p>
+</a>
+
+<a class="jr-card" href="/posts/world-apart-ai-drama-game/">
+  <div class="jr-crop">
+    <img loading="lazy" src="/images/cover290.webp" style="object-position:center" alt="">
+  </div>
+  <div class="jr-meta"><span>商業策略</span><time datetime="2026-12-27">2026.12.27</time></div>
+  <h3>【AI 黃金還是垃圾？】20 人打造《不問凡塵》，當 AI 短劇變成遊戲，下一個被打破的產業邊界</h3>
+  <p>如果觀眾能走進 AI 短劇，自己決定結局呢？從約 20 人團隊打造的修仙 RPG《不問凡塵》出發，享哥用 AI 黃金五力分析互動影遊的商機，拆解 AI NPC 的遊戲規則、買斷制的長期成本，以及原創 IP 如何…</p>
+</a>
+
+<a class="jr-card" href="/posts/ai-software-singularity/">
+  <div class="jr-crop">
+    <img loading="lazy" src="/images/cover289.webp" style="object-position:center" alt="">
+  </div>
+  <div class="jr-meta"><span>商業策略</span><time datetime="2026-12-27">2026.12.27</time></div>
+  <h3>AI 黃金還是垃圾？當全世界 84 億人都能開發軟體，誰還需要軟體工程師？</h3>
+  <p>當客戶也能用 AI 開發軟體，為什麼還要買你的產品？享哥從 Boris Cherny 提出的軟體奇點談起，分享用 Codex 開發遊戲、規劃錄影工具的經驗，用 AI 黃金五力檢視工程師的專業與軟體的商業價值。</p>
+</a>
+
+<a class="jr-card" href="/posts/opengame-gui-godot-mcp/">
+  <div class="jr-crop">
+    <img loading="lazy" src="/images/cover288.webp" style="object-position:center" alt="">
+  </div>
+  <div class="jr-meta"><span>生成式AI應用</span><time datetime="2026-12-27">2026.12.27</time></div>
+  <h3>OpenGame GUI 與 Godot MCP 怎麼用？從 AI 短劇到一場可玩的 Boss 戰</h3>
+  <p>用 Codex 做遊戲，血條、耐力條都畫好了，玩家卻不知道為什麼閃不掉？享哥用 AI 短劇改編的橋上 Boss 戰，示範如何用 OpenGame GUI 找介面參考、規劃 Godot MCP 測試，並拆解免費素…</p>
+</a>
+
+<a class="jr-card" href="/posts/xqc-ai-game-clone/">
+  <div class="jr-crop">
+    <img loading="lazy" src="/images/cover284.webp" style="object-position:center" alt="">
+  </div>
+  <div class="jr-meta"><span>商業策略</span><time datetime="2026-12-26">2026.12.26</time></div>
+  <h3>【AI 黃金還是垃圾？】xQc 用 AI 仿製遊戲，當千萬粉絲遇上 AI 生產力</h3>
+  <p>千萬粉絲實況主 xQc 用 Claude 花約 20 分鐘重現獨立遊戲的早期玩法。當開發過程本身就能吸引觀眾，誰承擔了產品失敗的風險？享哥用 AI 黃金五力拆解這場爭議，分享自己從 AI 短劇走向原創 IP 遊…</p>
+</a>
+
+<a class="jr-card" href="/posts/ai-gold-or-trash/">
+  <div class="jr-crop">
+    <img loading="lazy" src="/images/cover281.webp" style="object-position:center" alt="">
+  </div>
+  <div class="jr-meta"><span>商業策略</span><time datetime="2026-12-22">2026.12.22</time></div>
+  <h3>我生的 AI，是黃金還是垃圾？</h3>
+  <p>AI 幫你省了兩小時，卻得花三小時修改，算不算提升生產力？享哥從 AI 短劇、互動遊戲與企業估價單辨識談起，分享需求、品質、差異、效益與資產五大指標，帶你為自己的 AI 產出打分數。</p>
+</a>
+
+      </div>
+    </section>
+  
+</main>
+
+
+  
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div class="site-footer__identity">
+        <a class="site-brand site-brand--inverse mb-4" href="/" aria-label="回到徐享 AI 工作流顧問首頁">
+          <img class="site-brand__logo" src="/images/site-v1/brand-lockup-v2.svg" width="420" height="80" alt="徐享 AI WORKFLOW STUDIO">
+        </a>
+        <p class="mb-0">把目前卡住的流程帶來，從問題盤點開始，一起整理成能執行的下一步。</p>
+      </div>
+      <div class="site-footer__action">
+        <p class="site-footer__kicker mb-3">START WITH THE PROBLEM</p>
+        <h2 class="mb-4">準備好把流程整理好了嗎？</h2>
+        <a class="site-button site-button--signal" href="https://lin.ee/epeTR8o" target="_blank" rel="noopener noreferrer" data-track-event="contact_cta_click" data-track-method="line" data-track-placement="footer">
+          LINE 先聊聊
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span>
+        </a>
+      </div>
+    </div>
+    <div class="site-footer__meta">
+      <address>
+        <strong>徐享 | AI 應用規劃師</strong>
+        <span>Email：<a href="mailto:seanhsu1313@gmail.com" data-track-event="contact_cta_click" data-track-method="email" data-track-placement="footer">seanhsu1313@gmail.com</a></span>
+        <span>新北市中和捷運站步行五分鐘</span>
+      </address>
+      <div class="site-footer__socials" aria-label="社群連結">
+        <a href="https://www.instagram.com/skypassion2013/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.facebook.com/HsiangPMKT?locale=zh_TW" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a href="https://www.youtube.com/channel/UC8f4hKwj7P4ca_lcaDFoxiQ" target="_blank" rel="noopener noreferrer">YouTube</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+  
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.js" integrity="sha256-mF8SJMDu7JnTZ6nbNeWORLIefrnORYMbFbTBCOQf2X8=" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  
+<script src="/js/swiper.js"></script>
+
+  
+<script src="/js/site-v1.js"></script>
+
+  <script src="/js/game-metrics.js?v=011"></script>
+  <script src="/js/conversion-tracking.js?v=012"></script>
+  <script
+    src="/avatar/embed.js"
+    data-widget="/avatar/widget.html"
+    data-open="false">
+  </script>
+</body>
+</html>
