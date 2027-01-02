@@ -12,7 +12,7 @@
   </url>
   
   <url>
-    <loc>https://blog.es2idea.com/posts/kolbo-ai-business-model/</loc>
+    <loc>https://blog.es2idea.com/posts/louisa-ai-food-images/</loc>
     
     <lastmod>2027-01-02</lastmod>
     
@@ -21,7 +21,7 @@
   </url>
   
   <url>
-    <loc>https://blog.es2idea.com/posts/talos-engine-ai-game-development/</loc>
+    <loc>https://blog.es2idea.com/posts/kolbo-ai-business-model/</loc>
     
     <lastmod>2027-01-02</lastmod>
     
@@ -44,6 +44,13 @@
   </url>
   
   <url>
+    <loc>https://blog.es2idea.com/sean-verse/</loc>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://blog.es2idea.com/service/</loc>
     
     <changefreq>monthly</changefreq>
@@ -58,7 +65,7 @@
   </url>
   
   <url>
-    <loc>https://blog.es2idea.com/sean-verse/</loc>
+    <loc>https://blog.es2idea.com/collection/</loc>
     
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -66,13 +73,6 @@
   
   <url>
     <loc>https://blog.es2idea.com/contact/</loc>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blog.es2idea.com/collection/</loc>
     
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -87,6 +87,15 @@
   
   <url>
     <loc>https://blog.es2idea.com/ai-agent/</loc>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blog.es2idea.com/posts/talos-engine-ai-game-development/</loc>
+    
+    <lastmod>2027-01-02</lastmod>
     
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -2770,25 +2779,25 @@
   </url>
   
   <url>
-    <loc>https://blog.es2idea.com/tags/SEO/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>https://blog.es2idea.com/tags/AEO/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://blog.es2idea.com/tags/%E5%85%A7%E5%AE%B9%E8%A1%8C%E9%8A%B7/</loc>
+    <loc>https://blog.es2idea.com/tags/Cursor/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://blog.es2idea.com/tags/Cursor/</loc>
+    <loc>https://blog.es2idea.com/tags/SEO/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://blog.es2idea.com/tags/%E5%85%A7%E5%AE%B9%E8%A1%8C%E9%8A%B7/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
@@ -2908,19 +2917,13 @@
   </url>
   
   <url>
-    <loc>https://blog.es2idea.com/tags/Claude/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>https://blog.es2idea.com/tags/%E5%89%B5%E4%BD%9C%E8%80%85%E7%B6%93%E6%BF%9F/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://blog.es2idea.com/tags/AI%E7%B9%AA%E5%9C%96/</loc>
+    <loc>https://blog.es2idea.com/tags/Claude/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
@@ -2939,6 +2942,12 @@
   
   <url>
     <loc>https://blog.es2idea.com/tags/%E7%A4%BE%E7%BE%A4%E8%A1%8C%E9%8A%B7/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://blog.es2idea.com/tags/AI%E7%B9%AA%E5%9C%96/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
@@ -3106,6 +3115,12 @@
   </url>
   
   <url>
+    <loc>https://blog.es2idea.com/tags/%E7%94%9F%E6%88%90%E5%BC%8FAI%E6%87%89%E7%94%A8/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
     <loc>https://blog.es2idea.com/tags/Remotion/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -3131,12 +3146,6 @@
   
   <url>
     <loc>https://blog.es2idea.com/tags/%E8%B3%87%E6%96%99%E8%99%95%E7%90%86/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://blog.es2idea.com/tags/%E7%94%9F%E6%88%90%E5%BC%8FAI%E6%87%89%E7%94%A8/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
